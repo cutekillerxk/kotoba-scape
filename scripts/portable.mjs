@@ -1,0 +1,56 @@
+// Build a portable, self-contained demo. No CDN, browser API key or server.
+import { build } from 'vite'
+import { readFile, writeFile, mkdir } from 'node:fs/promises'
+const dataURI = async (path, mime) =>
+  'data:' + mime + ';base64,' + (await readFile(path)).toString('base64')
+const result = await build({
+  base: './',
+  build: {
+    write: false,
+    assetsInlineLimit: 8 * 1024 * 1024,
+    cssCodeSplit: false,
+    rollupOptions: { output: { inlineDynamicImports: true } },
+  },
+})
+const out = result.output
+const js = out.find((r) => r.type === 'chunk' && r.isEntry).code
+const css = out.find((r) => r.fileName.endsWith('.css')).source
+const mark = await dataURI('public/mark.svg', 'image/svg+xml')
+const scenes = await dataURI('public/scenes.png', 'image/png')
+const notes = (
+  await Promise.all(
+    ['LICENSE', 'CONTENT_LICENSE.md', 'docs/AUDIO.md', 'THIRD_PARTY_NOTICES.txt'].map((f) =>
+      readFile(f, 'utf8'),
+    ),
+  )
+).join('\n\n')
+const html = (await readFile('index.html', 'utf8'))
+  .replace(
+    '</body>',
+    () =>
+      '<template id="licenses">' +
+      notes.replaceAll('&', '&amp;').replaceAll('<', '&lt;') +
+      '</template></body>',
+  )
+  .replace(
+    '</head>',
+    () =>
+      '<style>' +
+      css.replace(/url\([^)]*scenes\.png[^)]*\)/g, () => 'url(' + scenes + ')') +
+      '</style></head>',
+  )
+  .replace(
+    /<script type="module" src="[^"]+"><\/script>/,
+    () => '<script type="module">' + js.replaceAll('</script', '<\\/script') + '</script>',
+  )
+  .replaceAll('./mark.svg', mark)
+if (
+  !html.includes(scenes) ||
+  !html.includes('data:audio/mpeg') ||
+  html.includes('src="/src/main.tsx"')
+) {
+  throw new Error('Incomplete offline demo')
+}
+await mkdir('dist', { recursive: true })
+await writeFile('dist/KotobaScape.html', html)
+console.log('Portable build: dist/KotobaScape.html')

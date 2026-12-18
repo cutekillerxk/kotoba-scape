@@ -1,0 +1,1154 @@
+{
+  "train-01": {
+    "text": "電車",
+    "kana": "デンシャ",
+    "seconds": 1.235,
+    "sha256": "33995f581315d9be869f1eb85bd0d6c3d9ce91029c013169c0ce8248ec2c64ce"
+  },
+  "train-01-ex": {
+    "text": "海のそばを電車が走っています。",
+    "kana": "ウミノソバヲデンシャガハシッテイマス。",
+    "seconds": 2.52,
+    "sha256": "75c2cf7aef619a1ebe26651bb140b71937f567afb9d9632538b8affdc8cfc52d"
+  },
+  "train-02": {
+    "text": "駅",
+    "kana": "エキ",
+    "seconds": 0.473,
+    "sha256": "6226a992126782bc7f2ec734b3a3398163a037262bc2dbaa4a4a501c0b830a53"
+  },
+  "train-02-ex": {
+    "text": "駅は海のすぐそばです。",
+    "kana": "エキワウミノスグソバデス。",
+    "seconds": 1.77,
+    "sha256": "5d2691ee61f95244965415c11652cb44a1b20e5a67a6de8ae487ce732b04091e"
+  },
+  "train-03": {
+    "text": "海",
+    "kana": "ウミ",
+    "seconds": 0.925,
+    "sha256": "c64b46e54a9931129ec60372178796b6acf45ec142c37bbfe968ae5861ae3ff9"
+  },
+  "train-03-ex": {
+    "text": "窓から海が見えます。",
+    "kana": "マドカラウミガミエマス。",
+    "seconds": 1.519,
+    "sha256": "743b98b6adfe76c6e101d1c58241911f7b7be17f4c332653d4a4c4ba851b1045"
+  },
+  "train-04": {
+    "text": "乗る",
+    "kana": "ノル",
+    "seconds": 0.444,
+    "sha256": "45780fc52ba2c807fd8cf2e82c6af9a3a65448d0bd9e7068b7e0cdd68df4c966"
+  },
+  "train-04-ex": {
+    "text": "どの電車に乗るの？",
+    "kana": "ドノデンシャニノルノ？",
+    "seconds": 1.353,
+    "sha256": "594175e8ac6994cb86eedceafcca59d8e55f834ed258ebf0d3f073fd510df9ce"
+  },
+  "train-05": {
+    "text": "乗り換える",
+    "kana": "ノリカエル",
+    "seconds": 0.818,
+    "sha256": "7f435bb2cac5958c327e254b9e14c41f9a56e1e2d49ea27b0bd09182898ddf05"
+  },
+  "train-05-ex": {
+    "text": "次の駅でバスに乗り換える。",
+    "kana": "ツギノエキデバスニノリカエル。",
+    "seconds": 2.484,
+    "sha256": "5a73db93b1d9ec34c4a05f617fbf14523b653aa8427f0f59031495eaebd1a549"
+  },
+  "train-06": {
+    "text": "急行",
+    "kana": "キューコー",
+    "seconds": 1.125,
+    "sha256": "7a9615330ee5c607ccbfb4b693a4a1485fdac18296fd6621576cfcf41a75c98f"
+  },
+  "train-06-ex": {
+    "text": "急行はこの駅に止まりますか。",
+    "kana": "キューコーワコノエキニトマリマスカ。",
+    "seconds": 2.337,
+    "sha256": "28b24e96931d316c14fcf0d204dc1a81701488fbde70825f724d78e26a698099"
+  },
+  "train-07": {
+    "text": "出発",
+    "kana": "シュッパツ",
+    "seconds": 0.894,
+    "sha256": "9f30d0292c6693b1c6f68853964be657cb7fa0f8896f569c78f0a695100d6876"
+  },
+  "train-07-ex": {
+    "text": "電車はあとごふんで出発します。",
+    "kana": "デンシャワアトゴフンデシュッパツシマス。",
+    "seconds": 2.598,
+    "sha256": "e8515cf5259f9e709fa54a90785d46bb89d43984a98771e73fcaf1e290eafc28"
+  },
+  "train-08": {
+    "text": "片道",
+    "kana": "カタミチ",
+    "seconds": 1.079,
+    "sha256": "1b59556b3e488ff61bdf3400f497a81a461a5cf63a27cecc0597600ac721372c"
+  },
+  "train-08-ex": {
+    "text": "海まで片道一時間です。",
+    "kana": "ウミマデカタミチイチジカンデス。",
+    "seconds": 2.149,
+    "sha256": "b3ecbd0a444427adb1f7ca1109fbf8b8e43e9498ded0d5d7c7a11403ca9e3a24"
+  },
+  "train-09": {
+    "text": "通勤",
+    "kana": "ツーキン",
+    "seconds": 1.305,
+    "sha256": "a450e5c6c8a35a12caf295f0560cb5a131e2810888e170bb5fc7d4bde6fc880e"
+  },
+  "train-09-ex": {
+    "text": "父は毎日電車で通勤しています。",
+    "kana": "チチワマイニチデンシャデツーキンシテイマス。",
+    "seconds": 3.033,
+    "sha256": "418c98f0be3790e09b1b64c571bab22740793cfd7835169b21cd959cc70c5422"
+  },
+  "train-10": {
+    "text": "到着",
+    "kana": "トーチャク",
+    "seconds": 1.101,
+    "sha256": "c7683d4ab49e1e7b147f8d01f7f4509a9552eb2ebf4b32117fedd53ae63c3185"
+  },
+  "train-10-ex": {
+    "text": "まもなく終点に到着します。",
+    "kana": "マモナクシューテンニトーチャクシマス。",
+    "seconds": 2.135,
+    "sha256": "e598d65710726e7371d87c1bfea4a9c3739be2d20feaa85c5d7b759cff4572a7"
+  },
+  "train-11": {
+    "text": "車内",
+    "kana": "シャナイ",
+    "seconds": 0.975,
+    "sha256": "f555d265adc11689ed68d3dec22d059b659a8dfc56c2713c50f64ca34d9069e0"
+  },
+  "train-11-ex": {
+    "text": "車内では通話をお控えください。",
+    "kana": "シャナイデワツーワヲオヒカエクダサイ。",
+    "seconds": 2.302,
+    "sha256": "90e3736d52cbec263256770dd15efd342b3a025b8919472db813aaf2c548a65a"
+  },
+  "train-12": {
+    "text": "眺め",
+    "kana": "ナガメ",
+    "seconds": 0.614,
+    "sha256": "7f88d4600989b357bff31375c281b4f6fb31f963af52dcaad6ae678f66a9b09b"
+  },
+  "train-12-ex": {
+    "text": "この席からの眺めは最高だ。",
+    "kana": "コノセキカラノナガメワサイコーダ。",
+    "seconds": 2.567,
+    "sha256": "78268f47212085b58cdfae23fb9389b0860a5f21521e1eb00134235f3c9f1f45"
+  },
+  "train-13": {
+    "text": "運賃",
+    "kana": "ウンチン",
+    "seconds": 0.659,
+    "sha256": "e6b275e4f8d4f3f017ebdcb6040db8b6d30529438668ce73a30fcc0354c99381"
+  },
+  "train-13-ex": {
+    "text": "子供の運賃は大人の半額です。",
+    "kana": "コドモノウンチンワオトナノハンガクデス。",
+    "seconds": 2.813,
+    "sha256": "da32fd6cf23cc57b3ffb8f18889dbd1f252e4b7d5a394068c63293de03e6c647"
+  },
+  "train-14": {
+    "text": "上り",
+    "kana": "ノボリ",
+    "seconds": 0.51,
+    "sha256": "c3adc5c17db24cc7863eaa062d152351e334c9486abc92518fc2d971508cf499"
+  },
+  "train-14-ex": {
+    "text": "上りの列車が遅れています。",
+    "kana": "ノボリノレッシャガオクレテイマス。",
+    "seconds": 1.925,
+    "sha256": "bd4a2e6da621a25789819d144124c3b53bf96b9fed7cd71a6a596c085d599b5b"
+  },
+  "train-15": {
+    "text": "徐行",
+    "kana": "ジョコー",
+    "seconds": 0.783,
+    "sha256": "a3f12e80385961f7cd41c5b3428cd38bcfb9104da2327858de47656cc2de7460"
+  },
+  "train-15-ex": {
+    "text": "強風のため、電車は橋の上で徐行した。",
+    "kana": "キョーフーノタメ、デンシャワハシノウエデジョコーシタ。",
+    "seconds": 3.911,
+    "sha256": "670d802b47b691e14e29a348e716d2c59d5cd9ab6937f6c2151e8019ae112c30"
+  },
+  "train-16": {
+    "text": "見合わせる",
+    "kana": "ミアワセル",
+    "seconds": 1.011,
+    "sha256": "76a124fb10923f240b7da188da6d05522906da2b05f0d3250f9df5d81386f1ad"
+  },
+  "train-16-ex": {
+    "text": "大雨のため、運転を見合わせることになった。",
+    "kana": "オーアメノタメ、ウンテンヲミアワセルコトニナッタ。",
+    "seconds": 3.632,
+    "sha256": "7ec3dba7c344773e54226b813a51120e175dae5a2fa1aa53e6b634619c7fcef6"
+  },
+  "cafe-01": {
+    "text": "コーヒー",
+    "kana": "コーヒー",
+    "seconds": 1.315,
+    "sha256": "9b53703814c240ac0486ec4f5913a67b36cc5ca7150598124c151800d4908c7c"
+  },
+  "cafe-01-ex": {
+    "text": "窓のそばでコーヒーを飲みます。",
+    "kana": "マドノソバデコーヒーヲノミマス。",
+    "seconds": 2.069,
+    "sha256": "15dd5dfd0596519c491be82bd76fec7c3b938cd9721d897a696fa71f62046dd3"
+  },
+  "cafe-02": {
+    "text": "窓",
+    "kana": "マド",
+    "seconds": 0.562,
+    "sha256": "fc2fa3b29cddcab4045cce93c5d8857380b689b4b82ffd8fbac1986ee1dc30ef"
+  },
+  "cafe-02-ex": {
+    "text": "窓を開けてもいいですか。",
+    "kana": "マドヲアケテモイイデスカ。",
+    "seconds": 1.943,
+    "sha256": "0c71b921ff4d23d2ff758023f0979aef7aec42b4853cfddb0a00560adf9e0989"
+  },
+  "cafe-03": {
+    "text": "店",
+    "kana": "ミセ",
+    "seconds": 0.955,
+    "sha256": "7831fdfe7ff4d0182c9133e5c7b7069f94dea60ee95f69649370adfab62beb64"
+  },
+  "cafe-03-ex": {
+    "text": "この店は朝八時にあきます。",
+    "kana": "コノミセワアサハチジニアキマス。",
+    "seconds": 2.142,
+    "sha256": "34823c59eb9ce89153baeb821689760196cfeec792aeaa96626cda6decc615c8"
+  },
+  "cafe-04": {
+    "text": "甘い",
+    "kana": "アマイ",
+    "seconds": 0.516,
+    "sha256": "292ae6548d813f86e768fc5238d3555a2d3a1c1242e003f91022fdbe7d89fe5e"
+  },
+  "cafe-04-ex": {
+    "text": "このケーキは甘いですか。",
+    "kana": "コノケーキワアマイデスカ。",
+    "seconds": 2.114,
+    "sha256": "8d0b801b8e2027bc343edbc4bf9cbea8db5a2fe3bd27eb2af79588ddfb756aac"
+  },
+  "cafe-05": {
+    "text": "喫茶店",
+    "kana": "キッサテン",
+    "seconds": 1.101,
+    "sha256": "8f0cec8c110ede2644443e50e39cb7c55f1311ee292c40b505dfcb14874ba0db"
+  },
+  "cafe-05-ex": {
+    "text": "駅前の喫茶店で会いましょう。",
+    "kana": "エキマエノキッサテンデアイマショー。",
+    "seconds": 2.146,
+    "sha256": "4d39a2a00f17457894af0c5c560a2496f2debec60d6dd1736a07713ce1e39340"
+  },
+  "cafe-06": {
+    "text": "選ぶ",
+    "kana": "エラブ",
+    "seconds": 0.503,
+    "sha256": "55ca8f47c254a3770ad4a93eb1a13af75d1a522bfd6dc1eaed22958bc27bae4d"
+  },
+  "cafe-06-ex": {
+    "text": "いつも窓側の席を選ぶ。",
+    "kana": "イツモマドガワノセキヲエラブ。",
+    "seconds": 1.942,
+    "sha256": "cba07306019f19026d34791f2cf3fad36e9cd9cc46114dd7731147924b2e9647"
+  },
+  "cafe-07": {
+    "text": "砂糖",
+    "kana": "サトー",
+    "seconds": 1.345,
+    "sha256": "23a188e983c7112492172a1e25bf8ea14c970599ede8f994d858776a64e44e9a"
+  },
+  "cafe-07-ex": {
+    "text": "砂糖は入れないでください。",
+    "kana": "サトーワイレナイデクダサイ。",
+    "seconds": 1.835,
+    "sha256": "7cf959f39caefb336dec2d34227d24a534b0646f41cfda3e6552b0acf7e299e9"
+  },
+  "cafe-08": {
+    "text": "注文",
+    "kana": "チューモン",
+    "seconds": 1.24,
+    "sha256": "df00a3d2794b9330ce6867483fadd194e77d5c671a72ba3cd25707c28bd2f6a0"
+  },
+  "cafe-08-ex": {
+    "text": "サンドイッチを注文しました。",
+    "kana": "サンドイッチヲチューモンシマシタ。",
+    "seconds": 2.506,
+    "sha256": "fa1eba979dac99b02469ad00df879143265841f9f49972ba68a55f101fd841b3"
+  },
+  "cafe-09": {
+    "text": "香り",
+    "kana": "カオリ",
+    "seconds": 0.882,
+    "sha256": "8d2b49ba9de27511b9404e3cedb4c63a43cab43b21fd24ac04061b85dc2a4501"
+  },
+  "cafe-09-ex": {
+    "text": "店にコーヒーの香りが広がった。",
+    "kana": "ミセニコーヒーノカオリガヒロガッタ。",
+    "seconds": 2.397,
+    "sha256": "5dfa15ae8720e9d2a265602e8a6f9351c47f14dc1d9d6dd03805b9e1bfe77b1e"
+  },
+  "cafe-10": {
+    "text": "好み",
+    "kana": "コノミ",
+    "seconds": 0.937,
+    "sha256": "b26089fa001c9982909965972e20e18d73324cc96eb0d1b56ed899ffe1fddff4"
+  },
+  "cafe-10-ex": {
+    "text": "この酸味が私の好みです。",
+    "kana": "コノサンミガワタシノコノミデス。",
+    "seconds": 2.345,
+    "sha256": "b731c0884e3ffe40bdd274b9db05e9ab15bb00a749c26e7da99a6ae7b411e853"
+  },
+  "cafe-11": {
+    "text": "追加",
+    "kana": "ツイカ",
+    "seconds": 1.32,
+    "sha256": "6ed023cb134aec74076460678c46e0248b216caa1cdf61981c044e384963af74"
+  },
+  "cafe-11-ex": {
+    "text": "ケーキを一つ追加できますか。",
+    "kana": "ケーキヲヒトツツイカデキマスカ。",
+    "seconds": 2.645,
+    "sha256": "c1364956817cb380d0fc0564790578f9c28cf0d389a3da57ee3cb4fbeb6c72e5"
+  },
+  "cafe-12": {
+    "text": "休憩",
+    "kana": "キューケー",
+    "seconds": 1.39,
+    "sha256": "d43dbd118812ba9c541af3acd47bd4e048a776f4b40cbf3f000048447e3609d6"
+  },
+  "cafe-12-ex": {
+    "text": "ここで少し休憩しよう。",
+    "kana": "ココデスコシキューケーシヨー。",
+    "seconds": 2.32,
+    "sha256": "08154dd79f790a9067c6a46eeeb43c48f7787f6bb8901f6bd7eebb00da493375"
+  },
+  "cafe-13": {
+    "text": "代金",
+    "kana": "ダイキン",
+    "seconds": 0.631,
+    "sha256": "5d32c6e32f4cd391a0ee7149648b3e4ed880af0e0f148e64e0bad9c32264cc0d"
+  },
+  "cafe-13-ex": {
+    "text": "代金は先にお支払いください。",
+    "kana": "ダイキンワサキニオシハライクダサイ。",
+    "seconds": 2.321,
+    "sha256": "b14de7f7a48176f1759f2ddea6c09939d640aada8e1d85698266468a94f45c30"
+  },
+  "cafe-14": {
+    "text": "満席",
+    "kana": "マンセキ",
+    "seconds": 0.963,
+    "sha256": "6c766720e582ed2b454e9ffdbd96c1915a4eb72e65bf2ee52e1903edb9e6d545"
+  },
+  "cafe-14-ex": {
+    "text": "窓側はもう満席だった。",
+    "kana": "マドガワワモーマンセキダッタ。",
+    "seconds": 1.944,
+    "sha256": "2d05e26ceac9c28eb6a50462c826b0255b955aa11738ec5995b9421419cb8efb"
+  },
+  "cafe-15": {
+    "text": "くつろぐ",
+    "kana": "クツログ",
+    "seconds": 1.29,
+    "sha256": "0100bf8b2b33a721b0014f53ecff8024eb83572d75d3a54d20b92ecff7f64df4"
+  },
+  "cafe-15-ex": {
+    "text": "ソファでコーヒーを飲みながらくつろぐ。",
+    "kana": "ソファデコーヒーヲノミナガラクツログ。",
+    "seconds": 2.338,
+    "sha256": "57901302acde6c90a0365320f2ba35eabc522370fc055f5bfe72c197047ad112"
+  },
+  "cafe-16": {
+    "text": "お代わり",
+    "kana": "オカワリ",
+    "seconds": 0.67,
+    "sha256": "859b296f993b9611cd8a20855148c459e3cfe125168c350b77914cd6ee40dbcd"
+  },
+  "cafe-16-ex": {
+    "text": "コーヒーのお代わりはいかがですか。",
+    "kana": "コーヒーノオカワリワイカガデスカ。",
+    "seconds": 2.484,
+    "sha256": "ec6c04bd0e4fadfab14eba57c51f30564ec7efec983e4994f15f633c844a4b61"
+  },
+  "rain-01": {
+    "text": "傘",
+    "kana": "カサ",
+    "seconds": 1.235,
+    "sha256": "82cdd02d3854606ebda7a42973180b3b7e1355198747866a216ce4e8adf2b7a8"
+  },
+  "rain-01-ex": {
+    "text": "赤い傘をさして、駅まで歩きました。",
+    "kana": "アカイカサヲサシテ、エキマデアルキマシタ。",
+    "seconds": 3.538,
+    "sha256": "8acf736a347055e9dfb43a61af5dc9113f725f23b31c77f3ce12c577cc617551"
+  },
+  "rain-02": {
+    "text": "雨",
+    "kana": "アメ",
+    "seconds": 0.463,
+    "sha256": "871618d5b3795e817ebfa980e1ffd8ff1523f7321c6d5514ba1bb2ad40fb7568"
+  },
+  "rain-02-ex": {
+    "text": "朝からずっと雨が降っています。",
+    "kana": "アサカラズットアメガフッテイマス。",
+    "seconds": 2.357,
+    "sha256": "9b6d70c0a4921abfbe33758813ad9d31a4037849188a7f0d7215e21f7f56e29d"
+  },
+  "rain-03": {
+    "text": "赤い",
+    "kana": "アカイ",
+    "seconds": 0.572,
+    "sha256": "f6a4920799dc5fcfd043e14d54e860bf3131e1fe692a1741cf0ace76bf53e29b"
+  },
+  "rain-03-ex": {
+    "text": "あの赤い傘はだれのですか。",
+    "kana": "アノアカイカサワダレノデスカ。",
+    "seconds": 2.107,
+    "sha256": "67b83160add3c284b10b558a522c3146eabd8dcc123fa7d0d2deb88bac646b75"
+  },
+  "rain-04": {
+    "text": "道",
+    "kana": "ミチ",
+    "seconds": 0.725,
+    "sha256": "cdac3f32d14a77ccef95186d956f1c805cd340a354391ac2c6f1836d7fe3b581"
+  },
+  "rain-04-ex": {
+    "text": "この道をまっすぐ行ってください。",
+    "kana": "コノミチヲマッスグイッテクダサイ。",
+    "seconds": 2.175,
+    "sha256": "08b7c140104045193b27f413b026e35fce0f2b693ef2a4a986d137f65e62d1b7"
+  },
+  "rain-05": {
+    "text": "濡れる",
+    "kana": "ヌレル",
+    "seconds": 0.601,
+    "sha256": "fe48a3a258c68192fd8313b476742ee9902c7386460fef7a82cc4dc3e1f2628e"
+  },
+  "rain-05-ex": {
+    "text": "靴が濡れるから、こっちを通ろう。",
+    "kana": "クツガヌレルカラ、コッチヲトーロー。",
+    "seconds": 3.003,
+    "sha256": "bda6478e2c8d49bd29b0de491ac71f9a7cdcf9b7687b82cf65a36f54d03a3087"
+  },
+  "rain-06": {
+    "text": "天気予報",
+    "kana": "テンキヨホー",
+    "seconds": 1.282,
+    "sha256": "8576a2d6b6e0550fc8d01dbd3a959a8590d4276ac6505c4ce11ab006f33911be"
+  },
+  "rain-06-ex": {
+    "text": "天気予報によると、午後は雨だそうです。",
+    "kana": "テンキヨホーニヨルト、ゴゴワアメダソーデス。",
+    "seconds": 3.451,
+    "sha256": "12388b732ee07a9adc7bd39d5e02100272c44dd2d75104e8e5085dcf55abb452"
+  },
+  "rain-07": {
+    "text": "滑る",
+    "kana": "スベル",
+    "seconds": 1.052,
+    "sha256": "7e37238c78268b82ef1c01363752e8aa5f9740033c3c0365065bd17845f6e0de"
+  },
+  "rain-07-ex": {
+    "text": "この坂は雨の日によく滑る。",
+    "kana": "コノサカワアメノヒニヨクスベル。",
+    "seconds": 2.484,
+    "sha256": "7e964939d21cb4e427c8308c2d2f655c41c0b005e5b0fcd81235c9155692305e"
+  },
+  "rain-08": {
+    "text": "止む",
+    "kana": "ヤム",
+    "seconds": 0.481,
+    "sha256": "843c2906fac411d5d475362708e3638afc8654ee32cdbf70a9a09e5213412c91"
+  },
+  "rain-08-ex": {
+    "text": "雨が止むまで、ここで待とう。",
+    "kana": "アメガヤムマデ、ココデマトー。",
+    "seconds": 2.559,
+    "sha256": "49809921d9a428181fe0c21e4934313242587664a16aaaf77c2fa2e46dd56f6b"
+  },
+  "rain-09": {
+    "text": "突然",
+    "kana": "トツゼン",
+    "seconds": 1.275,
+    "sha256": "88d5a5899dcf1da3f9176e2f9f027c437d3018180887fe836988f0a5ff3408c5"
+  },
+  "rain-09-ex": {
+    "text": "突然、雨が降り出した。",
+    "kana": "トツゼン、アメガフリダシタ。",
+    "seconds": 2.484,
+    "sha256": "1feab31a34118237055a6c1c251f2861c3e569b4c6e2ea0a74078644683306ac"
+  },
+  "rain-10": {
+    "text": "避ける",
+    "kana": "サケル",
+    "seconds": 1.072,
+    "sha256": "bec72caa03fec35535b82208b41c76d51bf80e702117281c0fb210a7b9a289a0"
+  },
+  "rain-10-ex": {
+    "text": "渋滞を避けるために、電車で行った。",
+    "kana": "ジュータイヲサケルタメニ、デンシャデイッタ。",
+    "seconds": 3.053,
+    "sha256": "bf8ebe73755513b377f8fd43046b7c82a0e9714a1b0f6fc18c670121934b443a"
+  },
+  "rain-11": {
+    "text": "梅雨",
+    "kana": "ツユ",
+    "seconds": 1.105,
+    "sha256": "22cb4464d97af58d6a49ff2df7991bb2ebd8f1cac56553299ac1a317f792ca96"
+  },
+  "rain-11-ex": {
+    "text": "梅雨に入ってから、雨の日が続いている。",
+    "kana": "ツユニハイッテカラ、アメノヒガツズイテイル。",
+    "seconds": 3.284,
+    "sha256": "e7f3e6064e802b7d0823c97ddae1f781ae815bd99369a33454536b5211413604"
+  },
+  "rain-12": {
+    "text": "予想",
+    "kana": "ヨソー",
+    "seconds": 1.032,
+    "sha256": "6d5ba43a894d0776e1585ab02d19bc9133d06ee56604fa1819410b41decf7933"
+  },
+  "rain-12-ex": {
+    "text": "雨は予想より早く止んだ。",
+    "kana": "アメワヨソーヨリハヤクヤンダ。",
+    "seconds": 1.999,
+    "sha256": "29ba2f6f251ba8e0db416c60d03b38219da8372839b14af490331e66878ead0d"
+  },
+  "rain-13": {
+    "text": "湿気",
+    "kana": "シッケ",
+    "seconds": 1.355,
+    "sha256": "30cac82ab31766f9a3aedb99e389a2c9fb74de649a36c388b91e8ee195865e2a"
+  },
+  "rain-13-ex": {
+    "text": "湿気で髪が広がってしまう。",
+    "kana": "シッケデカミガヒロガッテシマウ。",
+    "seconds": 2.192,
+    "sha256": "e269293d15ac20a0bcd9f4d1744f8bee9eafb2ac1a894956657f082ddbe626e0"
+  },
+  "rain-14": {
+    "text": "土砂降り",
+    "kana": "ドシャブリ",
+    "seconds": 0.685,
+    "sha256": "19c94bdec8c4156e3080b9ec33283bbc01b8880240596b61e022a414bb2bdc83"
+  },
+  "rain-14-ex": {
+    "text": "駅を出たとたん、土砂降りになった。",
+    "kana": "エキヲデタトタン、ドシャブリニナッタ。",
+    "seconds": 2.695,
+    "sha256": "9073aac5f7b667cada46534b61dee250b851c2eac919a1d3f481ee091ff42410"
+  },
+  "rain-15": {
+    "text": "水滴",
+    "kana": "スイテキ",
+    "seconds": 1.326,
+    "sha256": "3dc1f0690e165d0e0f673e394286a83649e32530f548c084ad08b57474d08320"
+  },
+  "rain-15-ex": {
+    "text": "傘の先から水滴が落ちた。",
+    "kana": "カサノサキカラスイテキガオチタ。",
+    "seconds": 2.567,
+    "sha256": "229736662a7938dc458cfb6a12cc8e7d6152e47d87cc2ba88366079cd9b17a56"
+  },
+  "rain-16": {
+    "text": "気配",
+    "kana": "ケハイ",
+    "seconds": 0.605,
+    "sha256": "7510b0e44db231e77b8b25ef6a7fbd05f230cdafe60e221a2f07a0d7f36e22a2"
+  },
+  "rain-16-ex": {
+    "text": "雨が止む気配はない。",
+    "kana": "アメガヤムケハイワナイ。",
+    "seconds": 1.579,
+    "sha256": "b27ba5ca9eb8595a8b3ab782716bb650d18a108f08038a28ae39b371ba768024"
+  },
+  "books-01": {
+    "text": "本",
+    "kana": "ホン",
+    "seconds": 0.391,
+    "sha256": "652767165d09248eabaa243e121ceb3c0b9b0dfe85225f877e8d7ef60eebd2af"
+  },
+  "books-01-ex": {
+    "text": "この本はとてもおもしろいです。",
+    "kana": "コノホンワトテモオモシロイデス。",
+    "seconds": 2.484,
+    "sha256": "40a6c3cf26120c0b634a39a54e93c5596a284d9f94fccb3521b8af2186b33de6"
+  },
+  "books-02": {
+    "text": "読む",
+    "kana": "ヨム",
+    "seconds": 0.537,
+    "sha256": "7b646f985c6ac9d0e3e8974d183bb944406ee5af1b109ecdf706bd3a5478d5bf"
+  },
+  "books-02-ex": {
+    "text": "寝る前に本を読む。",
+    "kana": "ネルマエニホンヲヨム。",
+    "seconds": 1.398,
+    "sha256": "779e66173d87dba0482f6c4d8fbdafffa3f4f4f3f6caf4c701d922c1fa6cbcb5"
+  },
+  "books-03": {
+    "text": "図書館",
+    "kana": "トショカン",
+    "seconds": 1.345,
+    "sha256": "05ca6cddcc1c1b2243b15ad6f807df21e0ca79a3156b5ff9722e3db84d4100d8"
+  },
+  "books-03-ex": {
+    "text": "図書館で友達と勉強しました。",
+    "kana": "トショカンデトモダチトベンキョーシマシタ。",
+    "seconds": 2.807,
+    "sha256": "b3047b11acf000e99a126f817f145e729e15d0fc6e64f19092e2552ac5ad8c9f"
+  },
+  "books-04": {
+    "text": "借りる",
+    "kana": "カリル",
+    "seconds": 0.913,
+    "sha256": "1983c6c96e8f7bcc35363fb858840e473de51f70416990c619de2dfd61c3400b"
+  },
+  "books-04-ex": {
+    "text": "毎週、図書館で本を二冊借りる。",
+    "kana": "マイシュー、トショカンデホンヲニサツカリル。",
+    "seconds": 3.094,
+    "sha256": "9b0490839b9ddb08ff020912e3e2c09826ed89dd33d5580a72aa83277b568ef4"
+  },
+  "books-05": {
+    "text": "返す",
+    "kana": "カエス",
+    "seconds": 1.255,
+    "sha256": "4930aff36edbac46f1e6bd6e041342c7b070e679982bb0f45c2bea48f8780f1b"
+  },
+  "books-05-ex": {
+    "text": "図書館に本を返すのを忘れた。",
+    "kana": "トショカンニホンヲカエスノヲワスレタ。",
+    "seconds": 2.532,
+    "sha256": "c57a0cb1e0bbb5e36abc00052ff767842045068a497da9159fdcace27753abb6"
+  },
+  "books-06": {
+    "text": "探す",
+    "kana": "サガス",
+    "seconds": 0.794,
+    "sha256": "30217d98b65dee8048470b64ab6bebd45f9c559ab4dbd39feeb8d4afc12d4da7"
+  },
+  "books-06-ex": {
+    "text": "一緒に絵本を探す？",
+    "kana": "イッショニエホンヲサガス？",
+    "seconds": 1.511,
+    "sha256": "50e6cb61559baf8b2735215cfc65fc015b7645f7bdcdd20b74cf8e60c37cd14e"
+  },
+  "books-07": {
+    "text": "調べる",
+    "kana": "シラベル",
+    "seconds": 1.101,
+    "sha256": "9b573fcbfe3b61a3c6f48f24acd58ed4f6f72228a845d3c412c369a9595b2b6c"
+  },
+  "books-07-ex": {
+    "text": "辞書で言葉の意味を調べる。",
+    "kana": "ジショデコトバノイミヲシラベル。",
+    "seconds": 1.962,
+    "sha256": "3b07c6296aab41b56231925eb26bcc7339902312368d6ca935a4ca5f665d4d2f"
+  },
+  "books-08": {
+    "text": "小説",
+    "kana": "ショーセツ",
+    "seconds": 1.443,
+    "sha256": "059251714c71ef945398ffef494bbbef801dca63632ac7367e5da83fc17106c1"
+  },
+  "books-08-ex": {
+    "text": "この小説を読んだことがありますか。",
+    "kana": "コノショーセツヲヨンダコトガアリマスカ。",
+    "seconds": 2.94,
+    "sha256": "182e02c941c013749da7625559c998188efdc9c65e3caf061d182df4d407fc32"
+  },
+  "books-09": {
+    "text": "著者",
+    "kana": "チョシャ",
+    "seconds": 1.275,
+    "sha256": "15e1c58f380263d2e39324fd94982c53cee749ac1957e56aaa91f72a1202907b"
+  },
+  "books-09-ex": {
+    "text": "この本の著者は医者です。",
+    "kana": "コノホンノチョシャワイシャデス。",
+    "seconds": 2.237,
+    "sha256": "53d272deedff3960f7a4711032ac3e7ab25d7f47bbaac42bcf38f92a1aa878cf"
+  },
+  "books-10": {
+    "text": "内容",
+    "kana": "ナイヨー",
+    "seconds": 0.672,
+    "sha256": "9e29dd367b50db3119f2d49d0296529b7393f7ab4f40cd947d4d70f8ed7aec85"
+  },
+  "books-10-ex": {
+    "text": "本の内容を一言で説明してください。",
+    "kana": "ホンノナイヨーヲヒトコトデセツメーシテクダサイ。",
+    "seconds": 3.095,
+    "sha256": "b61fae6ba9f544cd316fade51efccb0c0ee087b43d449ec3c0bd8cbb24727eca"
+  },
+  "books-11": {
+    "text": "記事",
+    "kana": "キジ",
+    "seconds": 1.095,
+    "sha256": "91360d8654b4c1b58352027a0d78f5a930958ce5b2d2fada7ccf7126e53dd061"
+  },
+  "books-11-ex": {
+    "text": "雑誌で海の生き物についての記事を読んだ。",
+    "kana": "ザッシデウミノイキモノニツイテノキジヲヨンダ。",
+    "seconds": 3.029,
+    "sha256": "359268336ad29a0c5204777cfc68dd2c3c8da6a4234525630851f2aa79e229d3"
+  },
+  "books-12": {
+    "text": "参考",
+    "kana": "サンコー",
+    "seconds": 1.237,
+    "sha256": "7860616564f20e56c452fcda22a322af3315e8a53c06938918323f9a129a3c99"
+  },
+  "books-12-ex": {
+    "text": "この本はレポートの参考になった。",
+    "kana": "コノホンワレポートノサンコーニナッタ。",
+    "seconds": 2.614,
+    "sha256": "70e2c16297bd605a64f37c129073c0011e27adec8d1827c249cfb3c93b74ed13"
+  },
+  "books-13": {
+    "text": "索引",
+    "kana": "サクイン",
+    "seconds": 1.291,
+    "sha256": "db41401ea6439e9b17692da45efe1d0d5f496b26244e6e6641426ebca667b6ce"
+  },
+  "books-13-ex": {
+    "text": "巻末の索引で人名を調べた。",
+    "kana": "カンマツノサクインデジンメーヲシラベタ。",
+    "seconds": 2.908,
+    "sha256": "7beac30b279f532101fef119ad76da054233fa455df895e6e2fa1f8ae6c5097a"
+  },
+  "books-14": {
+    "text": "引用",
+    "kana": "インヨー",
+    "seconds": 0.62,
+    "sha256": "3b0d8def65d285ab09fa197f2b7c793600c1dac217415df6a253d36a2ab09355"
+  },
+  "books-14-ex": {
+    "text": "論文から一文を引用した。",
+    "kana": "ロンブンカライチブンヲインヨーシタ。",
+    "seconds": 2.099,
+    "sha256": "1a3daa7a3a9ed794059910ce4715b7a06bf28d0e1c2a35ea33baaba73465e108"
+  },
+  "books-15": {
+    "text": "貸し出し",
+    "kana": "カシダシ",
+    "seconds": 1.354,
+    "sha256": "6e8a08f2ace215c221eafb767f8f5608248182a71cd289568124b08cd02d0a59"
+  },
+  "books-15-ex": {
+    "text": "雑誌の貸し出しは一人三冊までです。",
+    "kana": "ザッシノカシダシワヒトリサンサツマデデス。",
+    "seconds": 3.378,
+    "sha256": "5d8b2f518d08864452a770e94cb3767ac5d612efcccc7f8fb5e233f021116e7e"
+  },
+  "books-16": {
+    "text": "目録",
+    "kana": "モクロク",
+    "seconds": 0.763,
+    "sha256": "bf147a5adca9ef5c06e2ac0884f7c143df3ca6c14e3f8b9226779adb681fdb75"
+  },
+  "books-16-ex": {
+    "text": "蔵書の目録を著者名で検索した。",
+    "kana": "ゾーショノモクロクヲチョシャメーデケンサクシタ。",
+    "seconds": 3.378,
+    "sha256": "874d2392d1bdfdf852127cd3a95701453300a7d44ba3070d3e8dd60ba68c26cf"
+  },
+  "food-01": {
+    "text": "ラーメン",
+    "kana": "ラーメン",
+    "seconds": 0.574,
+    "sha256": "9719e111a00bf977854540c43d479e0a6c9c724914a480efe6c29fa0a562f5bf"
+  },
+  "food-01-ex": {
+    "text": "お昼にラーメンを食べました。",
+    "kana": "オヒルニラーメンヲタベマシタ。",
+    "seconds": 1.818,
+    "sha256": "9934f8bb0da1d60d8c9283f801abd63291add6de564ef911e0395af249b11902"
+  },
+  "food-02": {
+    "text": "箸",
+    "kana": "ハシ",
+    "seconds": 1.156,
+    "sha256": "3167d88aa14ae4ca9767bf851905cee80c059fc164077e92b71640d1e9fdc91e"
+  },
+  "food-02-ex": {
+    "text": "箸をもう一膳ください。",
+    "kana": "ハシヲモーイチゼンクダサイ。",
+    "seconds": 1.759,
+    "sha256": "1d901bd43121dfc2cfd6cb0eae86d8480a0d5a8152861f728d299e25455b16df"
+  },
+  "food-03": {
+    "text": "食べる",
+    "kana": "タベル",
+    "seconds": 0.606,
+    "sha256": "5ce2905177c7593a513ae8f8d6299adad912dd155e6ecde5349f37c451ec1ca0"
+  },
+  "food-03-ex": {
+    "text": "父はいつも卵から食べる。",
+    "kana": "チチワイツモタマゴカラタベル。",
+    "seconds": 2.349,
+    "sha256": "9354bdf63421427228f4488bd89853a23fb87923823e18be7f0d5b1cee4237d2"
+  },
+  "food-04": {
+    "text": "おいしい",
+    "kana": "オイシイ",
+    "seconds": 0.647,
+    "sha256": "70a3f9078270649ca21306961f7998e6c8bab6d7d22c086798d020ab5c6eff63"
+  },
+  "food-04-ex": {
+    "text": "ここのラーメンはおいしいです。",
+    "kana": "ココノラーメンワオイシイデス。",
+    "seconds": 2.223,
+    "sha256": "9fc36f46360a6d3cd15ef8ac37b03b7cb3f3f88eef6a57db8ecfe7fdbe1f4aec"
+  },
+  "food-05": {
+    "text": "味",
+    "kana": "アジ",
+    "seconds": 0.419,
+    "sha256": "2eb8c7653d90b242a816a92464595e36af0f6b176e3292dc696299bace90edd4"
+  },
+  "food-05-ex": {
+    "text": "このスープはどんな味ですか。",
+    "kana": "コノスープワドンナアジデスカ。",
+    "seconds": 2.498,
+    "sha256": "671b53b39b331046976f9f81c2b139e0a98ce1a20d26531134b80e1d551aa63e"
+  },
+  "food-06": {
+    "text": "スープ",
+    "kana": "スープ",
+    "seconds": 1.235,
+    "sha256": "ced1194c856fdc79898076508038babe54f9a63e25b56ecb61090c8003ab18dd"
+  },
+  "food-06-ex": {
+    "text": "先にスープを一口飲みます。",
+    "kana": "サキニスープヲヒトクチノミマス。",
+    "seconds": 2.237,
+    "sha256": "9617d0d29b80fc914df8453477dc3e80df55162109e4a0601d038b4b103cf9aa"
+  },
+  "food-07": {
+    "text": "焼く",
+    "kana": "ヤク",
+    "seconds": 0.512,
+    "sha256": "0cd7e021c9124fecc819f54e764d4cf33f4f448d0a81e89f43a3e174448ba5e2"
+  },
+  "food-07-ex": {
+    "text": "兄が台所で餃子を焼く。",
+    "kana": "アニガダイドコロデギョーザヲヤク。",
+    "seconds": 2.18,
+    "sha256": "6b7314c67c7cccee6669b1cd85b00706ecd537115b84c0593bfa2ebe04b56c87"
+  },
+  "food-08": {
+    "text": "濃い",
+    "kana": "コイ",
+    "seconds": 1.055,
+    "sha256": "5844e78a4840e373bb76e138f9cacc4f4e128d2c4e0c45a2ac9f8f88dbc8b800"
+  },
+  "food-08-ex": {
+    "text": "このラーメンは少し味が濃い。",
+    "kana": "コノラーメンワスコシアジガコイ。",
+    "seconds": 2.484,
+    "sha256": "0e496c469986f1b4b20a1ace8672ed5c8a860cc075d0d10dbcb5585eca3617ca"
+  },
+  "food-09": {
+    "text": "材料",
+    "kana": "ザイリョー",
+    "seconds": 1.06,
+    "sha256": "e5d127a061ae0b41dbb8384f124809beda5e92b93f65fd3c458fe64a598cad68"
+  },
+  "food-09-ex": {
+    "text": "スープの材料は鶏肉と野菜だけです。",
+    "kana": "スープノザイリョーワトリニクトヤサイダケデス。",
+    "seconds": 3.378,
+    "sha256": "2eb60b07770776a897643ef54f34886b9116c795f7e8056bfb3f13c77d87c9c4"
+  },
+  "food-10": {
+    "text": "食欲",
+    "kana": "ショクヨク",
+    "seconds": 1.525,
+    "sha256": "4f4d2012e8803e993fe1e7c1f399e2524e661a58c4cd943c5d74e3f21ad5de5d"
+  },
+  "food-10-ex": {
+    "text": "この香りで食欲が出てきた。",
+    "kana": "コノカオリデショクヨクガデテキタ。",
+    "seconds": 2.483,
+    "sha256": "7b071046c613485240a5e6fdf94540cdbf0afc0bd04ff785c50cdf5df6036c40"
+  },
+  "food-11": {
+    "text": "量",
+    "kana": "リョー",
+    "seconds": 0.472,
+    "sha256": "a999c616b2c525a0625407f85632112743267022f07a61bfb43063fefade1a33"
+  },
+  "food-11-ex": {
+    "text": "麺の量は選べますか。",
+    "kana": "メンノリョーワエラベマスカ。",
+    "seconds": 1.686,
+    "sha256": "42d464555d9c08dc1616e6cf58007954d00c4648c869d0d7046df7075b5aff77"
+  },
+  "food-12": {
+    "text": "残す",
+    "kana": "ノコス",
+    "seconds": 1.291,
+    "sha256": "25bf976652da5b47d92a033d9469569e47d1c0e9f7b4f82d785e34ae6a7e1d25"
+  },
+  "food-12-ex": {
+    "text": "私は卵を最後まで残す。",
+    "kana": "ワタシワタマゴヲサイゴマデノコス。",
+    "seconds": 2.394,
+    "sha256": "8d78d6cd467a584e7912b829b3db316575014e26f27347eaa1cb72be015942c9"
+  },
+  "food-13": {
+    "text": "煮込む",
+    "kana": "ニコム",
+    "seconds": 0.623,
+    "sha256": "5416d08c1e95376d1d64429db9058ede230ba50c48e9d745aebecd80195ace49"
+  },
+  "food-13-ex": {
+    "text": "豚骨を弱火でじっくり煮込む。",
+    "kana": "トンコツヲヨワビデジックリニコム。",
+    "seconds": 2.282,
+    "sha256": "2935f40163d505c70885284b9e8aac06756192815b13085d9846720a3eea3bbb"
+  },
+  "food-14": {
+    "text": "調味料",
+    "kana": "チョーミリョー",
+    "seconds": 1.338,
+    "sha256": "6502799529884b91ea9b9003a16934da2db5195e2f1aa4e176c1e0d07359700e"
+  },
+  "food-14-ex": {
+    "text": "卓上の調味料で味を調える。",
+    "kana": "タクジョーノチョーミリョーデアジヲトトノエル。",
+    "seconds": 2.503,
+    "sha256": "64eddd999290925b16256c702c742f0e8b48198f621ff48819983ea9e65d3fc9"
+  },
+  "food-15": {
+    "text": "風味",
+    "kana": "フーミ",
+    "seconds": 0.518,
+    "sha256": "a7719ea56a42f6ba168e82efc99a51769a8f0e797b756b3874c7537362f90cc6"
+  },
+  "food-15-ex": {
+    "text": "ごまを加えると風味が増す。",
+    "kana": "ゴマヲクワエルトフーミガマス。",
+    "seconds": 1.882,
+    "sha256": "337ff7aa9d57127980d47bbcf2ab22fc3827ccca7f785440de53d5edc2a769dd"
+  },
+  "food-16": {
+    "text": "手間",
+    "kana": "テマ",
+    "seconds": 1.086,
+    "sha256": "30ff6d362618437babff1a9ca0b0e14cb1680c9f57424b436b69dd7e6763e2ab"
+  },
+  "food-16-ex": {
+    "text": "このスープは作るのに手間がかかる。",
+    "kana": "コノスープワツクルノニテマガカカル。",
+    "seconds": 2.852,
+    "sha256": "e00de379f23443d28cf1b880d2af610dc479dbfd577892ce50d2b80ccc3be87c"
+  },
+  "night-01": {
+    "text": "花火",
+    "kana": "ハナビ",
+    "seconds": 0.563,
+    "sha256": "1d41a30712c340a6da02bfa320ef6f7d25d7c91b0112ecd48dd9518a045db975"
+  },
+  "night-01-ex": {
+    "text": "川のそばで花火を見ました。",
+    "kana": "カワノソバデハナビヲミマシタ。",
+    "seconds": 2.484,
+    "sha256": "e51b0d9aec9a67b4813ae657c1ece68940c8d8e9237f0366d30698d45adff1bd"
+  },
+  "night-02": {
+    "text": "空",
+    "kana": "ソラ",
+    "seconds": 0.606,
+    "sha256": "1a350e4b8036be4975bd6e9473d75ab629dacb340e490bfaf26129e50050ebfe"
+  },
+  "night-02-ex": {
+    "text": "空に大きな花火が上がった。",
+    "kana": "ソラニオーキナハナビガアガッタ。",
+    "seconds": 2.185,
+    "sha256": "c1c575344d37ff706ed7b60378b60548cf4be5ebc02f3508c8030b42afd2e8b1"
+  },
+  "night-03": {
+    "text": "夜",
+    "kana": "ヨル",
+    "seconds": 0.483,
+    "sha256": "d97809b400dada5b6e657f3bcee6a5189fd88491e49ce870dc5353cb5b08db15"
+  },
+  "night-03-ex": {
+    "text": "夏の夜は外で遊びます。",
+    "kana": "ナツノヨルワソトデアソビマス。",
+    "seconds": 2.059,
+    "sha256": "9544d1c48b16b0321263f20b4b55332944b16950884e76e38d0d9ab5d1921a90"
+  },
+  "night-04": {
+    "text": "音",
+    "kana": "オト",
+    "seconds": 0.492,
+    "sha256": "71e75a11f859417ac3995dd6299a4b081c824e621323c7337220db93ca633aea"
+  },
+  "night-04-ex": {
+    "text": "遠くで太鼓の音がします。",
+    "kana": "トークデタイコノオトガシマス。",
+    "seconds": 2.383,
+    "sha256": "1238dbc8685729eb18b1f943a10e2a53e2a73cd3d0de1326e0d99b15f569b1ac"
+  },
+  "night-05": {
+    "text": "色",
+    "kana": "イロ",
+    "seconds": 0.485,
+    "sha256": "b15b979b06e5a65e4bf919b1c616eaf3f3e60100cd9062b655bbe428f7e4d213"
+  },
+  "night-05-ex": {
+    "text": "どの色の花火が好きですか。",
+    "kana": "ドノイロノハナビガスキデスカ。",
+    "seconds": 2.059,
+    "sha256": "700cc6094f12121684ca288682f186ec453b4ade9955919f51c154bedfe1fbcc"
+  },
+  "night-06": {
+    "text": "祭り",
+    "kana": "マツリ",
+    "seconds": 0.582,
+    "sha256": "12bcecf3674ff10ff79efd5bb4abf8a6067804273dc4a526e97b4454d14483a2"
+  },
+  "night-06-ex": {
+    "text": "町の祭りに友達と行きます。",
+    "kana": "マチノマツリニトモダチトイキマス。",
+    "seconds": 2.251,
+    "sha256": "b570e9c625ea867d80ad4aa67be672420ba350b2caaab9e8143c62c307e60945"
+  },
+  "night-07": {
+    "text": "光る",
+    "kana": "ヒカル",
+    "seconds": 1.086,
+    "sha256": "a22d49e6faa240b6b0978f3f308cd9ca2bc1a02705057d86ee1b3a80b69c314a"
+  },
+  "night-07-ex": {
+    "text": "暗い道で子供の腕輪が光る。",
+    "kana": "クライミチデコドモノウデワガヒカル。",
+    "seconds": 2.331,
+    "sha256": "af824ced082e39e3a099a0512cb53d1f5e5d452046b670beeac09171f512e1bd"
+  },
+  "night-08": {
+    "text": "集まる",
+    "kana": "アツマル",
+    "seconds": 0.676,
+    "sha256": "d6f9e991472f4e50b478592282662eb0891638e2faa3ab3baa42502c1881c8a2"
+  },
+  "night-08-ex": {
+    "text": "夕方になると川辺に人が集まる。",
+    "kana": "ユーガタニナルトカワベニヒトガアツマル。",
+    "seconds": 2.642,
+    "sha256": "a43b926267678725757f453dbc5b4f2a371d6c19873b756b521c5d4b31b9f706"
+  },
+  "night-09": {
+    "text": "浴衣",
+    "kana": "ユカタ",
+    "seconds": 0.757,
+    "sha256": "1acc6153266bf0a9aeda2d5e4c45b97d045d50a6c053a8a8906762c536566898"
+  },
+  "night-09-ex": {
+    "text": "今年は自分で浴衣を着た。",
+    "kana": "コトシワジブンデユカタヲキタ。",
+    "seconds": 2.484,
+    "sha256": "3831a508eff3231c09e8a36bcfe2a6d1cb5b4ed2e06239b9d0685e8e9d0f0219"
+  },
+  "night-10": {
+    "text": "拍手",
+    "kana": "ハクシュ",
+    "seconds": 1.31,
+    "sha256": "abbb8fe62d1f153bba8ea9139e58e96aad8847c06c2a57bece212474d66388bc"
+  },
+  "night-10-ex": {
+    "text": "最後の花火に大きな拍手が起きた。",
+    "kana": "サイゴノハナビニオーキナハクシュガオキタ。",
+    "seconds": 2.758,
+    "sha256": "2f58dc06860e70a3369d8c8ebc4a928a0bb2736b06c58cc550196f499a381be2"
+  },
+  "night-11": {
+    "text": "混雑",
+    "kana": "コンザツ",
+    "seconds": 1.355,
+    "sha256": "64560b214dd9b199f07522af59007fda0003049c99e3cc65b41c68d5571307b8"
+  },
+  "night-11-ex": {
+    "text": "混雑を避けて少し早く帰った。",
+    "kana": "コンザツヲサケテスコシハヤクカエッタ。",
+    "seconds": 3.213,
+    "sha256": "1e0b1056dc4c02a0a7bff83bf7046053d43962b5da1a2597096f62ca4665c127"
+  },
+  "night-12": {
+    "text": "夢中",
+    "kana": "ムチュー",
+    "seconds": 0.948,
+    "sha256": "7859509fcd55515dca957ee6d7c41a17841e902b0ae94d2f46ec7f5ae7929fc9"
+  },
+  "night-12-ex": {
+    "text": "弟は金魚すくいに夢中だ。",
+    "kana": "オトートワキンギョスクイニムチューダ。",
+    "seconds": 2.208,
+    "sha256": "143084e24f0c8e429d2d764cab40425577c157a29b8478c20b22e81631ab8264"
+  },
+  "night-13": {
+    "text": "打ち上げる",
+    "kana": "ウチアゲル",
+    "seconds": 0.76,
+    "sha256": "ec09c7c257863a793807a9401a7b4d48127845e430643016a87f70efdda62212"
+  },
+  "night-13-ex": {
+    "text": "今夜は千発の花火を打ち上げる。",
+    "kana": "コンヤワセンパツノハナビヲウチアゲル。",
+    "seconds": 2.592,
+    "sha256": "eed5f9370282eda18ae942d913f180297ca95ec5565051228816697a022c922a"
+  },
+  "night-14": {
+    "text": "見上げる",
+    "kana": "ミアゲル",
+    "seconds": 0.612,
+    "sha256": "8bb078a0862d4fce60165663dce5da96d55c9037db68fb9dc6bdde90d127e2dd"
+  },
+  "night-14-ex": {
+    "text": "子供たちが一斉に夜空を見上げる。",
+    "kana": "コドモタチガイッセーニヨゾラヲミアゲル。",
+    "seconds": 2.454,
+    "sha256": "331ba90ca035412d84a18c9ad07caa0e349859540c4cd22c6331736b548c1c67"
+  },
+  "night-15": {
+    "text": "迫力",
+    "kana": "ハクリョク",
+    "seconds": 0.802,
+    "sha256": "d1dbff11e4e0db0eb6efc9ed36f0806cd77ac18b69c3db6fbc9c0184428cd02a"
+  },
+  "night-15-ex": {
+    "text": "間近で見る花火は迫力がある。",
+    "kana": "マジカデミルハナビワハクリョクガアル。",
+    "seconds": 2.417,
+    "sha256": "79650f0c4bac59ded4d594396fc9dc499b1b1d72539f104bf878839af3862f7f"
+  },
+  "night-16": {
+    "text": "輝く",
+    "kana": "カガヤク",
+    "seconds": 1.124,
+    "sha256": "f8ee510fead53cb46cf01b569caddc9104cf68043259088a1ad843dbd41457df"
+  },
+  "night-16-ex": {
+    "text": "夜空に金色の花火が輝く。",
+    "kana": "ヨゾラニキンイロノハナビガカガヤク。",
+    "seconds": 2.445,
+    "sha256": "0bcf488440ca1bdd8e2e548ebf896fffac4c446d3bb607d6a5f3b6b59cd1307a"
+  }
+}
