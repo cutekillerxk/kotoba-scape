@@ -60,7 +60,8 @@ test('Inventory accounts for all cards, listening prompts and shared scenes', ()
   const extraClips = read('src/contrasts.json').flatMap((pair) =>
     pair.items.filter((term) => term.wordId == null),
   )
-  const sceneCount = new Set(words.map((word) => word.scene)).size
+  const sceneRows = read('src/catalog.json').scenes
+  const sceneCount = sceneRows.length
   const transferCount = read('src/listen.json').length
   assert.equal(items.length, words.length * 3 + sceneCount + transferCount + extraClips.length)
   assert.equal(new Set(items.map((item) => item.id)).size, items.length)
@@ -82,7 +83,7 @@ test('Inventory accounts for all cards, listening prompts and shared scenes', ()
   }
   assert.deepEqual(
     items.filter((item) => item.kind === 'scene').map((item) => item.slot),
-    Array.from({ length: sceneCount }, (_, index) => index),
+    sceneRows.map((scene) => scene.slot ?? null),
   )
   assert.equal(
     items.filter((item) => item.kind === 'transfer' && item.available).length,
@@ -262,4 +263,60 @@ test('Orphans, broken links, stale audits and changed image bytes are reported s
   assert.match(byId(next, 'word:rain-01').issues.join(), /时长/)
   assert.notEqual(byId(next, 'word:rain-01').fingerprint, byId(source, 'word:rain-01').fingerprint)
   assert.equal(byId(next, 'word:rain-02').fingerprint, byId(source, 'word:rain-02').fingerprint)
+})
+
+test('An extra scene, three-digit word and second listening task share the learner catalog', (t) => {
+  const { root, change } = fixture(t)
+  const initial = read(join(root, 'src/catalog.json'))
+  change('src/catalog.json', (catalog) => {
+    catalog.scenes.unshift({ id: 'port', zh: '港口', ja: '港' })
+    catalog.groups.push({ id: 'journey', title: '旅途', words: ['port-100'] })
+  })
+  change('src/words.json', (rows) =>
+    rows.push({ ...rows.find((w) => w.id === 'train-01'), id: 'port-100', scene: 'port' }),
+  )
+  change('src/listen.json', (rows) =>
+    rows.push({ ...rows.find((q) => q.id === 'train'), id: 't-alt', scene: 'train' }),
+  )
+
+  // Re-label the same-length metadata keys in the temporary MP3 fixtures only.
+  for (const [dir, original, key] of [
+    ['audio', 'train-01', 'port-100'],
+    ['audio', 'train-01-ex', 'port-100-ex'],
+    ['transfer', 'train', 't-alt'],
+  ]) {
+    const bytes = readFileSync(join(root, 'src', dir, original + '.mp3'))
+    const prefix = 'KotobaScape '
+    const index = bytes.indexOf(prefix + original + ' (synthetic speech)')
+    assert.ok(index >= 0, original)
+    assert.equal(key.length, original.length)
+    bytes.write(key, index + prefix.length, 'ascii')
+    writeFileSync(join(root, 'src', dir, key + '.mp3'), bytes)
+    change('docs/' + dir + '-audit.json', (audit) => {
+      audit[key] = { ...audit[original], sha256: sha(bytes) }
+    })
+  }
+  const report = scan(root)
+  assert.deepEqual(report.errors, [])
+  assert.deepEqual(
+    report.items.filter((i) => i.issues.length),
+    [],
+  )
+  assert.equal(byId(report, 'scene:port').slot, null)
+  assert.equal(byId(report, 'scene:port').available, false)
+  assert.equal(byId(report, 'art:port-100').group, initial.groups.length + 1)
+  assert.equal(byId(report, 'word:port-100').available, true)
+  assert.equal(byId(report, 'example:port-100').scene, 'port')
+  assert.equal(byId(report, 'transfer:t-alt').scene, 'train')
+  assert.equal(byId(report, 'transfer:t-alt').file, 'src/transfer/t-alt.mp3')
+  for (const row of source.items)
+    assert.equal(byId(report, row.id).fingerprint, row.fingerprint, row.id)
+
+  change('src/listen.json', (rows) =>
+    rows.push({ ...rows[0], id: '../x', scene: 'train' }, rows[0]),
+  )
+  const invalid = scan(root)
+  assert.match(invalid.errors.join(), /听力场景或题号无效或重复/)
+  assert.equal(byId(invalid, 'transfer:../x'), undefined)
+  assert.equal(invalid.items.filter((i) => i.id === 'transfer:train').length, 1)
 })

@@ -3,15 +3,8 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { digest } from './storage.mjs'
+import { indexCatalog, validId } from '../../src/catalog-index.mjs'
 
-const scenes = new Map([
-  ['train', '海边车站'],
-  ['cafe', '街角咖啡馆'],
-  ['rain', '雨中小巷'],
-  ['books', '午后图书馆'],
-  ['food', '暖帘拉面店'],
-  ['night', '夏夜花火'],
-])
 // The original scene atlas predates the per-word catalog.
 const sceneHash = '29ee731984a3ae89ad6c531e9fbfd55c4a7ef7efa19cb0e775a39406e4bf255f'
 const artSource = { tool: 'OpenAI ImageGen', license: 'CC BY 4.0', source: 'docs/art-direction.md' }
@@ -201,16 +194,11 @@ export function scan(root = process.cwd()) {
     items.push({ ...item, fingerprint: revision([item, dependency]) })
   }
   const words = new Map()
-  for (const word of json('src/words.json', Array.isArray, [])) {
-    if (
-      !scenes.has(word?.scene) ||
-      !/^[a-z]+-(0[1-9]|[1-9][0-9])$/.test(string(word.id)) ||
-      !word.id.startsWith(word.scene + '-') ||
-      words.has(word.id)
-    ) {
-      errors.push('词条 ID 无效或重复 ' + word?.id)
-      continue
-    }
+  const rows = json('src/words.json', Array.isArray, [])
+  const { scenes, positions, errors: catalogErrors } = indexCatalog(json('src/catalog.json'), rows)
+  errors.push(...catalogErrors)
+  for (const word of rows) {
+    if (!positions.has(word?.id) || words.has(word.id) || !scenes.has(word.scene)) continue
     if (
       ['word', 'reading', 'zh', 'example', 'ruby', 'translation'].some(
         (field) => !string(word[field]).trim(),
@@ -286,7 +274,7 @@ export function scan(root = process.cwd()) {
     const base = {
       key,
       scene: word.scene,
-      group: Number(key.slice(-2)),
+      group: positions.get(key).group + 1,
       title: string(word.word),
       text: string(word.word),
       reading: string(word.reading),
@@ -388,18 +376,20 @@ export function scan(root = process.cwd()) {
   }
 
   const listening = new Map()
+  const questions = new Set()
   for (const question of json('src/listen.json', Array.isArray, [])) {
-    if (!scenes.has(question?.id) || listening.has(question.id)) {
-      errors.push('听力场景无效或重复 ' + question?.id)
+    const scene = question?.scene ?? question?.id
+    if (!validId(question?.id) || !scenes.has(scene) || questions.has(question.id)) {
+      errors.push('听力场景或题号无效或重复 ' + question?.id)
       continue
     }
-    if (words.get(question.focus)?.scene !== question.id)
-      errors.push('听力关联词条无效 ' + question.id)
-    listening.set(question.id, question)
+    questions.add(question.id)
+    if (words.get(question.focus)?.scene !== scene) errors.push('听力关联词条无效 ' + question.id)
+    if (!listening.has(scene)) listening.set(scene, [])
+    listening.get(scene).push(question)
   }
   const atlas = picture('public/scenes.png', sceneHash)
-  let slot = 0
-  for (const [key, title] of scenes) {
+  for (const [key, { zh: title, slot }] of scenes) {
     const base = {
       key,
       scene: key,
@@ -409,37 +399,39 @@ export function scan(root = process.cwd()) {
       example: '',
       translation: '',
     }
-    const question = listening.get(key)
-    if (!question) errors.push('缺少听力题目 ' + key)
-    const markup = string(question?.ruby)
-    sound(
-      {
-        ...base,
-        text: string(question?.text),
-        reading: markup.replace(ruby, '$2'),
-        ruby: markup,
-        translation: string(question?.translation),
-        focus: question?.focus ?? null,
-      },
-      'transfer',
-      transfer[key],
-      question,
-    )
+    for (const question of listening.get(key) ?? []) {
+      const markup = string(question.ruby)
+      sound(
+        {
+          ...base,
+          key: question.id,
+          text: string(question.text),
+          reading: markup.replace(ruby, '$2'),
+          ruby: markup,
+          translation: string(question.translation),
+          focus: question.focus ?? null,
+        },
+        'transfer',
+        transfer[question.id],
+        question,
+      )
+    }
+    // Text-only scenes have no position in the legacy sprite sheet.
     add(
       {
         ...base,
         ...artSource,
-        ...atlas,
+        ...(slot == null ? { file: null, sha256: null, available: false, issues: [] } : atlas),
         kind: 'scene',
         id: 'scene:' + key,
-        slot: slot++,
+        slot: slot ?? null,
         text: title,
         reading: '',
         alt: title,
-        attempts: 1,
+        attempts: slot == null ? null : 1,
         seconds: null,
       },
-      sceneHash,
+      slot == null ? null : sceneHash,
     )
   }
   for (const [dir, audit] of [

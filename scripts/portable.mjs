@@ -1,8 +1,11 @@
 // Build a portable, self-contained demo. No CDN, browser API key or server.
 import { build } from 'vite'
+import { checkDecisions } from './media/decisions.mjs'
+import { validWordId } from '../src/catalog-index.mjs'
 import { readFile, writeFile, mkdir } from 'node:fs/promises'
 const dataURI = async (path, mime) =>
   'data:' + mime + ';base64,' + (await readFile(path)).toString('base64')
+checkDecisions(process.cwd())
 const result = await build({
   base: './',
   build: {
@@ -29,7 +32,7 @@ for (const { sheet } of catalog) {
 const singles = JSON.parse(await readFile('src/art/singles.json', 'utf8'))
 for (const id of Object.keys(singles)) {
   if (
-    !/^[a-z]+-\d+$/.test(id) ||
+    !validWordId(id) ||
     !js.includes(await dataURI('src/art/singles/' + id + '.png', 'image/png'))
   ) {
     throw new Error('Missing embedded single-word illustration: ' + id)

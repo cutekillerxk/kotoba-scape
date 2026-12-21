@@ -40,11 +40,15 @@ class AudioPipelineTests(unittest.TestCase):
         return output.getvalue()
 
     def test_official_audits_explicit_and_automatic_without_synthesis_dependencies(self):
-        for script, data, folder, audit, count in (
-            ('generate.py', 'words', 'audio', 'audio', 192),
-            ('generate_transfer.py', 'listen', 'transfer', 'transfer', 6),
-            ('generate_pairs.py', 'contrasts', 'pairs', 'pair', 26),
+        for script, data, folder, audit in (
+            ('generate.py', 'words', 'audio', 'audio'),
+            ('generate_transfer.py', 'listen', 'transfer', 'transfer'),
+            ('generate_pairs.py', 'contrasts', 'pairs', 'pair'),
         ):
+            rows = json.loads(Path(f'src/{data}.json').read_bytes())
+            count = (len(rows) * 2 if folder == 'audio' else len(rows) if folder == 'transfer'
+                     else sum(term['wordId'] is None for row in rows for term in row['items']))
+            self.assertGreater(count, 0)
             # Never render against the committed corpus, even if a check regresses.
             report = Path(f'docs/{audit}-audit.json')
             command = [
@@ -329,6 +333,32 @@ class AudioPipelineTests(unittest.TestCase):
             self.execute('--only', 'train-01')
         self.assertEqual(self.report.read_bytes(), b'{"train": {}}')
         self.assertEqual(self.keys, [])
+
+    def test_audio_ids_no_longer_depend_on_group_or_scene_order(self):
+        card = json.loads(Path('src/words.json').read_bytes())[0]
+        question = json.loads(Path('src/listen.json').read_bytes())[0]
+        folder = self.out.parent
+        for transfer, row, key in (
+            (False, card, 'harbor-100'),
+            (False, card, 'route-change'),
+            (True, question, 'train-second'),
+        ):
+            source = folder / f'{key}.json'
+            source.write_text(json.dumps([{**row, 'id': key, 'scene': 'train'}]), encoding='utf-8')
+            clips = generate.load_clips(source, transfer)
+            self.assertEqual(set(clips), {key} if transfer else {key, key + '-ex'})
+            report = folder / f'{key}-audit.json'
+            report.write_text(json.dumps({name: {} for name in clips}), encoding='utf-8')
+            with contextlib.redirect_stdout(io.StringIO()):
+                generate.main([str(source), str(self.out), '--audit', str(report),
+                               '--only', key, '--dry-run'], transfer=transfer)
+        self.assertFalse(self.out.exists())
+        for transfer, row, key in ((False, card, 'word-ex'), (True, question, 'com1'),
+                                   (True, question, '../train'), (False, card, 'x-y/../../a')):
+            source = folder / 'illegal.json'
+            source.write_text(json.dumps([{**row, 'id': key}]), encoding='utf-8')
+            with self.assertRaises(ValueError):
+                generate.load_clips(source, transfer)
 
     def test_damaged_ruby_rejected_during_planning(self):
         row = json.loads(Path('src/words.json').read_bytes())[0]

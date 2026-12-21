@@ -75,12 +75,14 @@ test('Single-word PNGs match their source records, dimensions, alt text and focu
 
 test('The first two sheets keep their original slots and single overrides take precedence', () => {
   const scenes = ['train', 'cafe', 'rain', 'books', 'food', 'night']
-  for (const { id, scene } of words) {
-    const group = id.slice(-2)
-    if (group === '01' || group === '02') {
+  for (const scene of scenes) {
+    for (const group of ['01', '02']) {
+      const id = scene + '-' + group
       assert.equal(sheetArt.get(id)?.sheet, 'group-' + group)
       assert.equal(sheetArt.get(id)?.slot, scenes.indexOf(scene))
     }
+  }
+  for (const { id } of words) {
     if (Object.hasOwn(singles, id)) assert.equal(wordArt.get(id)?.slot, null, id)
     else assert.equal(wordArt.get(id), sheetArt.get(id), id)
   }

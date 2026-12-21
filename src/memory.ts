@@ -1,7 +1,14 @@
 import { createEmptyCard, fsrs, Rating, type Card } from 'ts-fsrs'
 import contrasts from './contrasts.json' with { type: 'json' }
+import reading from './read.json' with { type: 'json' }
+import listening from './listen.json' with { type: 'json' }
+import type { PackProgress } from './packProgress.ts'
 
 const contrastIds = new Set(contrasts.map((q) => q.id))
+const transferIds = new Set([
+  ...reading.map((q) => 'read:' + q.id),
+  ...listening.map((q) => 'listen:' + q.id),
+])
 
 const skills = ['meaning', 'reading', 'listening'] as const
 export type Skill = (typeof skills)[number]
@@ -23,6 +30,7 @@ export type Progress = {
   days: Record<string, Score>
   transfer?: Record<string, boolean>
   contrasts?: Record<string, { first: boolean | null; last: boolean | null }>
+  packs?: PackProgress
 }
 
 // Opening a solution before attempting it permanently exempts this item
@@ -160,8 +168,68 @@ function count(value: number, max = Number.MAX_SAFE_INTEGER): boolean {
   return Number.isSafeInteger(value) && value >= 0 && value <= max
 }
 
-function timestamp(value: number): boolean {
+export function timestamp(value: number): boolean {
   return count(value, 253402300799999) // Last millisecond of year 9999.
+}
+
+// Retired packs, entries and tasks keep their history. The active catalog
+// determines what is shown; a pack update must not invalidate older backups.
+export function progressId(id: unknown): id is string {
+  return (
+    typeof id === 'string' &&
+    /^[A-Za-z0-9._:-]{1,160}$/.test(id) &&
+    !Object.hasOwn(Object.prototype, id) &&
+    id !== 'prototype'
+  )
+}
+
+function validatePacks(p: PackProgress): void {
+  object(p, 'active books tasks')
+  object(p.books)
+  object(p.tasks)
+  check(
+    p.active === ''
+      ? !Object.keys(p.books).length
+      : progressId(p.active) && Object.hasOwn(p.books, p.active),
+  )
+  for (const [id, book] of Object.entries(p.books)) {
+    check(progressId(id))
+    object(book, 'bookmark seen')
+    check(Array.isArray(book.seen) && book.seen.every(progressId))
+    check(new Set(book.seen).size === book.seen.length)
+    check(book.seen.length ? book.seen.includes(book.bookmark) : book.bookmark === '')
+  }
+  for (const [id, task] of Object.entries(p.tasks)) {
+    check(progressId(id))
+    object(task, 'round at responses')
+    check(progressId(task.round) && timestamp(task.at) && Array.isArray(task.responses))
+    const submitted = new Set<string>()
+    let prior = task.at
+    for (const [i, row] of task.responses.entries()) {
+      object(row)
+      const evidence = row.evidence
+      object(row, evidence === undefined ? 'round at answer' : 'round at answer evidence')
+      if (evidence !== undefined) {
+        object(evidence)
+        const route = evidence.route
+        object(evidence, route === undefined ? 'revision materialId' : 'revision materialId route')
+        check(progressId(evidence.materialId) && count(evidence.revision) && evidence.revision > 0)
+        if (route !== undefined) {
+          object(route, 'station vehicle')
+          check(typeof route.station === 'boolean' && typeof route.vehicle === 'boolean')
+          check(row.answer === (route.station && route.vehicle))
+        }
+      }
+      check(progressId(row.round) && timestamp(row.at) && row.at >= prior)
+      prior = row.at
+      // A peek may precede the first practice answer in the same round.
+      if (row.answer === null) check(i === 0)
+      else {
+        check(typeof row.answer === 'boolean' && !submitted.has(row.round))
+        submitted.add(row.round)
+      }
+    }
+  }
 }
 
 function validateCard(c: SavedCard): void {
@@ -198,8 +266,10 @@ export function deserialize(text: string, allowedIds: string[]): Progress {
     p,
     'format seen stars cards days' +
       (p.transfer === undefined ? '' : ' transfer') +
-      (p.contrasts === undefined ? '' : ' contrasts'),
+      (p.contrasts === undefined ? '' : ' contrasts') +
+      (p.packs === undefined ? '' : ' packs'),
   )
+  if (p.packs !== undefined) validatePacks(p.packs)
   if (p.contrasts !== undefined) {
     object(p.contrasts)
     for (const [id, result] of Object.entries(p.contrasts)) {
@@ -212,10 +282,7 @@ export function deserialize(text: string, allowedIds: string[]): Progress {
   if (p.transfer !== undefined) {
     object(p.transfer)
     for (const [key, value] of Object.entries(p.transfer)) {
-      check(
-        /^(read|listen):(train|cafe|rain|books|food|night)$/.test(key) &&
-          typeof value === 'boolean',
-      )
+      check(transferIds.has(key) && typeof value === 'boolean')
     }
   }
   check(p.format === 'kotobascape/v1')

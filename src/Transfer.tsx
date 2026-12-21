@@ -1,7 +1,7 @@
 import { useState, useRef } from 'react'
 import { ArrowRight, ChevronLeft, Volume2 } from 'lucide-react'
-import reading from './read.json'
-import listening from './listen.json'
+import reading from './read.json' with { type: 'json' }
+import listening from './listen.json' with { type: 'json' }
 import { rate, byId } from './content'
 import type { Word } from './quiz.ts'
 import type { Progress } from './memory.ts'
@@ -13,6 +13,7 @@ const clips = import.meta.glob('./transfer/*.mp3', {
   eager: true,
 }) as Record<string, string>
 export type Format = 'read' | 'listen'
+export const transferCounts = { read: reading.length, listen: listening.length }
 const labels = { read: '情境阅读', listen: '无字幕听力' }
 type Props = {
   kind: Format

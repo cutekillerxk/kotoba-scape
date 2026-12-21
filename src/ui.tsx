@@ -1,6 +1,6 @@
 import { useEffect, useRef, type ReactNode } from 'react'
 import { Volume2, X, Bookmark, AudioLines } from 'lucide-react'
-import { sceneNo, scenes } from './content'
+import { sceneNo, scenes, sceneSlot } from './content'
 import { panelPosition, sheetArt, wordArt } from './art'
 import { parseRuby } from './answers.ts'
 import type { Word } from './quiz.ts'
@@ -13,10 +13,27 @@ const singleImages = import.meta.glob<string>('./art/singles/*.png', {
 })
 
 export function Art({ scene, wordId }: { scene: string; wordId?: string }) {
-  const pos = sceneNo(scene)
+  const pos = sceneSlot(scene)
+  const title = scenes[sceneNo(scene)]?.[1] ?? scene
   const entry = wordId ? wordArt.get(wordId) : undefined
   const image = entry?.slot === null ? singleImages[`./art/singles/${entry.id}.png`] : undefined
   const panel = entry?.slot === null && !image ? sheetArt.get(entry.id) : entry
+  if (!panel && pos == null)
+    return (
+      <div
+        className="art"
+        data-art-id={scene}
+        role="img"
+        aria-label={title + '（暂无插画）'}
+        style={{
+          display: 'grid',
+          placeItems: 'center',
+          background: 'linear-gradient(135deg,#e1e9df,#f8f5e8)',
+        }}
+      >
+        <span>{title}</span>
+      </div>
+    )
   // Anchor the same point on the square painting and the visible crop.
   const x = (panel?.focusX ?? 50) + '%'
   const y = (panel?.focusY ?? 50) + '%'
@@ -24,7 +41,7 @@ export function Art({ scene, wordId }: { scene: string; wordId?: string }) {
     <div
       className="art"
       role="img"
-      aria-label={panel?.alt ?? scenes[pos][1] + '插画'}
+      aria-label={panel?.alt ?? title + '插画'}
       data-art-id={panel?.id ?? scene}
       data-sheet={panel?.sheet}
     >
@@ -32,7 +49,7 @@ export function Art({ scene, wordId }: { scene: string; wordId?: string }) {
         style={{
           backgroundImage: image ? `url("${image}")` : undefined,
           backgroundSize: image ? '100% 100%' : undefined,
-          backgroundPosition: image ? 'center' : panelPosition(panel?.slot ?? pos),
+          backgroundPosition: image ? 'center' : panelPosition(panel?.slot ?? pos ?? 0),
           left: x,
           top: y,
           // A symmetric bleed hides the seams even when focus is near an edge.

@@ -2,6 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
+import { validId } from '../src/catalog-index.mjs'
 import { parseRuby } from '../src/answers.ts'
 import { deserialize, emptyProgress, serialize } from '../src/memory.ts'
 import type { Word } from '../src/quiz.ts'
@@ -10,13 +11,13 @@ const words: Word[] = read('src/words.json')
 const ids = words.map((w) => w.id)
 const audit = read('docs/transfer-audit.json')
 for (const kind of ['read', 'listen']) {
-  test(kind + ' · six unseen prompts with matching context and unique answers', () => {
+  test(kind + ' · unseen prompts with matching context and unique answers', () => {
     const rows = read('src/' + kind + '.json')
     const seen = new Set()
     for (const row of rows) {
-      assert.ok(!seen.has(row.id))
+      assert.ok(validId(row.id) && !seen.has(row.id))
       seen.add(row.id)
-      assert.equal(words.find((w) => w.id === row.focus)?.scene, row.id)
+      assert.equal(words.find((w) => w.id === row.focus)?.scene, row.scene ?? row.id)
       assert.ok(!words.some((w) => w.example === row.text))
       assert.equal(row.choices.length, 4)
       assert.equal(new Set(row.choices).size, 4)
@@ -33,7 +34,8 @@ for (const kind of ['read', 'listen']) {
         assert.equal(createHash('sha256').update(mp3).digest('hex'), audit[row.id].sha256)
       }
     }
-    assert.equal(seen.size, 6)
+    assert.ok(rows.length)
+    assert.equal(seen.size, rows.length)
   })
 }
 test('First-attempt results survive restore and reject forged entries', () => {

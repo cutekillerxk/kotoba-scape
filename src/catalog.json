@@ -1,0 +1,122 @@
+{
+  "scenes": [
+    {
+      "id": "train",
+      "zh": "海边车站",
+      "ja": "海辺の駅",
+      "slot": 0
+    },
+    {
+      "id": "cafe",
+      "zh": "街角咖啡馆",
+      "ja": "街角の喫茶店",
+      "slot": 1
+    },
+    {
+      "id": "rain",
+      "zh": "雨中小巷",
+      "ja": "雨の路地",
+      "slot": 2
+    },
+    {
+      "id": "books",
+      "zh": "午后图书馆",
+      "ja": "午後の図書館",
+      "slot": 3
+    },
+    {
+      "id": "food",
+      "zh": "暖帘拉面店",
+      "ja": "ラーメン屋",
+      "slot": 4
+    },
+    {
+      "id": "night",
+      "zh": "夏夜花火",
+      "ja": "夏の花火",
+      "slot": 5
+    }
+  ],
+  "groups": [
+    {
+      "id": "town-01",
+      "title": "初遇小镇",
+      "words": ["train-01", "cafe-01", "rain-01", "books-01", "food-01", "night-01"]
+    },
+    {
+      "id": "town-02",
+      "title": "沿街漫步",
+      "words": ["train-02", "cafe-02", "rain-02", "books-02", "food-02", "night-02"]
+    },
+    {
+      "id": "town-03",
+      "title": "日常片段",
+      "words": ["train-03", "cafe-03", "rain-03", "books-03", "food-03", "night-03"]
+    },
+    {
+      "id": "town-04",
+      "title": "小镇拾趣",
+      "words": ["train-04", "cafe-04", "rain-04", "books-04", "food-04", "night-04"]
+    },
+    {
+      "id": "town-05",
+      "title": "出门之前",
+      "words": ["train-05", "cafe-05", "rain-05", "books-05", "food-05", "night-05"]
+    },
+    {
+      "id": "town-06",
+      "title": "相约街角",
+      "words": ["train-06", "cafe-06", "rain-06", "books-06", "food-06", "night-06"]
+    },
+    {
+      "id": "town-07",
+      "title": "片刻停留",
+      "words": ["train-07", "cafe-07", "rain-07", "books-07", "food-07", "night-07"]
+    },
+    {
+      "id": "town-08",
+      "title": "窗外风景",
+      "words": ["train-08", "cafe-08", "rain-08", "books-08", "food-08", "night-08"]
+    },
+    {
+      "id": "town-09",
+      "title": "熟悉的街道",
+      "words": ["train-09", "cafe-09", "rain-09", "books-09", "food-09", "night-09"]
+    },
+    {
+      "id": "town-10",
+      "title": "旅途见闻",
+      "words": ["train-10", "cafe-10", "rain-10", "books-10", "food-10", "night-10"]
+    },
+    {
+      "id": "town-11",
+      "title": "生活切片",
+      "words": ["train-11", "cafe-11", "rain-11", "books-11", "food-11", "night-11"]
+    },
+    {
+      "id": "town-12",
+      "title": "四季物语",
+      "words": ["train-12", "cafe-12", "rain-12", "books-12", "food-12", "night-12"]
+    },
+    {
+      "id": "town-13",
+      "title": "城市脉动",
+      "words": ["train-13", "cafe-13", "rain-13", "books-13", "food-13", "night-13"]
+    },
+    {
+      "id": "town-14",
+      "title": "观察与发现",
+      "words": ["train-14", "cafe-14", "rain-14", "books-14", "food-14", "night-14"]
+    },
+    {
+      "id": "town-15",
+      "title": "时光流转",
+      "words": ["train-15", "cafe-15", "rain-15", "books-15", "food-15", "night-15"]
+    },
+    {
+      "id": "town-16",
+      "title": "印象小镇",
+      "words": ["train-16", "cafe-16", "rain-16", "books-16", "food-16", "night-16"]
+    }
+  ]
+}

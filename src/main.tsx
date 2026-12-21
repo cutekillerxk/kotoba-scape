@@ -2,6 +2,7 @@ import { useEffect, useState, useRef } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
   BookOpen,
+  LibraryBig,
   Compass,
   Footprints,
   Bookmark,
@@ -21,9 +22,19 @@ import {
   NotebookText,
 } from 'lucide-react'
 import { useSound, hasAudio } from './sound'
-import { pad, groups, groupWords, ids, scenes, sceneNo, skills } from './content'
 import {
-  emptyProgress,
+  byId,
+  groupIds,
+  pad,
+  groups,
+  groupWords,
+  ids,
+  scenes,
+  sceneNo,
+  skills,
+  locateWord,
+} from './content'
+import {
   serialize,
   deserialize,
   getDue,
@@ -44,10 +55,14 @@ import { Pronunciation } from './Pronunciation'
 import contrasts from './contrasts.json' with { type: 'json' }
 import { Atlas, Records } from './Library'
 import './styles.css'
+import { PackPage } from './PackPage'
+import { loadProgress, saveProgress } from './packProgress'
+import type { Pack } from './packs'
+import { publishedArt } from './decisions'
 
-const dataKey = 'kotobascape.progress.v1',
-  prefKey = 'kotobascape.options.v1'
+const prefKey = 'kotobascape.options.v1'
 const tabs = [
+  ['packs', '词包', LibraryBig],
   ['study', '词卡学习', BookOpen],
   ['atlas', '场景图鉴', Compass],
   ['practice', '练习', PencilLine],
@@ -55,20 +70,14 @@ const tabs = [
 ] as const
 type Page = (typeof tabs)[number][0] | 'favorites' | 'contrast'
 type Popup = 'groups' | 'expand' | 'notes' | 'settings' | 'restore' | null
-function loadProgress() {
-  try {
-    const text = localStorage.getItem(dataKey)
-    return { p: text ? deserialize(text, ids) : emptyProgress(), protected: false }
-  } catch {
-    return { p: emptyProgress(), protected: true }
-  }
-}
 function prefs() {
   try {
-    const { group, index, speed, ruby } = JSON.parse(localStorage.getItem(prefKey) ?? '{}')
+    const { group, index, speed, ruby, wordId } = JSON.parse(localStorage.getItem(prefKey) ?? '{}')
+    const g = Number.isInteger(group) && groups[group] ? Number(group) : 0
+    const saved = typeof wordId === 'string' ? locateWord(wordId) : undefined
     return {
-      group: Number.isInteger(group) && groups[group] ? Number(group) : 0,
-      index: Number.isInteger(index) && scenes[index] ? Number(index) : 0,
+      group: saved?.group ?? g,
+      index: saved?.index ?? (Number.isInteger(index) && groupWords(g)[index] ? Number(index) : 0),
       speed: [0.75, 1, 1.15].includes(speed) ? Number(speed) : 1,
       ruby: ruby !== false,
     }
@@ -77,7 +86,7 @@ function prefs() {
   }
 }
 function App() {
-  const [start] = useState(loadProgress)
+  const [start] = useState(() => loadProgress(ids))
   const [p, update] = useState(start.p)
   const [locked, setLocked] = useState(start.protected)
   const [failure, fail] = useState(false)
@@ -86,7 +95,9 @@ function App() {
   const [index, setIndex] = useState(initial.index)
   const [speed, setSpeed] = useState(initial.speed)
   const [ruby, showRuby] = useState(initial.ruby)
-  const [page, setPage] = useState<Page>('study')
+  const [page, setPage] = useState<Page>('packs')
+  const [practicePack, setPracticePack] = useState<Pack>()
+  const [shelfVersion, resetShelf] = useState(0)
   const [focusPair, focusOn] = useState<string>()
   const [scope, setScope] = useState<Scope>('group')
   const [popup, open] = useState<Popup>(null)
@@ -104,7 +115,7 @@ function App() {
   const deck = groupWords(group),
     w = deck[index],
     due = getDue(p, clock).length
-  const [scene, place, ja] = scenes[index]
+  const [scene, place, ja] = scenes[sceneNo(w.scene)]
   const artwork = wordArt.get(w.id)
   const related = contrasts.filter((pair) => pair.related.includes(w.id))
   const close = () => {
@@ -117,7 +128,8 @@ function App() {
     close()
     window.scrollTo(0, 0)
   }
-  function practice(range: Scope) {
+  function practice(range: Scope, pack?: Pack) {
+    setPracticePack(pack)
     setScope(range)
     to('practice')
   }
@@ -126,9 +138,15 @@ function App() {
     to('contrast')
   }
   function visit(word: Word) {
-    select(Number(word.id.slice(-2)) - 1)
-    setIndex(sceneNo(word.scene))
+    const location = locateWord(word.id)
+    if (!location) return toast('这张词卡暂未收录在词组中。')
+    select(location.group)
+    setIndex(location.index)
     to('study')
+  }
+  function resetPackView() {
+    resetShelf((v) => v + 1)
+    to('packs')
   }
   function jump(g: number, i: number) {
     sound.stop()
@@ -137,7 +155,7 @@ function App() {
     close()
   }
   function next() {
-    if (index < 5) jump(group, index + 1)
+    if (index < deck.length - 1) jump(group, index + 1)
     else practice('group')
   }
   useEffect(() => {
@@ -150,7 +168,7 @@ function App() {
   useEffect(() => {
     if (locked) return
     try {
-      localStorage.setItem(dataKey, serialize(p))
+      saveProgress(p, ids)
       fail(false)
     } catch {
       fail(true)
@@ -158,7 +176,7 @@ function App() {
   }, [p, locked])
   useEffect(() => {
     try {
-      localStorage.setItem(prefKey, JSON.stringify({ group, index, ruby, speed }))
+      localStorage.setItem(prefKey, JSON.stringify({ group, index, wordId: w.id, ruby, speed }))
     } catch {
       fail(true)
     }
@@ -167,7 +185,7 @@ function App() {
     function key(e: KeyboardEvent) {
       if (page !== 'study' || popup || e.ctrlKey || e.metaKey || e.altKey || e.isComposing) return
       if (e.key === 'ArrowLeft' && index > 0) jump(group, index - 1)
-      if (e.key === 'ArrowRight' && index < 5) jump(group, index + 1)
+      if (e.key === 'ArrowRight' && index < deck.length - 1) jump(group, index + 1)
     }
     window.addEventListener('keydown', key)
     return () => window.removeEventListener('keydown', key)
@@ -206,7 +224,7 @@ function App() {
     <>
       <header>
         <div className="shell top">
-          <button className="brand" onClick={() => to('study')}>
+          <button className="brand" onClick={resetPackView}>
             <img src="./mark.svg" alt="" />
             <span>
               言景町<em>KotobaScape</em>
@@ -220,7 +238,11 @@ function App() {
                   page === key || (key === 'practice' && page === 'contrast') ? 'active' : ''
                 }
                 onClick={() =>
-                  key === 'practice' && page !== 'practice' ? practice('group') : to(key)
+                  key === 'practice' && page !== 'practice'
+                    ? practice('group')
+                    : key === 'packs' && page === 'packs'
+                      ? resetPackView()
+                      : to(key)
                 }
               >
                 <Icon />
@@ -258,6 +280,19 @@ function App() {
               : '浏览器无法保存进度，请及时导出备份。'}
           </p>
         )}
+        {page === 'packs' && (
+          <PackPage
+            key={shelfVersion}
+            p={p}
+            update={update}
+            sound={sound}
+            ruby={ruby}
+            rubyButton={rubyButton}
+            practice={practice}
+            clock={clock}
+            modal={!!popup}
+          />
+        )}
         {page === 'study' && (
           <>
             <div className="row deck">
@@ -273,7 +308,8 @@ function App() {
                   ))}
                 </div>
                 <strong>{pad(index + 1)}</strong>
-                <span>/</span>06
+                <span>/</span>
+                {pad(deck.length)}
               </div>
             </div>
             <article className="hero panel" aria-label="当前词卡">
@@ -340,7 +376,7 @@ function App() {
                     搭配与用法
                   </button>
                   <button className="primary" onClick={next}>
-                    {index === 5 ? '本组练习' : '下一个'}
+                    {index === deck.length - 1 ? '本组练习' : '下一个'}
                     <ArrowRight />
                   </button>
                 </div>
@@ -392,7 +428,8 @@ function App() {
             compare={() => compare()}
             p={p}
             scope={scope}
-            group={deck}
+            group={practicePack ? practicePack.entries.map((e) => byId.get(e.wordId)!) : deck}
+            groupName={practicePack?.title}
             speed={speed}
             sound={sound}
             visit={visit}
@@ -403,7 +440,7 @@ function App() {
                 transfer: { ...prev.transfer, [key]: prev.transfer?.[key] ?? ok },
               }))
             }
-            back={() => to('study')}
+            back={() => to(practicePack ? 'packs' : 'study')}
           />
         )}
         {page === 'contrast' && (
@@ -424,10 +461,16 @@ function App() {
         <Dialog title="切换词组" close={close} wide>
           <div className="group-list">
             {groups.map((g, n) => (
-              <button className={group === n ? 'chosen' : ''} key={g} onClick={() => jump(n, 0)}>
+              <button
+                className={group === n ? 'chosen' : ''}
+                key={groupIds[n]}
+                onClick={() => jump(n, 0)}
+              >
                 <small>{pad(n + 1)}</small>
                 {g}
-                <span>{groupWords(n).filter((v) => p.seen.includes(v.id)).length}/6</span>
+                <span>
+                  {groupWords(n).filter((v) => p.seen.includes(v.id)).length}/{groupWords(n).length}
+                </span>
                 {n === group ? <Check /> : <ChevronRight />}
               </button>
             ))}
@@ -439,6 +482,9 @@ function App() {
           <div className="big-art">
             <Art scene={w.scene} wordId={w.id} />
           </div>
+          {publishedArt(w.id) && (
+            <p className="muted">插画制作已审 · 仅适用于当前图片与裁切，词义和用例另行审校。</p>
+          )}
         </Dialog>
       )}
       {popup === 'notes' && (
@@ -506,7 +552,9 @@ function App() {
             </div>
           </div>
           <h3>本地学习数据</h3>
-          <p>收藏、浏览记录和复习进度保存在此浏览器中，清除数据或更换设备前请导出备份。</p>
+          <p>
+            词包书签、收藏和练习记录保存在此浏览器。新版首次读取旧进度后独立保存，切换设备或版本前请先导出。
+          </p>
           <div className="actions">
             <button className="secondary" onClick={download}>
               <Download />
@@ -575,10 +623,16 @@ function App() {
             <button
               className="primary"
               onClick={() => {
-                update(pending)
-                setLocked(false)
-                to('study')
-                toast('已恢复备份')
+                try {
+                  saveProgress(pending, ids)
+                  update(pending)
+                  setLocked(false)
+                  resetPackView()
+                  toast('已恢复备份')
+                } catch {
+                  close()
+                  toast('无法保存备份，原进度已保留。')
+                }
               }}
             >
               确认恢复

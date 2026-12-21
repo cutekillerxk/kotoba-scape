@@ -19,6 +19,10 @@ import unicodedata
 from uuid import uuid4
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
+# Keep in sync with src/catalog-index.mjs. File keys cannot escape their
+# directory, alias Windows devices or use a word's reserved '-ex' suffix.
+MATERIAL_ID = r'(?!(?:con|prn|aux|nul|com[0-9]|lpt[0-9]|constructor)$)[a-z][a-z0-9]*(?:-[a-z0-9]+)*'
+WORD_ID = r'(?!.*-ex$)[a-z][a-z0-9]*(?:-[a-z0-9]+)+'
 OFFICIAL_AUDITS = {
     'audio': 'audio-audit.json',
     'transfer': 'transfer-audit.json',
@@ -49,7 +53,7 @@ class Clip:
 
     @property
     def spoken(self):
-        if self.key in READINGS:
+        if self.kind == 'example' and self.key in READINGS:
             return self.text.replace(*READINGS[self.key])
         return self.text
 
@@ -73,10 +77,10 @@ def read_rows(source, speed, semitones):
 def load_clips(source, transfer=False, speed=None, semitones=0.0):
     rows = read_rows(source, speed, semitones)
     clips = {}
-    pattern = r'[a-z]+' if transfer else r'[a-z]+-[0-9]+'
+    pattern = MATERIAL_ID if transfer else WORD_ID
     for row in rows:
         key = row['id']
-        if not re.fullmatch(pattern, key) or key in clips or key in ('nul', 'con', 'aux', 'prn'):
+        if not isinstance(key, str) or not re.fullmatch(pattern, key) or key in clips:
             raise ValueError(f'Invalid or duplicate ID: {key}')
         if not transfer:
             clips[key] = Clip(key, row['word'], row['reading'], 'word',
@@ -308,8 +312,12 @@ def run(args, transfer=False, *, loader=None, audit_pattern=None):
     if unknown:
         raise ValueError('Unknown --only key(s): ' + ', '.join(sorted(unknown)))
     audit = json.loads(report.read_text(encoding='utf-8-sig')) if official or report.exists() else {}
+    # Extended identifiers can have the same shape across channels. Accept
+    # those only when declared by this source. Permit legacy orphan records
+    # in their respective channels so a partial repair need not discard them.
     key_pattern = audit_pattern or (r'[a-z]+' if transfer else r'[a-z]+-[0-9]+(?:-ex)?')
-    if not isinstance(audit, dict) or any(not re.fullmatch(key_pattern, key) for key in audit):
+    if not isinstance(audit, dict) or any(
+            key not in clips and not re.fullmatch(key_pattern, key) for key in audit):
         raise ValueError('Expected an audio audit for this kind of clip')
     plan = []
     for key, clip in clips.items():

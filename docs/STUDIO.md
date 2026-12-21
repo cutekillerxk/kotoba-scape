@@ -118,3 +118,17 @@ npm run media:check
 npm run build
 npm run portable
 ```
+
+## 公开制作决定
+
+工作台和学习端共用 [catalog.json](../src/catalog.json) 的基础分组与场景。调整示范包顺序只编辑 [packs.json](../src/packs.json)。原有素材指纹含基础组序，直接重排基础组可能触发复审。
+
+只有版本一致的本地正式制作审批才可以进入 [decisions.json](../src/decisions.json)。公开条目保留用途、版本摘要、图集位置与焦点。私人备注、文件路径、费用、人员和时间不随包分发。当前示例为「手間」，从「词卡学习」第 16 组打开该词，放大图可见制作标记。语言、图意和使用授权另行检查。
+
+| 操作 | 示例 |
+| --- | --- |
+| 核验公开清单，无需本机台账 | `npm run media:decision -- check` |
+| 从已有审批提取一条决定 | `npm run media:decision -- publish art:food-16` |
+| 仅从公开清单移除该条 | `npm run media:decision -- withdraw art:food-16` |
+
+发布与撤回只更新本地清单，需要经过版本控制和重新构建才会反映在已分发的网页里。更换正式图片、变化裁切或相关文字后，如版本失配，核验和打包会失败。可先撤回失效条目，待重新审批后再收录。上述命令不修改正式图片或本地审校台账。

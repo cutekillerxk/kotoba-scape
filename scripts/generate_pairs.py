@@ -4,7 +4,7 @@ python scripts/generate_pairs.py src/contrasts.json src/pairs --audit docs/pair-
 """
 import re
 
-from generate import Clip, DEFAULT_SPEED, main as generate, read_rows
+from generate import Clip, DEFAULT_SPEED, WORD_ID, main as generate, read_rows
 
 PAIR_ID = r'[a-z]+(?:-[a-z]+)*'
 
@@ -32,7 +32,7 @@ def load_pairs(source, speed=None, semitones=0.0):
         for number, term in enumerate(items, 1):
             key = f'{pair}-{number}'
             if term['wordId'] is not None:
-                if not re.fullmatch(r'[a-z]+-[0-9]{2}', term['wordId']):
+                if not re.fullmatch(WORD_ID, term['wordId']):
                     raise ValueError(f'Invalid word link: {key}')
                 continue
             text, reading = term['word'], term['reading']

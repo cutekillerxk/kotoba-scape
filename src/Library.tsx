@@ -51,7 +51,9 @@ export function Atlas({ p, visit, practice, favorites }: { favorites: boolean } 
             练习收藏 <ArrowRight />
           </button>
         ) : (
-          <span className="muted">6 个场景 · {words.length} 张词卡</span>
+          <span className="muted">
+            {scenes.length} 个场景 · {words.length} 张词卡
+          </span>
         )}
       </div>
       <div className="row bar">

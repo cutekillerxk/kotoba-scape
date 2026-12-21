@@ -9,7 +9,8 @@
   },
   "scripts": {
     "studio": "node scripts/media/cli.mjs studio",
-    "media:check": "node scripts/media/cli.mjs check",
+    "media:check": "node scripts/media/cli.mjs check && node scripts/media/decisions.mjs check",
+    "media:decision": "node scripts/media/decisions.mjs",
     "media:report": "node scripts/media/cli.mjs report",
     "media:resume": "node scripts/media/cli.mjs resume",
     "media:listening": "node scripts/media/listening-lab.mjs",
@@ -19,7 +20,7 @@
     "export": "node scripts/export.mjs",
     "check": "tsc --noEmit",
     "test": "node --experimental-strip-types --test tests/*.test.ts tests/media-*.test.mjs",
-    "build": "npm run check && vite build --base=./ && node scripts/notices.mjs",
+    "build": "npm run check && node scripts/media/decisions.mjs check && vite build --base=./ && node scripts/notices.mjs",
     "preview": "vite preview --host 127.0.0.1"
   },
   "dependencies": {

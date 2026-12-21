@@ -32,9 +32,10 @@ const cards: Card[] = JSON.parse(readFileSync('src/contrasts.json', 'utf8'))
 const words: Word[] = JSON.parse(readFileSync('src/words.json', 'utf8'))
 const byId = new Map(words.map((w) => [w.id, w]))
 const scenes = new Set(words.map((w) => w.scene))
+const pilotScenes = ['train', 'cafe', 'rain', 'books', 'food', 'night']
 const categories = ['中日异义', '近音词', '自他动词', '相关词义']
 
-test('Contrast cards have unique IDs and cover each scene, category and both answer positions', () => {
+test('Contrast cards have unique IDs and cover each pilot scene, category and both answer positions', () => {
   assert.equal(new Set(cards.map((c) => c.id)).size, cards.length)
   assert.equal(new Set(cards.map((c) => c.title)).size, cards.length)
   for (const c of cards) {
@@ -42,7 +43,7 @@ test('Contrast cards have unique IDs and cover each scene, category and both ans
     assert.ok(scenes.has(c.scene) && categories.includes(c.category), c.id)
     assert.ok(c.title.trim() && c.tip.trim(), c.id)
   }
-  for (const scene of scenes) {
+  for (const scene of pilotScenes) {
     assert.ok(cards.filter((c) => c.scene === scene).length >= 3, scene)
   }
   for (const category of categories) {
@@ -75,8 +76,8 @@ test('Every related link goes to its scene and audio links match both spelling a
       }
     }
   }
-  for (const { id } of words) {
-    if (/-0[34]$/.test(id)) assert.ok(covered.has(id), id)
+  for (const scene of pilotScenes) {
+    for (const suffix of ['-03', '-04']) assert.ok(covered.has(scene + suffix), scene + suffix)
   }
 })
 

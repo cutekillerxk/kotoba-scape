@@ -132,7 +132,7 @@ function filter() {
     .sort((a, b) =>
       tab === 'history'
         ? String(b.updated).localeCompare(String(a.updated))
-        : (a.group ?? 99) - (b.group ?? 99),
+        : (a.group ?? Infinity) - (b.group ?? Infinity),
     )
 }
 function statusBar() {
@@ -521,6 +521,14 @@ async function api(url, options) {
 }
 async function refresh() {
   data = await api('/api/state')
+  const filter = $('#group')
+  const previous = Number(filter.value)
+  const groups = [...new Set(data.items.map((i) => i.group).filter(Number.isInteger))].sort(
+    (a, b) => a - b,
+  )
+  filter.innerHTML =
+    option('', '所有词组') + groups.map((n) => option(n, '第 ' + pad(n) + ' 组')).join('')
+  if (groups.includes(previous)) filter.value = String(previous)
   selected.clear()
   display()
 }
@@ -696,9 +704,6 @@ $('#status').innerHTML =
   Object.entries(statuses)
     .map(([k, v]) => option(k, v))
     .join('')
-$('#group').innerHTML =
-  option('', '所有词组') +
-  Array.from({ length: 16 }, (_, i) => option(i + 1, '第 ' + pad(i + 1) + ' 组')).join('')
 const params = new URLSearchParams(location.search)
 if (['queue', 'history'].includes(params.get('tab'))) {
   tab = params.get('tab')

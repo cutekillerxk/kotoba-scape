@@ -1,0 +1,17 @@
+[
+  {
+    "kind": "art-production",
+    "id": "art:food-16",
+    "version": {
+      "fingerprint": "49f1d8fe3ddf6c2bafe7cb853670f7a20364a0bb4464dadd0d92f9793746c695",
+      "sha256": "067a32d25a02e1346e04804f90a626689e26bda2632e60d74ebef158aa1e7aee",
+      "inputHash": "0cfd166ecc0a682326ebcb77bd1c8b4b81fdc56b9545859d0bfba3b4f6269083"
+    },
+    "usage": {
+      "target": "word-card",
+      "slot": null,
+      "focusX": 48,
+      "focusY": 56
+    }
+  }
+]

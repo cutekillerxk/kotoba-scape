@@ -1,10 +1,18 @@
 # 言景町 · KotobaScape
 
-**在风景中遇见日语。** 面向中文使用者的开源日语场景图鉴。先在海边车站读「電車」，再合上图鉴，听一则没有字幕的换乘广播。
+**在风景中遇见日语。** 面向中文使用者的开源日语学习应用。选一本词包，在海边车站学「乗り換える」，再换一条没见过的路线，试试能否读出换乘站和下一程坐什么车。
 
 [功能路线图](ROADMAP.md) · [词卡数据](src/words.json) · [制作与审校说明](docs/DATA.md) · [参与贡献](CONTRIBUTING.md) · [许可](CONTENT_LICENSE.md)
 
-![言景町的海边车站词卡，包含单词读音、标音例句和六个生活场景](docs/preview.jpg)
+![言景町词包首页，展示两本词包和三个动词](docs/packs.jpg)
+
+## 先试三个词
+
+1. 打开《N4 常用动词》，点「开始学习」。按顺序学习「乗り換える、返す、集まる」。点喇叭听词头和例句，点[词卡](docs/pack-card.jpg)上的「展开场景」看活用、助词和易混词。临时查看「借りる」或「貸す」后，可以直接回到「返す」。
+2. 先做「随词练习」，再试「情境检验」。检验会收起原图、注音和译文。看过解析或退出后重做都不会新增首次无提示成绩。每个词从第一次交卷或查看解析起满 24 小时，目录开放一道不同的阅读题。
+3. 试试「专项练习」里的认义、读音和听辨。换到《交通与出行》时，「乗り換える」沿用同一套排期，两本词包各自保留书签。切回「词卡学习」仍能浏览[原有 96 张词卡](docs/preview.jpg)。
+
+这是[示范词包](docs/PILOT.md)的第一阶段预览。新题待独立日语审校，实际学习效果尚未验证。参阅[知识库设计](docs/KNOWLEDGE.md)、[教学内容体系](docs/TEACHING.md)和[验收记录](docs/VALIDATION.md)。
 
 ## 现在能做什么
 
@@ -47,6 +55,7 @@ npm run dev
 | --- | --- |
 | `npm run studio` | 启动素材工作台，仅限本机 |
 | `npm run media:check` | 核对正式素材与词条、审计记录、许可标记及文件完整性 |
+| `npm run media:decision -- check` | 核对[已公开的插画制作决定](docs/STUDIO.md#公开制作决定)与当前文件 |
 | `npm run media:report` | 导出 JSON、CSV 台账及独立质检记录至 preview/studio |
 | `npm run media:resume` | 续做已排队和失败的本地语音，保留候选供试听 |
 | `npm run media:listening` | 生成可拷走的离线听辨页和五组连播 MP3，需[本地语音依赖](docs/AUDIO.md#本地生成) |
@@ -58,14 +67,16 @@ npm run dev
 
 单文件可离线使用。浏览器对本地文件的存储规则各异，换设备、换网址或替换文件前请导出备份。网站版与单文件版不共享进度。自己部署时请保留署名和许可文件。
 
-## 独立词包
+## 导出基础词库
 
-执行 `npm run export`，在 dist 下取得版本化词包，包含 JSON、UTF-8 CSV、可导入 Anki 的制表符文本、署名与 SHA-256 清单。不包含音频和个人学习记录。详见[样本验收](docs/VALIDATION.md)。
+执行 `npm run export`，在 dist 下取得版本化词包，包含 96 条基础词卡的 JSON、UTF-8 CSV、可导入 Anki 的制表符文本、署名与 SHA-256 清单。不包含音频、示范包题目和个人学习记录。详见[样本验收](docs/VALIDATION.md)。
 
 ## 项目结构
 
 | 路径 | 内容 |
 | --- | --- |
+| src/catalog.json、src/packs.json | 共用场景和分组目录、词包顺序与教学内容 |
+| src/packProgress.ts、src/packTasks.ts | 词包书签、检验和延迟复测 |
 | src/words.json、src/contrasts.json、src/read.json、src/listen.json | 词库、易混词辨析与情境题目 |
 | src/memory.ts、src/quiz.ts、src/answers.ts | 独立排期、出题与日语输入处理 |
 | src/audio、src/pairs、src/transfer | 词头、例句、辨析与情境听力音频 |

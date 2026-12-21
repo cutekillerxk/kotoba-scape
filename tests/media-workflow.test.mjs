@@ -43,7 +43,8 @@ test('A clean workspace starts with existing files awaiting review and no invent
   const sheets = json(path('src/art/catalog.json'))
   const ids = new Set(sheets.flatMap((sheet) => sheet.panels.filter(Boolean).map((p) => p.id)))
   for (const key of Object.keys(singles)) ids.add(key)
-  const missing = words.length - ids.size
+  const textScenes = json(path('src/catalog.json')).scenes.filter((s) => s.slot == null)
+  const missing = words.length - ids.size + textScenes.length
   assert.equal(revision, 0)
   assert.deepEqual(errors, [])
   assert.equal(summary.total, items.length)

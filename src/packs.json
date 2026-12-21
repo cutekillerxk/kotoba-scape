@@ -1,0 +1,256 @@
+{
+  "packs": [
+    {
+      "id": "n4-verbs",
+      "version": "0.1.0",
+      "title": "N4 常用动词",
+      "subtitle": "读懂换乘、归还与集合时的动作方向",
+      "coverId": "night-01",
+      "entries": [
+        { "id": "connection", "wordId": "train-05", "section": "出行与约定" },
+        { "id": "return-loan", "wordId": "books-05", "section": "出行与约定" },
+        { "id": "riverside", "wordId": "night-08", "section": "出行与约定" }
+      ]
+    },
+    {
+      "id": "transit",
+      "version": "0.1.0",
+      "title": "交通与出行",
+      "subtitle": "从上车到换乘，读懂临时停运的通知",
+      "coverId": "train-04",
+      "entries": [
+        { "id": "platform", "wordId": "train-04", "section": "乘车路线" },
+        { "id": "bus-transfer", "wordId": "train-05", "section": "乘车路线" },
+        { "id": "rail-alert", "wordId": "train-16", "section": "运行通知" }
+      ]
+    }
+  ],
+  "lessons": {
+    "train-05": {
+      "scene": "电车快到站了。你要去海边，下车后还得换乘公交车。在「次の駅でバスに乗り換える」里，先找换乘地点，再找接下来坐的车。",
+      "tip": "「次の駅で」说在哪里换车，「バスに」说换乘什么。若还想交代前一程，可以说「電車からバスに乗り換える」。",
+      "forms": "乗り換える → 乗り換えて → 乗り換えてください。车内广播用最后一种说法提醒乘客换乘。",
+      "contrast": "「バスに乗る」说明坐公交车。「バスに乗り換える」还告诉你，前一程坐的是别的车。",
+      "related": ["train-04"],
+      "guide": {
+        "id": "change-particles",
+        "materialId": "kyoto-connection",
+        "revision": 1,
+        "text": "京都駅（　）新幹線（　）乗り換えます。",
+        "prompt": "在京都站换乘新干线。两个空依次填什么？",
+        "choices": ["に／で", "で／に"],
+        "correct": 1,
+        "explanation": "先问“在哪里换？”地点是「京都駅で」。再问“换乘什么？”要坐的是「新幹線に」。连起来读「京都駅で新幹線に乗り換えます」。"
+      },
+      "check": {
+        "id": "change-route",
+        "materialId": "harbor-route",
+        "revision": 1,
+        "text": "港駅で電車からバスに乗り換え、中央駅で降ります。",
+        "prompt": "在哪里换乘？换乘后坐什么？",
+        "choices": ["中央駅 · 公交车", "港駅 · 电车", "港駅 · 公交车", "中央駅 · 电车"],
+        "routeParts": [
+          { "station": false, "vehicle": true },
+          { "station": true, "vehicle": false },
+          { "station": true, "vehicle": true },
+          { "station": false, "vehicle": false }
+        ],
+        "correct": 2,
+        "explanation": "先在「乗り換え」前找地点「港駅で」。「電車からバスに」是从电车换到公交车。最后的「中央駅で降ります」说的是下车地点。"
+      },
+      "delayed": {
+        "id": "change-subway",
+        "materialId": "green-town-route",
+        "revision": 1,
+        "text": "今は緑町駅行きのバスに乗っています。山川駅で地下鉄に乗り換えます。",
+        "prompt": "在哪里换乘？换乘后坐什么？",
+        "choices": ["山川駅 · 地铁", "緑町駅 · 公交车", "山川駅 · 公交车", "緑町駅 · 地铁"],
+        "routeParts": [
+          { "station": true, "vehicle": true },
+          { "station": false, "vehicle": false },
+          { "station": true, "vehicle": false },
+          { "station": false, "vehicle": true }
+        ],
+        "correct": 0,
+        "explanation": "「緑町駅行き」只说明这辆公交车开往哪里。看第二句的「山川駅で」和「地下鉄に」，换乘站是山川站，接下来坐地铁。"
+      }
+    },
+    "books-05": {
+      "scene": "离开图书馆后，你才想起忘了还书。「図書館に本を返すのを忘れた」里，本来要还什么？还到哪里？",
+      "tip": "先看「本を」找物品，再看「図書館に」找接收方。末尾的「忘れた」说明忘了做这件事。",
+      "forms": "返す → 返して → 返してください。词尾的「す」变成「して」，加「ください」就能请对方归还物品。",
+      "contrast": "中文的“借”有两个方向。「借りる」是借进来，「貸す」是借出去。「返す」则是把借来的东西送还。",
+      "related": ["books-04", "pair:borrow-lend-2"],
+      "guide": {
+        "id": "return-request",
+        "materialId": "library-request",
+        "revision": 1,
+        "text": "明日までに本を（　）。",
+        "prompt": "请对方最迟明天还书。把「返す」改成「てください」形式。",
+        "choices": ["返してください", "返ってください", "返します"],
+        "correct": 0,
+        "explanation": "「返す」的て形是「返して」。接上「ください」就是「返してください」。「返って」来自另一个动词「返る」，「返します」是陈述形式。"
+      },
+      "check": {
+        "id": "return-key",
+        "materialId": "locker-key",
+        "revision": 1,
+        "text": "私は受付の人にロッカーの鍵を返しました。",
+        "prompt": "这次交接后，储物柜钥匙在谁手里？",
+        "choices": ["我", "前台工作人员"],
+        "correct": 1,
+        "explanation": "「私」是归还的人。「受付の人に返しました」说明我把钥匙交还给前台工作人员，钥匙从我这里到了对方手里。"
+      },
+      "delayed": {
+        "id": "borrow-racket",
+        "materialId": "table-tennis",
+        "revision": 1,
+        "text": "卓球の練習で、健太さんは美咲さんにラケットを借りました。",
+        "prompt": "这次交接后，球拍在谁手里？",
+        "choices": ["健太", "美咲"],
+        "correct": 0,
+        "explanation": "先看句尾「借りました」，意思是借来。健太向美咲借了球拍，拿到球拍的是健太。若动词换成「返しました」，球拍才会回到美咲手里。"
+      }
+    },
+    "night-08": {
+      "scene": "烟花快开始了。站在桥上，你看到人们陆续走到河边。「川辺に人が集まる」说的是人们逐渐聚到了一起。",
+      "tip": "中文里“集合”既可以说大家集合，也可以说有人集合队伍。读日语时，先找聚到一起的人，再看句子有没有写出谁在召集。",
+      "forms": "集まる → 集まって → 集まってください。「広場に集まってください」是在请大家到广场集合。",
+      "contrast": "「人が集まる」写人们聚集的情形。「係の人が人を集める」写工作人员把人召集起来，注意动作由谁发出。",
+      "related": ["pair:gather-crowd-2"],
+      "guide": {
+        "id": "gather-water",
+        "materialId": "gather-crowd",
+        "revision": 1,
+        "text": "大雨が降ると、このくぼみに雨水が＿。",
+        "prompt": "雨水汇到洼地里，选哪一个动词？",
+        "choices": ["集める", "集まる"],
+        "correct": 1,
+        "explanation": "「雨水が」说的是雨水汇到一起，用「集まる」。如果有人收集雨水，可以说「雨水を集める」。"
+      },
+      "check": {
+        "id": "gather-club",
+        "materialId": "club-at-gym",
+        "revision": 1,
+        "text": "部員が体育館に集まりました。",
+        "prompt": "句子有没有明确写出召集者？如果有，是谁？",
+        "choices": ["社团负责人", "社团成员", "没有明说"],
+        "correct": 2,
+        "explanation": "「部員が集まりました」只说社团成员集合了。体育馆是集合地点。现实中可能有人组织，但这句话没有交代召集者。"
+      },
+      "delayed": {
+        "id": "gather-event",
+        "materialId": "event-entrance",
+        "revision": 1,
+        "text": "案内係が参加者を入口に集めました。",
+        "prompt": "句子有没有明确写出召集者？如果有，是谁？",
+        "choices": ["参加者", "引导人员", "没有明说"],
+        "correct": 1,
+        "explanation": "「集めました」表示把人召集起来。「案内係が」告诉你是引导人员在召集，「参加者を」说明被召集的是参加者。"
+      }
+    },
+    "train-04": {
+      "scene": "车门一开，站台上有人上车，也有人下车。朋友问「どの電車に乗るの？」时，想知道你要坐哪一趟车。",
+      "tip": "把“在哪里”和“坐什么”分开。「駅で」说动作发生在车站，「電車に」指出要乘坐的车。",
+      "forms": "乗る → 乗って → 乗ってください。「このバスに乗ってください」是请你上这辆公交车。",
+      "contrast": "「電車に乗る」是上电车，「電車を降りる」是下电车。车门打开时用「ドアが開く」，这里的「開く」读「あく」。",
+      "related": ["pair:board-exit-2", "train-05"],
+      "usages": [
+        {
+          "id": "door-opens",
+          "word": "開く",
+          "reading": "あく",
+          "zh": "门窗打开",
+          "example": "駅に着くと、電車のドアが開く。",
+          "translation": "一到站，电车门就会打开。",
+          "status": "待审"
+        },
+        {
+          "id": "store-opens",
+          "word": "開く",
+          "reading": "あく",
+          "zh": "店铺开门营业，例句中「開きます」读「あきます」",
+          "example": "この店は朝八時に開きます。",
+          "translation": "这家店早上八点开门。",
+          "status": "待审"
+        },
+        {
+          "id": "convene-meeting",
+          "word": "開く",
+          "reading": "ひらく",
+          "zh": "举办，召开",
+          "example": "来週、会議を開く。",
+          "translation": "下周开会。",
+          "status": "待审"
+        }
+      ],
+      "guide": {
+        "id": "board-particle",
+        "materialId": "airport-bus",
+        "revision": 1,
+        "text": "駅前で空港行きのバス（　）乗ります。",
+        "prompt": "在车站前坐去机场的公交车。哪一个助词能标出乘坐的车？",
+        "choices": ["を", "で", "に"],
+        "correct": 2,
+        "explanation": "「駅前で」是上车地点。「バスに乗ります」用「に」接上要坐的公交车。下车时可以说「バスを降ります」。"
+      },
+      "check": {
+        "id": "board-boat",
+        "materialId": "island-boat",
+        "revision": 1,
+        "text": "島の港で、母は船を降りました。私はその船に乗りました。",
+        "prompt": "按文中的叙述，谁上了这艘船？",
+        "choices": ["母亲", "我"],
+        "correct": 1,
+        "explanation": "母亲做的是「船を降りました」，即下船。后一句「私はその船に乗りました」才说上船的人是我。"
+      },
+      "delayed": {
+        "id": "board-bus",
+        "materialId": "park-bus",
+        "revision": 1,
+        "text": "兄は公園前でバスに乗りました。妹はそこで同じバスを降りました。",
+        "prompt": "在公园前这一站，谁上了公交车？",
+        "choices": ["哥哥", "妹妹"],
+        "correct": 0,
+        "explanation": "先找「バスに乗りました」，做这个动作的是「兄」。妹妹的动作是「降りました」，她在这一站下了车。"
+      }
+    },
+    "train-16": {
+      "scene": "海边下起大雨。站台屏幕上写着「運転見合わせ」。这条提示说明列车暂时停运，复运时间要看后续通知。",
+      "tip": "看到「見」先读完整个搭配。「運転を見合わせる」说的是暂时停止运行。单凭这句话还不能判断今天是否会恢复。",
+      "forms": "見合わせる → 見合わせて → 見合わせています。广播里用「運転を見合わせています」说明目前处于停运状态。",
+      "contrast": "「徐行運転」表示车还在慢慢开。「運転見合わせ」表示暂时停运。「運転再開」才表示恢复运行。",
+      "related": ["train-15"],
+      "guide": {
+        "id": "rail-status",
+        "materialId": "signal-inspection",
+        "revision": 1,
+        "text": "信号の点検のため、運転を見合わせています。",
+        "prompt": "看到这条通知，哪种理解有依据？",
+        "choices": ["目前暂时停运", "即将恢复运行", "今天不再开车"],
+        "correct": 0,
+        "explanation": "「信号の点検」说的是原因。「運転を見合わせています」只说明当前停运，句子没有给出恢复时间或全天停运的决定。"
+      },
+      "check": {
+        "id": "rail-coast",
+        "materialId": "coast-wind",
+        "revision": 1,
+        "text": "強風のため、急行列車は運転を見合わせています。普通列車は徐行運転をしています。",
+        "prompt": "普通列车现在是什么状态？",
+        "choices": ["已经恢复正常速度", "暂时停运", "正在慢速行驶"],
+        "correct": 2,
+        "explanation": "先找「普通列車は」，再读后面的「徐行運転」。普通列车仍在慢慢行驶。前一句「運転を見合わせています」说的是急行列车停运。"
+      },
+      "delayed": {
+        "id": "rail-bridge",
+        "materialId": "bridge-inspection",
+        "revision": 1,
+        "text": "橋の点検のため、青葉駅と桜駅の間では運転を見合わせています。桜駅と川口駅の間では徐行運転をしています。",
+        "prompt": "青葉站和桜站之间的列车现在是什么状态？",
+        "choices": ["正在慢速行驶", "暂时停运", "已经恢复正常速度"],
+        "correct": 1,
+        "explanation": "先定位到「青葉駅と桜駅の間」，这里的「運転を見合わせています」表示暂停运行。「徐行運転」说的是桜站至川口站之间的另一段线路。"
+      }
+    }
+  }
+}

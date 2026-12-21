@@ -22,6 +22,36 @@ function dir(t) {
   return root
 }
 
+test('Studio accepts catalog IDs for material updates and rejects unrelated paths', (t) => {
+  const root = dir(t)
+  const files = [
+    'src/art/singles/port-100.png',
+    'src/audio/route-change.mp3',
+    'src/audio/route-change-ex.mp3',
+    'src/transfer/train-second.mp3',
+  ].map((name) => [name, 'bytes'])
+  assert.throws(
+    () =>
+      promote(root, files, () => {
+        throw Error('reject')
+      }),
+    /reject/,
+  )
+  for (const [name] of files) assert.ok(!existsSync(join(root, name)))
+  promote(root, files, () => ({ schema: 1, revision: 0, records: {} }))
+  for (const [name] of files) assert.equal(readFileSync(join(root, name), 'utf8'), 'bytes')
+  for (const name of [
+    '../src/transfer/train.mp3',
+    'src/audio/../audio/route-change.mp3',
+    'src/audio/route-change-ex-ex.mp3',
+    'src/transfer/con.mp3',
+    'src/art/singles/route-ex.png',
+    'src/art/singles/route-change.exe',
+    'src/catalog.json',
+  ])
+    assert.throws(() => promote(root, [[name, 'bad']], () => ({})), /不允许写入此位置/)
+})
+
 test('An interrupted approval recovers both existing and newly created files', (t) => {
   const root = dir(t)
   const name = 'src/art/singles.json',

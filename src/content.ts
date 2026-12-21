@@ -1,38 +1,21 @@
-import source from './words.json'
+import source from './words.json' with { type: 'json' }
+import catalog from './catalog.json' with { type: 'json' }
+import { indexCatalog } from './catalog-index.mjs'
 import type { Word } from './quiz.ts'
 import type { Skill } from './memory.ts'
 
-export const scenes = [
-  ['train', '海边车站', '海辺の駅'],
-  ['cafe', '街角咖啡馆', '街角の喫茶店'],
-  ['rain', '雨中小巷', '雨の路地'],
-  ['books', '午后图书馆', '午後の図書館'],
-  ['food', '暖帘拉面店', 'ラーメン屋'],
-  ['night', '夏夜花火', '夏の花火'],
-] as const
 export const words: Word[] = source
+const layout = indexCatalog(catalog, words)
+if (layout.errors.length) throw new Error(layout.errors.join('\n'))
+export const scenes = [...layout.scenes.values()].map(({ id, zh, ja }) => [id, zh, ja] as const)
+export const sceneSlot = (id: string) => layout.scenes.get(id)?.slot
+export const locateWord = (id: string) => layout.positions.get(id)
 export const byId = new Map(words.map((w) => [w.id, w]))
 export const ids = words.map((w) => w.id)
 export const skills: Record<Skill, string> = { meaning: '认义', reading: '读音', listening: '听辨' }
-export const groups = [
-  '初遇小镇',
-  '沿街漫步',
-  '日常片段',
-  '小镇拾趣',
-  '出门之前',
-  '相约街角',
-  '片刻停留',
-  '窗外风景',
-  '熟悉的街道',
-  '旅途见闻',
-  '生活切片',
-  '四季物语',
-  '城市脉动',
-  '观察与发现',
-  '时光流转',
-  '印象小镇',
-]
-export const groupWords = (n: number) => scenes.map(([s]) => byId.get(s + '-' + pad(n + 1))!)
+export const groupIds = catalog.groups.map((group) => group.id)
+export const groups = catalog.groups.map((group) => group.title)
+export const groupWords = (n: number) => (catalog.groups[n]?.words ?? []).map((id) => byId.get(id)!)
 export const sceneWords = (s: string) => words.filter((w) => w.scene === s)
 export function pad(n: number) {
   return String(n).padStart(2, '0')

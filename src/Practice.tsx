@@ -18,7 +18,7 @@ import { makeQuiz, type Question, type Word } from './quiz.ts'
 import { skills, words, rate } from './content'
 import type { Sound } from './sound'
 import { Speak } from './ui'
-import { Transfer, baseline, type Format } from './Transfer'
+import { Transfer, baseline, transferCounts, type Format } from './Transfer'
 
 export type Scope = 'group' | 'all' | 'stars' | 'due'
 const modes = [
@@ -32,6 +32,7 @@ type Props = {
   sound: Sound
   scope: Scope
   group: Word[]
+  groupName?: string
   grade: (w: Word, s: Skill, ok: boolean) => void
   visit: (w: Word) => void
   back: () => void
@@ -51,6 +52,7 @@ export function Practice({
   sound,
   scope,
   group,
+  groupName,
   grade,
   visit,
   back,
@@ -77,7 +79,13 @@ export function Practice({
     stars: words.filter((w) => p.stars.includes(w.id)),
     due: words.filter((w) => due.some((d) => w.id === d.id)),
   }
-  const names = { group: '本组词卡', all: '全部词汇', stars: '我的收藏', due: '到期复习' }
+  const backLabel = scope === 'group' && groupName ? '回到词包' : '回到词卡'
+  const names = {
+    group: groupName ?? '本组词卡',
+    all: '全部词汇',
+    stars: '我的收藏',
+    due: '到期复习',
+  }
   const q = round?.items[round.index]
   function clear() {
     current.current++
@@ -141,7 +149,7 @@ export function Practice({
           <h1>专项练习</h1>
           <button className="inline" onClick={back}>
             <ChevronLeft />
-            回到词卡
+            {backLabel}
           </button>
         </div>
         <div className="panel setup">
@@ -206,7 +214,8 @@ export function Practice({
         <div className="panel setup transfer">
           <h3>换个场景试试</h3>
           <p className="muted">
-            撤去插画，在新通知和对话中找出关键信息。每项 6 题，单独记录首次表现。
+            撤去插画，在新通知和对话中找出关键信息。阅读 {transferCounts.read} 题，听力{' '}
+            {transferCounts.listen} 题，单独记录首次表现。
           </p>
           <div className="actions">
             <button className="secondary" onClick={() => choose('read')}>
@@ -249,7 +258,7 @@ export function Practice({
               </button>
             ) : (
               <button className="primary" onClick={back}>
-                回到词卡
+                {backLabel}
               </button>
             )}
           </div>

@@ -12,6 +12,7 @@ import {
   writeFileSync,
 } from 'node:fs'
 import { dirname, join } from 'node:path'
+import { validId, validWordId } from '../../src/catalog-index.mjs'
 
 export const digest = (bytes) => createHash('sha256').update(bytes).digest('hex')
 export const work = (root) => join(root, 'preview', 'studio')
@@ -76,13 +77,25 @@ export function loadBlob(root, hash) {
 }
 
 // Restrict both forward writes and crash recovery to known material paths.
-function target(root, name) {
-  ensure(
-    /^(?:src\/(?:audio\/[a-z]+-\d\d(?:-ex)?\.mp3|transfer\/[a-z]+\.mp3|pairs\/[a-z]+(?:-[a-z]+)*-[12]\.mp3|art\/catalog\.json|art\/singles(?:\.json|\/[a-z]+-\d\d\.png))|docs\/(?:audio|transfer|pair)-audit\.json|preview\/studio\/state\.json)$/.test(
+function materialPath(name) {
+  if (typeof name !== 'string') return false
+  if (
+    /^(?:src\/art\/(?:catalog|singles)\.json|docs\/(?:audio|transfer|pair)-audit\.json|preview\/studio\/state\.json)$/.test(
       name,
-    ),
-    '不允许写入此位置',
+    )
   )
+    return true
+  if (/^src\/pairs\/[a-z]+(?:-[a-z]+)*-[12]\.mp3$/.test(name)) return true
+  const single = /^src\/art\/singles\/([^/]+)\.png$/.exec(name)
+  if (single) return validWordId(single[1])
+  const clip = /^src\/(audio|transfer)\/([^/]+)\.mp3$/.exec(name)
+  if (!clip) return false
+  const [, dir, key] = clip
+  return dir === 'transfer' ? validId(key) : validWordId(key.replace(/-ex$/, ''))
+}
+
+function target(root, name) {
+  ensure(materialPath(name), '不允许写入此位置')
   return join(root, name)
 }
 
