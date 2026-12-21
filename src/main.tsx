@@ -36,6 +36,7 @@ import {
 } from './memory.ts'
 import type { Word } from './quiz.ts'
 import { Art, Speak, Sentence, Save, Dialog } from './ui'
+import { wordArt } from './art'
 import { Practice, type Scope } from './Practice'
 import { Atlas, Records } from './Library'
 import './styles.css'
@@ -99,6 +100,7 @@ function App() {
     w = deck[index],
     due = getDue(p, clock).length
   const [scene, place, ja] = scenes[index]
+  const artwork = wordArt.get(w.id)
   const close = () => {
     open(null)
     notice('')
@@ -268,10 +270,10 @@ function App() {
                 aria-label="放大场景插画"
                 onClick={() => open('expand')}
               >
-                <Art key={scene} scene={scene} />
+                <Art key={w.id} scene={scene} wordId={w.id} />
                 <div className="location">
                   <MapPin />
-                  {place}
+                  {artwork?.location ?? place}
                 </div>
                 <div className="expand">
                   <Maximize2 />
@@ -346,7 +348,7 @@ function App() {
                   aria-pressed={index === i}
                   onClick={() => jump(group, i)}
                 >
-                  <Art scene={item.scene} />
+                  <Art scene={item.scene} wordId={item.id} />
                   <span lang="ja">{item.word}</span>
                   {starred(p, item.id) && <Bookmark fill="currentColor" />}
                 </button>
@@ -408,9 +410,9 @@ function App() {
         </Dialog>
       )}
       {popup === 'expand' && (
-        <Dialog title={place + ' · ' + ja} close={close} wide>
+        <Dialog title={artwork ? w.word + ' · ' + w.zh : place + ' · ' + ja} close={close} wide>
           <div className="big-art">
-            <Art scene={w.scene} />
+            <Art scene={w.scene} wordId={w.id} />
           </div>
         </Dialog>
       )}

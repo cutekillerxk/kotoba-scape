@@ -17,6 +17,14 @@ const js = out.find((r) => r.type === 'chunk' && r.isEntry).code
 const css = out.find((r) => r.fileName.endsWith('.css')).source
 const mark = await dataURI('public/mark.svg', 'image/svg+xml')
 const scenes = await dataURI('public/scenes.png', 'image/png')
+// Vite inlines word sheets referenced by relative URLs. A larger sheet might
+// exceed assetsInlineLimit and leave an external dependency in the portable file.
+const catalog = JSON.parse(await readFile('src/art/catalog.json', 'utf8'))
+for (const { sheet } of catalog) {
+  if (!css.includes(await dataURI('src/art/' + sheet + '.png', 'image/png'))) {
+    throw new Error('Missing embedded word illustrations: ' + sheet)
+  }
+}
 const notes = (
   await Promise.all(
     ['LICENSE', 'CONTENT_LICENSE.md', 'docs/AUDIO.md', 'THIRD_PARTY_NOTICES.txt'].map((f) =>

@@ -3,7 +3,7 @@
 | 范围 | 来源与使用条件 |
 | --- | --- |
 | 本项目程序、测试、脚本和标志图形 | KotobaScape contributors · [MIT](LICENSE) |
-| src/words.json、src/read.json、src/listen.json、public/scenes.png 及演示截图中相应内容 | KotobaScape contributors · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，在贡献者有权许可的范围内 |
+| src/words.json、src/read.json、src/listen.json、public/scenes.png、src/art 下的词图与描述及演示截图中相应内容 | KotobaScape contributors · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，在贡献者有权许可的范围内 |
 | src/audio、src/transfer 下的合成语音 | HTS Voice “Mei” (Normal), MMDAgent Project Team, © 2009–2013 Nagoya Institute of Technology。由 KotobaScape contributors 合成和转码，按 [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) 提供。请保留[来源与处理说明](docs/AUDIO.md) |
 | 运行时依赖 | 见 [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt) |
 

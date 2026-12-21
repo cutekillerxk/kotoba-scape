@@ -1,16 +1,33 @@
 import { useEffect, useRef, type ReactNode } from 'react'
 import { Volume2, X, Bookmark, AudioLines } from 'lucide-react'
 import { sceneNo, scenes } from './content'
+import { panelPosition, wordArt } from './art'
 import { parseRuby } from './answers.ts'
 import type { Word } from './quiz.ts'
 import type { Sound } from './sound'
 
-export function Art({ scene }: { scene: string }) {
+export function Art({ scene, wordId }: { scene: string; wordId?: string }) {
   const pos = sceneNo(scene)
+  const panel = wordId ? wordArt.get(wordId) : undefined
+  // Anchor the same point on the square painting and the visible crop.
+  const x = (panel?.focusX ?? 50) + '%'
+  const y = (panel?.focusY ?? 50) + '%'
   return (
-    <div className="art" role="img" aria-label={scenes[pos][1] + '插画'}>
+    <div
+      className="art"
+      role="img"
+      aria-label={panel?.alt ?? scenes[pos][1] + '插画'}
+      data-art-id={panel?.id ?? scene}
+      data-sheet={panel?.sheet}
+    >
       <div
-        style={{ backgroundPosition: (pos % 3) * 50 + '% ' + Math.floor(pos / 3) * 100 + '%' }}
+        style={{
+          backgroundPosition: panelPosition(panel?.slot ?? pos),
+          left: x,
+          top: y,
+          // A symmetric bleed hides the seams even when focus is near an edge.
+          transform: `translate(-${x}, -${y}) scale(1.012)`,
+        }}
       />
     </div>
   )
