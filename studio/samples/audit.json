@@ -1,0 +1,72 @@
+{
+  "aunt": {
+    "text": "おばさん",
+    "kana": "オバサン",
+    "seconds": 0.65,
+    "sha256": "b0a8cb7f025d3d545efabbce21b8fe98afb4d1bf7d2a3a0ca06558ccd8706b08",
+    "source": "おばさん",
+    "reading": "おばさん",
+    "speed": 0.88,
+    "semitones": 0.0
+  },
+  "grandmother": {
+    "text": "オバーサン",
+    "kana": "オバーサン",
+    "seconds": 0.72,
+    "sha256": "d1e297b0963fcabcfc5e4fc0607aecb0cdd0a1cdd69a067becf7733923928db0",
+    "source": "オバーサン",
+    "reading": "オバーサン",
+    "speed": 0.88,
+    "semitones": 0.0
+  },
+  "building": {
+    "text": "ビル",
+    "kana": "ビル",
+    "seconds": 0.49,
+    "sha256": "6610849cf3ade3cc7375bb8a7160ab154d69104b51c6498cc0ad48114f238697",
+    "source": "ビル",
+    "reading": "ビル",
+    "speed": 0.88,
+    "semitones": 0.0
+  },
+  "beer": {
+    "text": "ビール",
+    "kana": "ビール",
+    "seconds": 0.603,
+    "sha256": "1547e8c44b86e3c065cc17ff325abc573dc1f0c15f064350ecf94ae79d322f5e",
+    "source": "ビール",
+    "reading": "ビール",
+    "speed": 0.88,
+    "semitones": 0.0
+  },
+  "come": {
+    "text": "来て",
+    "kana": "キテ",
+    "seconds": 1.015,
+    "sha256": "341bbe31df6adbc63171e938e58f8d6298fb1c6b5756f3d5aff66f98a935cedc",
+    "source": "来て",
+    "reading": "きて",
+    "speed": 0.88,
+    "semitones": 0.0
+  },
+  "slope": {
+    "text": "坂",
+    "kana": "サカ",
+    "seconds": 1.032,
+    "sha256": "bbb77e27e5a9ffcc6778dba9de339cf33b601ce12e4e957ea9dccaec10721a66",
+    "source": "坂",
+    "reading": "さか",
+    "speed": 0.88,
+    "semitones": 0.0
+  },
+  "author": {
+    "text": "作家",
+    "kana": "サッカ",
+    "seconds": 1.34,
+    "sha256": "d06c4274cd2d9ee74a5b710580ed00b1077d6645cf172f3a4c2e565330354deb",
+    "source": "作家",
+    "reading": "さっか",
+    "speed": 0.88,
+    "semitones": 0.0
+  }
+}

@@ -12,6 +12,7 @@
     "media:check": "node scripts/media/cli.mjs check",
     "media:report": "node scripts/media/cli.mjs report",
     "media:resume": "node scripts/media/cli.mjs resume",
+    "media:listening": "node scripts/media/listening-lab.mjs",
     "media:audition": "node scripts/media/audition.mjs",
     "dev": "vite --host 127.0.0.1",
     "portable": "node scripts/portable.mjs",

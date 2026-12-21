@@ -15,6 +15,7 @@ import { contrastStats, type Progress } from './memory.ts'
 import { shuffled, type Word } from './quiz.ts'
 import type { Sound } from './sound'
 import { Art } from './ui'
+import { Pronunciation } from './Pronunciation'
 
 type Pair = (typeof contrasts)[number]
 type Props = {
@@ -258,6 +259,11 @@ export function Contrast({ p, initial, sound, save, visit, close }: Props) {
                     </button>
                   </div>
                   <b>{item.zh}</b>
+                  <Pronunciation
+                    id={item.wordId ? 'word:' + item.wordId : 'pair:' + key}
+                    word={item.word}
+                    reading={item.reading}
+                  />
                   <p lang="ja">{item.example}</p>
                   <p className="muted">{item.translation}</p>
                 </article>

@@ -894,3 +894,42 @@ dialog select {
     font-size: 12px;
   }
 }
+@media (max-width: 1040px) {
+  .top nav {
+    gap: 10px;
+    margin-left: 4px;
+  }
+  .top nav > * {
+    font-size: 14px;
+  }
+  .top .local {
+    display: none;
+  }
+  #refresh {
+    margin-left: auto;
+  }
+}
+@media (max-width: 850px) {
+  .top nav {
+    gap: 6px;
+    margin: 0;
+  }
+  .top nav > * {
+    font-size: 13px;
+  }
+}
+@media (max-width: 660px) {
+  .top nav {
+    gap: 0;
+  }
+  .top nav > * {
+    font-size: 13px;
+    padding: 0 2px;
+  }
+}
+@media (max-width: 355px) {
+  .top nav > * {
+    font-size: 12px;
+    padding: 0;
+  }
+}

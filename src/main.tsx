@@ -40,6 +40,7 @@ import { Art, Speak, Sentence, Save, Dialog } from './ui'
 import { wordArt } from './art'
 import { Practice, type Scope } from './Practice'
 import { Contrast } from './Contrast'
+import { Pronunciation } from './Pronunciation'
 import contrasts from './contrasts.json' with { type: 'json' }
 import { Atlas, Records } from './Library'
 import './styles.css'
@@ -449,6 +450,7 @@ function App() {
             </span>
             <Speak w={w} sound={sound} />
           </div>
+          <Pronunciation id={'word:' + w.id} word={w.word} reading={w.reading} />
           <h3>常用搭配</h3>
           <p className="jp" lang="ja">
             {w.phrase}

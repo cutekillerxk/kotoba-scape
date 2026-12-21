@@ -1,0 +1,864 @@
+{
+  "engine": "pyopenjtalk-plus 0.4.1.post11",
+  "entries": {
+    "word:train-01": {
+      "word": "電車",
+      "reading": "でんしゃ",
+      "spoken": "電車",
+      "moras": 3,
+      "accent": 0
+    },
+    "word:train-02": {
+      "word": "駅",
+      "reading": "えき",
+      "spoken": "駅",
+      "moras": 2,
+      "accent": 1
+    },
+    "word:train-03": {
+      "word": "海",
+      "reading": "うみ",
+      "spoken": "海",
+      "moras": 2,
+      "accent": 1
+    },
+    "word:train-04": {
+      "word": "乗る",
+      "reading": "のる",
+      "spoken": "乗る",
+      "moras": 2,
+      "accent": 0
+    },
+    "word:train-05": {
+      "word": "乗り換える",
+      "reading": "のりかえる",
+      "spoken": "乗り換える",
+      "moras": 5,
+      "accent": 3
+    },
+    "word:train-06": {
+      "word": "急行",
+      "reading": "きゅうこう",
+      "spoken": "急行",
+      "moras": 4,
+      "accent": 0
+    },
+    "word:train-07": {
+      "word": "出発",
+      "reading": "しゅっぱつ",
+      "spoken": "出発",
+      "moras": 4,
+      "accent": 0
+    },
+    "word:train-08": {
+      "word": "片道",
+      "reading": "かたみち",
+      "spoken": "片道",
+      "moras": 4,
+      "accent": 0
+    },
+    "word:train-09": {
+      "word": "通勤",
+      "reading": "つうきん",
+      "spoken": "通勤",
+      "moras": 4,
+      "accent": 0
+    },
+    "word:train-10": {
+      "word": "到着",
+      "reading": "とうちゃく",
+      "spoken": "到着",
+      "moras": 4,
+      "accent": 0
+    },
+    "word:train-11": {
+      "word": "車内",
+      "reading": "しゃない",
+      "spoken": "車内",
+      "moras": 3,
+      "accent": 1
+    },
+    "word:train-12": {
+      "word": "眺め",
+      "reading": "ながめ",
+      "spoken": "眺め",
+      "moras": 3,
+      "accent": 3
+    },
+    "word:train-13": {
+      "word": "運賃",
+      "reading": "うんちん",
+      "spoken": "運賃",
+      "moras": 4,
+      "accent": 1
+    },
+    "word:train-14": {
+      "word": "上り",
+      "reading": "のぼり",
+      "spoken": "上り",
+      "moras": 3,
+      "accent": 0
+    },
+    "word:train-15": {
+      "word": "徐行",
+      "reading": "じょこう",
+      "spoken": "徐行",
+      "moras": 3,
+      "accent": 0
+    },
+    "word:train-16": {
+      "word": "見合わせる",
+      "reading": "みあわせる",
+      "spoken": "見合わせる",
+      "moras": 5,
+      "accent": null,
+      "reason": "前端未识别为单个词，不能用首段音调代表整词。"
+    },
+    "word:cafe-01": {
+      "word": "コーヒー",
+      "reading": "コーヒー",
+      "spoken": "コーヒー",
+      "moras": 4,
+      "accent": 3
+    },
+    "word:cafe-02": {
+      "word": "窓",
+      "reading": "まど",
+      "spoken": "窓",
+      "moras": 2,
+      "accent": 1
+    },
+    "word:cafe-03": {
+      "word": "店",
+      "reading": "みせ",
+      "spoken": "店",
+      "moras": 2,
+      "accent": 2
+    },
+    "word:cafe-04": {
+      "word": "甘い",
+      "reading": "あまい",
+      "spoken": "甘い",
+      "moras": 3,
+      "accent": 0
+    },
+    "word:cafe-05": {
+      "word": "喫茶店",
+      "reading": "きっさてん",
+      "spoken": "喫茶店",
+      "moras": 5,
+      "accent": 0
+    },
+    "word:cafe-06": {
+      "word": "選ぶ",
+      "reading": "えらぶ",
+      "spoken": "選ぶ",
+      "moras": 3,
+      "accent": 2
+    },
+    "word:cafe-07": {
+      "word": "砂糖",
+      "reading": "さとう",
+      "spoken": "砂糖",
+      "moras": 3,
+      "accent": 2
+    },
+    "word:cafe-08": {
+      "word": "注文",
+      "reading": "ちゅうもん",
+      "spoken": "注文",
+      "moras": 4,
+      "accent": 0
+    },
+    "word:cafe-09": {
+      "word": "香り",
+      "reading": "かおり",
+      "spoken": "香り",
+      "moras": 3,
+      "accent": 0
+    },
+    "word:cafe-10": {
+      "word": "好み",
+      "reading": "このみ",
+      "spoken": "好み",
+      "moras": 3,
+      "accent": 1
+    },
+    "word:cafe-11": {
+      "word": "追加",
+      "reading": "ついか",
+      "spoken": "追加",
+      "moras": 3,
+      "accent": 0
+    },
+    "word:cafe-12": {
+      "word": "休憩",
+      "reading": "きゅうけい",
+      "spoken": "休憩",
+      "moras": 4,
+      "accent": 0
+    },
+    "word:cafe-13": {
+      "word": "代金",
+      "reading": "だいきん",
+      "spoken": "代金",
+      "moras": 4,
+      "accent": 1
+    },
+    "word:cafe-14": {
+      "word": "満席",
+      "reading": "まんせき",
+      "spoken": "満席",
+      "moras": 4,
+      "accent": 0
+    },
+    "word:cafe-15": {
+      "word": "くつろぐ",
+      "reading": "くつろぐ",
+      "spoken": "くつろぐ",
+      "moras": 4,
+      "accent": 3
+    },
+    "word:cafe-16": {
+      "word": "お代わり",
+      "reading": "おかわり",
+      "spoken": "お代わり",
+      "moras": 4,
+      "accent": null,
+      "reason": "前端未识别为单个词，不能用首段音调代表整词。"
+    },
+    "word:rain-01": {
+      "word": "傘",
+      "reading": "かさ",
+      "spoken": "傘",
+      "moras": 2,
+      "accent": 1
+    },
+    "word:rain-02": {
+      "word": "雨",
+      "reading": "あめ",
+      "spoken": "雨",
+      "moras": 2,
+      "accent": 1
+    },
+    "word:rain-03": {
+      "word": "赤い",
+      "reading": "あかい",
+      "spoken": "赤い",
+      "moras": 3,
+      "accent": 0
+    },
+    "word:rain-04": {
+      "word": "道",
+      "reading": "みち",
+      "spoken": "道",
+      "moras": 2,
+      "accent": 0
+    },
+    "word:rain-05": {
+      "word": "濡れる",
+      "reading": "ぬれる",
+      "spoken": "濡れる",
+      "moras": 3,
+      "accent": 0
+    },
+    "word:rain-06": {
+      "word": "天気予報",
+      "reading": "てんきよほう",
+      "spoken": "天気予報",
+      "moras": 6,
+      "accent": null,
+      "reason": "前端未识别为单个词，不能用首段音调代表整词。"
+    },
+    "word:rain-07": {
+      "word": "滑る",
+      "reading": "すべる",
+      "spoken": "滑る",
+      "moras": 3,
+      "accent": 2
+    },
+    "word:rain-08": {
+      "word": "止む",
+      "reading": "やむ",
+      "spoken": "止む",
+      "moras": 2,
+      "accent": 0
+    },
+    "word:rain-09": {
+      "word": "突然",
+      "reading": "とつぜん",
+      "spoken": "突然",
+      "moras": 4,
+      "accent": 0
+    },
+    "word:rain-10": {
+      "word": "避ける",
+      "reading": "さける",
+      "spoken": "避ける",
+      "moras": 3,
+      "accent": 2
+    },
+    "word:rain-11": {
+      "word": "梅雨",
+      "reading": "つゆ",
+      "spoken": "梅雨",
+      "moras": 2,
+      "accent": 0
+    },
+    "word:rain-12": {
+      "word": "予想",
+      "reading": "よそう",
+      "spoken": "予想",
+      "moras": 3,
+      "accent": 0
+    },
+    "word:rain-13": {
+      "word": "湿気",
+      "reading": "しっけ",
+      "spoken": "湿気",
+      "moras": 3,
+      "accent": 0
+    },
+    "word:rain-14": {
+      "word": "土砂降り",
+      "reading": "どしゃぶり",
+      "spoken": "土砂降り",
+      "moras": 4,
+      "accent": 0
+    },
+    "word:rain-15": {
+      "word": "水滴",
+      "reading": "すいてき",
+      "spoken": "水滴",
+      "moras": 4,
+      "accent": 0
+    },
+    "word:rain-16": {
+      "word": "気配",
+      "reading": "けはい",
+      "spoken": "気配",
+      "moras": 3,
+      "accent": 1
+    },
+    "word:books-01": {
+      "word": "本",
+      "reading": "ほん",
+      "spoken": "本",
+      "moras": 2,
+      "accent": 1
+    },
+    "word:books-02": {
+      "word": "読む",
+      "reading": "よむ",
+      "spoken": "読む",
+      "moras": 2,
+      "accent": 1
+    },
+    "word:books-03": {
+      "word": "図書館",
+      "reading": "としょかん",
+      "spoken": "図書館",
+      "moras": 4,
+      "accent": 2
+    },
+    "word:books-04": {
+      "word": "借りる",
+      "reading": "かりる",
+      "spoken": "借りる",
+      "moras": 3,
+      "accent": 0
+    },
+    "word:books-05": {
+      "word": "返す",
+      "reading": "かえす",
+      "spoken": "返す",
+      "moras": 3,
+      "accent": 1
+    },
+    "word:books-06": {
+      "word": "探す",
+      "reading": "さがす",
+      "spoken": "探す",
+      "moras": 3,
+      "accent": 0
+    },
+    "word:books-07": {
+      "word": "調べる",
+      "reading": "しらべる",
+      "spoken": "調べる",
+      "moras": 4,
+      "accent": 3
+    },
+    "word:books-08": {
+      "word": "小説",
+      "reading": "しょうせつ",
+      "spoken": "小説",
+      "moras": 4,
+      "accent": 0
+    },
+    "word:books-09": {
+      "word": "著者",
+      "reading": "ちょしゃ",
+      "spoken": "著者",
+      "moras": 2,
+      "accent": 1
+    },
+    "word:books-10": {
+      "word": "内容",
+      "reading": "ないよう",
+      "spoken": "内容",
+      "moras": 4,
+      "accent": 0
+    },
+    "word:books-11": {
+      "word": "記事",
+      "reading": "きじ",
+      "spoken": "記事",
+      "moras": 2,
+      "accent": 1
+    },
+    "word:books-12": {
+      "word": "参考",
+      "reading": "さんこう",
+      "spoken": "参考",
+      "moras": 4,
+      "accent": 0
+    },
+    "word:books-13": {
+      "word": "索引",
+      "reading": "さくいん",
+      "spoken": "索引",
+      "moras": 4,
+      "accent": 0
+    },
+    "word:books-14": {
+      "word": "引用",
+      "reading": "いんよう",
+      "spoken": "引用",
+      "moras": 4,
+      "accent": 0
+    },
+    "word:books-15": {
+      "word": "貸し出し",
+      "reading": "かしだし",
+      "spoken": "貸し出し",
+      "moras": 4,
+      "accent": 0
+    },
+    "word:books-16": {
+      "word": "目録",
+      "reading": "もくろく",
+      "spoken": "目録",
+      "moras": 4,
+      "accent": 0
+    },
+    "word:food-01": {
+      "word": "ラーメン",
+      "reading": "ラーメン",
+      "spoken": "ラーメン",
+      "moras": 4,
+      "accent": 1
+    },
+    "word:food-02": {
+      "word": "箸",
+      "reading": "はし",
+      "spoken": "箸",
+      "moras": 2,
+      "accent": 1
+    },
+    "word:food-03": {
+      "word": "食べる",
+      "reading": "たべる",
+      "spoken": "食べる",
+      "moras": 3,
+      "accent": 2
+    },
+    "word:food-04": {
+      "word": "おいしい",
+      "reading": "おいしい",
+      "spoken": "おいしい",
+      "moras": 4,
+      "accent": 3
+    },
+    "word:food-05": {
+      "word": "味",
+      "reading": "あじ",
+      "spoken": "味",
+      "moras": 2,
+      "accent": 0
+    },
+    "word:food-06": {
+      "word": "スープ",
+      "reading": "スープ",
+      "spoken": "スープ",
+      "moras": 3,
+      "accent": 1
+    },
+    "word:food-07": {
+      "word": "焼く",
+      "reading": "やく",
+      "spoken": "焼く",
+      "moras": 2,
+      "accent": 0
+    },
+    "word:food-08": {
+      "word": "濃い",
+      "reading": "こい",
+      "spoken": "濃い",
+      "moras": 2,
+      "accent": 1
+    },
+    "word:food-09": {
+      "word": "材料",
+      "reading": "ざいりょう",
+      "spoken": "材料",
+      "moras": 4,
+      "accent": 3
+    },
+    "word:food-10": {
+      "word": "食欲",
+      "reading": "しょくよく",
+      "spoken": "食欲",
+      "moras": 4,
+      "accent": 0
+    },
+    "word:food-11": {
+      "word": "量",
+      "reading": "りょう",
+      "spoken": "量",
+      "moras": 2,
+      "accent": 1
+    },
+    "word:food-12": {
+      "word": "残す",
+      "reading": "のこす",
+      "spoken": "残す",
+      "moras": 3,
+      "accent": 2
+    },
+    "word:food-13": {
+      "word": "煮込む",
+      "reading": "にこむ",
+      "spoken": "煮込む",
+      "moras": 3,
+      "accent": 2
+    },
+    "word:food-14": {
+      "word": "調味料",
+      "reading": "ちょうみりょう",
+      "spoken": "調味料",
+      "moras": 5,
+      "accent": null,
+      "reason": "前端未识别为单个词，不能用首段音调代表整词。"
+    },
+    "word:food-15": {
+      "word": "風味",
+      "reading": "ふうみ",
+      "spoken": "風味",
+      "moras": 3,
+      "accent": 1
+    },
+    "word:food-16": {
+      "word": "手間",
+      "reading": "てま",
+      "spoken": "手間",
+      "moras": 2,
+      "accent": 2
+    },
+    "word:night-01": {
+      "word": "花火",
+      "reading": "はなび",
+      "spoken": "花火",
+      "moras": 3,
+      "accent": 1
+    },
+    "word:night-02": {
+      "word": "空",
+      "reading": "そら",
+      "spoken": "空",
+      "moras": 2,
+      "accent": 1
+    },
+    "word:night-03": {
+      "word": "夜",
+      "reading": "よる",
+      "spoken": "夜",
+      "moras": 2,
+      "accent": 1
+    },
+    "word:night-04": {
+      "word": "音",
+      "reading": "おと",
+      "spoken": "音",
+      "moras": 2,
+      "accent": 2
+    },
+    "word:night-05": {
+      "word": "色",
+      "reading": "いろ",
+      "spoken": "色",
+      "moras": 2,
+      "accent": 2
+    },
+    "word:night-06": {
+      "word": "祭り",
+      "reading": "まつり",
+      "spoken": "祭り",
+      "moras": 3,
+      "accent": 0
+    },
+    "word:night-07": {
+      "word": "光る",
+      "reading": "ひかる",
+      "spoken": "光る",
+      "moras": 3,
+      "accent": 2
+    },
+    "word:night-08": {
+      "word": "集まる",
+      "reading": "あつまる",
+      "spoken": "集まる",
+      "moras": 4,
+      "accent": 3
+    },
+    "word:night-09": {
+      "word": "浴衣",
+      "reading": "ゆかた",
+      "spoken": "浴衣",
+      "moras": 3,
+      "accent": 0
+    },
+    "word:night-10": {
+      "word": "拍手",
+      "reading": "はくしゅ",
+      "spoken": "拍手",
+      "moras": 3,
+      "accent": 1
+    },
+    "word:night-11": {
+      "word": "混雑",
+      "reading": "こんざつ",
+      "spoken": "混雑",
+      "moras": 4,
+      "accent": 1
+    },
+    "word:night-12": {
+      "word": "夢中",
+      "reading": "むちゅう",
+      "spoken": "夢中",
+      "moras": 3,
+      "accent": 0
+    },
+    "word:night-13": {
+      "word": "打ち上げる",
+      "reading": "うちあげる",
+      "spoken": "打ち上げる",
+      "moras": 5,
+      "accent": 4
+    },
+    "word:night-14": {
+      "word": "見上げる",
+      "reading": "みあげる",
+      "spoken": "見上げる",
+      "moras": 4,
+      "accent": 0
+    },
+    "word:night-15": {
+      "word": "迫力",
+      "reading": "はくりょく",
+      "spoken": "迫力",
+      "moras": 4,
+      "accent": 0
+    },
+    "word:night-16": {
+      "word": "輝く",
+      "reading": "かがやく",
+      "spoken": "輝く",
+      "moras": 4,
+      "accent": 3
+    },
+    "pair:board-exit-2": {
+      "word": "降りる",
+      "reading": "おりる",
+      "spoken": "降りる",
+      "moras": 3,
+      "accent": 2
+    },
+    "pair:sweet-bitter-2": {
+      "word": "苦い",
+      "reading": "にがい",
+      "spoken": "苦い",
+      "moras": 3,
+      "accent": 2
+    },
+    "pair:red-adjective-2": {
+      "word": "赤",
+      "reading": "あか",
+      "spoken": "赤",
+      "moras": 2,
+      "accent": 1
+    },
+    "pair:borrow-lend-2": {
+      "word": "貸す",
+      "reading": "かす",
+      "spoken": "貸す",
+      "moras": 2,
+      "accent": 0
+    },
+    "pair:eat-drink-2": {
+      "word": "飲む",
+      "reading": "のむ",
+      "spoken": "飲む",
+      "moras": 2,
+      "accent": 1
+    },
+    "pair:sound-voice-2": {
+      "word": "声",
+      "reading": "こえ",
+      "spoken": "声",
+      "moras": 2,
+      "accent": 1
+    },
+    "pair:ticket-stamp-1": {
+      "word": "切符",
+      "reading": "きっぷ",
+      "spoken": "切符",
+      "moras": 3,
+      "accent": 0
+    },
+    "pair:ticket-stamp-2": {
+      "word": "切手",
+      "reading": "きって",
+      "spoken": "切手",
+      "moras": 3,
+      "accent": 0
+    },
+    "pair:study-strain-1": {
+      "word": "勉強",
+      "reading": "べんきょう",
+      "spoken": "勉強",
+      "moras": 4,
+      "accent": 0
+    },
+    "pair:study-strain-2": {
+      "word": "無理",
+      "reading": "むり",
+      "spoken": "無理",
+      "moras": 2,
+      "accent": 1
+    },
+    "pair:weather-electricity-1": {
+      "word": "天気",
+      "reading": "てんき",
+      "spoken": "天気",
+      "moras": 3,
+      "accent": 1
+    },
+    "pair:weather-electricity-2": {
+      "word": "電気",
+      "reading": "でんき",
+      "spoken": "電気",
+      "moras": 3,
+      "accent": 1
+    },
+    "pair:letter-paper-1": {
+      "word": "手紙",
+      "reading": "てがみ",
+      "spoken": "手紙",
+      "moras": 3,
+      "accent": 0
+    },
+    "pair:letter-paper-2": {
+      "word": "トイレットペーパー",
+      "reading": "トイレットペーパー",
+      "spoken": "トイレットペーパー",
+      "moras": 9,
+      "accent": 6
+    },
+    "pair:hot-water-soup-1": {
+      "word": "お湯",
+      "reading": "おゆ",
+      "spoken": "お湯",
+      "moras": 2,
+      "accent": 0
+    },
+    "pair:fireworks-blossoms-2": {
+      "word": "花見",
+      "reading": "はなみ",
+      "spoken": "花見",
+      "moras": 3,
+      "accent": 3
+    },
+    "pair:steam-train-car-1": {
+      "word": "汽車",
+      "reading": "きしゃ",
+      "spoken": "汽車",
+      "moras": 2,
+      "accent": 2
+    },
+    "pair:steam-train-car-2": {
+      "word": "自動車",
+      "reading": "じどうしゃ",
+      "spoken": "自動車",
+      "moras": 4,
+      "accent": 2
+    },
+    "pair:open-door-1": {
+      "word": "開く",
+      "reading": "あく",
+      "spoken": "あく",
+      "moras": 2,
+      "accent": null,
+      "reason": "合成时改用指定读音，词义与词性需人工核对。"
+    },
+    "pair:open-door-2": {
+      "word": "開ける",
+      "reading": "あける",
+      "spoken": "開ける",
+      "moras": 3,
+      "accent": 0
+    },
+    "pair:wet-towel-2": {
+      "word": "濡らす",
+      "reading": "ぬらす",
+      "spoken": "濡らす",
+      "moras": 3,
+      "accent": 0
+    },
+    "pair:return-shelf-1": {
+      "word": "戻る",
+      "reading": "もどる",
+      "spoken": "戻る",
+      "moras": 3,
+      "accent": 2
+    },
+    "pair:return-shelf-2": {
+      "word": "戻す",
+      "reading": "もどす",
+      "spoken": "戻す",
+      "moras": 3,
+      "accent": 2
+    },
+    "pair:uncle-grandfather-1": {
+      "word": "おじさん",
+      "reading": "おじさん",
+      "spoken": "おじさん",
+      "moras": 4,
+      "accent": 0
+    },
+    "pair:uncle-grandfather-2": {
+      "word": "おじいさん",
+      "reading": "おじいさん",
+      "spoken": "おじいさん",
+      "moras": 5,
+      "accent": 2
+    },
+    "pair:gather-crowd-2": {
+      "word": "集める",
+      "reading": "あつめる",
+      "spoken": "集める",
+      "moras": 4,
+      "accent": 3
+    }
+  }
+}

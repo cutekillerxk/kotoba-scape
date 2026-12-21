@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f7f1" />
+    <title>发音质检 · 言景町</title>
+    <link rel="icon" href="/mark.svg" />
+    <link rel="stylesheet" href="/studio.css" />
+    <link rel="stylesheet" href="/pronunciation.css" />
+  </head>
+  <body>
+    <header>
+      <div class="wrap top">
+        <div class="brand">
+          <img src="/mark.svg" width="42" height="42" alt="" /><strong
+            >言景町<small>KotobaScape</small></strong
+          >
+        </div>
+        <nav aria-label="工作区">
+          <a href="/">素材库</a><a href="/?tab=queue">制作队列</a> <a href="/quality">插画质检</a
+          ><a href="/pronunciation" class="active" aria-current="page">发音质检</a
+          ><a href="/?tab=history">审校记录</a>
+        </nav>
+        <div class="local"><i></i> 本机工作台</div>
+        <button id="refresh" aria-label="重新扫描" title="重新扫描素材">
+          <svg
+            width="17"
+            height="17"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M21 4v6h-6M3 20v-6h6M20.5 9a9 9 0 0 0-16.9-.6M3.5 15a9 9 0 0 0 16.9.6" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="intro">
+        <div>
+          <h1>发音质检</h1>
+          <p id="stats" aria-live="polite">正在核对语音…</p>
+        </div>
+        <div id="tools">
+          <a class="button primary" href="/lab" id="lab" target="_blank" rel="noopener"
+            >长短音与促音试听 ↗</a
+          >
+          <a class="button" href="/api/export?format=pronunciation" download>导出听审 CSV</a>
+        </div>
+      </div>
+      <div id="filters" hidden>
+        <div id="types" class="segments"></div>
+        <select id="risk" aria-label="检查要点"></select>
+        <select id="state" aria-label="听审状态"></select>
+      </div>
+      <div class="workbench">
+        <section id="inventory" class="box" hidden>
+          <div class="search-box">
+            <input
+              id="searchInput"
+              type="search"
+              placeholder="搜索词语、假名或编号"
+              aria-label="搜索语音"
+            />
+          </div>
+          <div id="rows"></div>
+          <div id="pager"></div>
+        </section>
+        <section id="desk" aria-label="听审详情"></section>
+      </div>
+    </main>
+    <dialog id="redo"></dialog>
+    <div id="toast" role="status" hidden></div>
+    <script type="module" src="/pronunciation.js"></script>
+  </body>
+</html>

@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto'
 import { updateFocus } from './focus.mjs'
 import { qualityInfo, qualitySummary, recordQuality } from './quality.mjs'
+import { pronunciationInfo, pronunciationSummary, recordPronunciation } from './pronunciation.mjs'
 import { scan } from './inventory.mjs'
 import { artPrompt, candidateFiles, isAudio, synthesize, validatePNG } from './materials.mjs'
 import {
@@ -97,6 +98,7 @@ export function snapshot(root) {
   const data = state(root)
   const items = raw.map((item) => {
     const row = describe(root, item, data.records[item.id])
+    if (isAudio(row)) row.pronunciation = pronunciationInfo(row, data)
     if (row.kind === 'art') row.quality = qualityInfo(row, data)
     return row
   })
@@ -105,8 +107,13 @@ export function snapshot(root) {
     if (!known.has(id)) errors.push('找不到历史记录对应的素材 ' + id)
   return {
     revision: data.revision,
-    summary: { ...summary(items), quality: qualitySummary(items, data) },
+    summary: {
+      ...summary(items),
+      quality: qualitySummary(items, data),
+      pronunciation: pronunciationSummary(items, data),
+    },
     qualityHistory: data.quality ?? {},
+    pronunciationHistory: data.pronunciation ?? {},
     items,
     errors,
   }
@@ -124,7 +131,7 @@ function select(root, req) {
     const item = all.find((x) => x.id === id)
     ensure(item && item.fingerprint === fingerprint, '素材已变化，请刷新后重新核对')
     const record = data.records[id] ?? { events: [] }
-    if (req.action !== 'quality') data.records[id] = record
+    if (!['quality', 'pronunciation'].includes(req.action)) data.records[id] = record
     const current = describe(root, item, record.fingerprint ? record : null)
     return { item, record, current }
   })
@@ -180,7 +187,9 @@ export function action(root, req) {
     const note = text(req.note)
     ensure(req.action === 'queue' || selection.length === 1, '请逐项复核')
     if (req.action === 'focus') return updateFocus(root, req, data, selection[0], inventory)
-    if (req.action === 'quality') {
+    if (req.action === 'pronunciation') {
+      recordPronunciation(current, data, req)
+    } else if (req.action === 'quality') {
       recordQuality(current, data, req)
     } else if (req.action === 'queue') {
       for (const row of selection) queue(row, note, req.speed, req.semitones)
@@ -211,6 +220,15 @@ export function action(root, req) {
       })
     } else if (req.action === 'rework') {
       ensure(note, '请说明返工原因')
+      if (req.pronunciationVersion !== undefined) {
+        const review = pronunciationInfo(current, data)
+        ensure(
+          review?.version === req.pronunciationVersion &&
+            review?.outcome === 'fix' &&
+            !['queued', 'failed', 'rework'].includes(current.status),
+          '发音质检或语音状态已变化，请刷新后再操作',
+        )
+      }
       if (req.qualityVersion !== undefined) {
         const q = qualityInfo(current, data)
         ensure(
@@ -228,6 +246,7 @@ export function action(root, req) {
       Object.assign(record, { fingerprint: item.fingerprint, status: 'rework', note })
       addEvent(record, 'rework', {
         reason: note,
+        ...(req.pronunciationVersion ? { pronunciationVersion: req.pronunciationVersion } : {}),
         ...(req.qualityVersion ? { qualityVersion: req.qualityVersion } : {}),
         reviewer: text(req.reviewer, 60) || '本地审校',
         fingerprint: item.fingerprint,

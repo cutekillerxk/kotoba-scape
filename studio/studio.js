@@ -28,7 +28,13 @@ const events = {
   failed: '制作失败',
   focus: '调整裁切焦点',
 }
-const tabs = { library: '素材库', queue: '制作队列', quality: '插画质检', history: '审校记录' }
+const tabs = {
+  library: '素材库',
+  queue: '制作队列',
+  quality: '插画质检',
+  pronunciation: '发音质检',
+  history: '审校记录',
+}
 const conclusions = { untested: '未检测', clear: '图意清晰', context: '需要语境', fix: '建议复核' }
 const paths = {
   refresh: 'M21 4v6h-6M3 20v-6h6M20.5 9a9 9 0 0 0-16.9-.6M3.5 15a9 9 0 0 0 16.9.6',
@@ -263,6 +269,7 @@ function details() {
     ${line ? `<div class="excerpt"><p lang="ja">${html(line)}</p><p>${html(i.translation)}</p></div>` : ''}
     ${audio(i) ? `<p class="kana">合成读音　${html((d ? i.draft.meta.kana : i.kana) || '—')}</p>` : ''}
     ${i.note ? note('制作说明 · ' + i.note) : ''}${i.issues.map(note).join('')}${i.failure ? note(i.failure) : ''}
+    ${i.pronunciation ? `<div class="art-check"><span>发音 · ${{ untested: '未听审', pass: '听审通过', fix: '建议返工' }[i.pronunciation.outcome]} · ${i.pronunciation.reviews.length} 条记录</span><a href="/pronunciation?item=${encodeURIComponent(i.id)}">发音质检 →</a></div>` : ''}
     ${i.quality ? `<div class="art-check"><span>图意 · ${conclusions[i.quality.outcome]} · ${i.quality.reviews.length} 条记录</span>${['candidate', 'review', 'approved'].includes(i.status) ? `<a href="/quality?focus=${encodeURIComponent(i.id)}">调整焦点</a>` : ''}<a href="/quality?item=${encodeURIComponent(i.id)}">单图复核 →</a></div>` : ''}
     <div class="actions">${parts.join('')}</div>
     ${!i.available && !d && !audio(i) ? '<p class="hint">按例句制作独立词图。应用前，学习页会继续使用共用场景。</p>' : ''}
@@ -353,6 +360,7 @@ function review(i, act) {
   dialog(
     (redo ? '退回返工' : apply ? '通过并应用候选' : '确认审校通过') + ' · ' + i.title,
     `<p>${msg}${apply ? '将更新本地正式文件和索引，原文件保存在本机。不自动提交 Git。' : ''}</p>
+    ${!redo && i.pronunciation?.outcome === 'fix' ? note('这条语音有待处理的听审问题，请先核对发音质检记录。') : ''}
     ${flagged ? note('这幅插画有误认或画面问题记录。请先在插画质检中核对，确认仍可使用再通过。') : ''}
     ${apply && !audio(i) ? '<p class="hint">画面说明和提示词将随图片保存到项目。请确认其中没有隐私或内部备注。</p>' : ''}
     <label>审校人<input name="reviewer" maxlength="60" placeholder="本地审校"></label>
@@ -571,7 +579,7 @@ function report() {
     `<p>本机共 ${s.total} 项，已通过 ${s.approved} 项。以下指标只统计通过审校且有记录的素材。</p>
   <dl><dt>平均成本</dt><dd>${stat(s.costCny, '元')}</dd><dt>平均审校</dt><dd>${stat(s.minutes, '分钟')}</dd><dt>返工率</dt><dd>${stat(s.reworkRate, '%', 100)}</dd></dl>
   <div class="actions"><a class="button primary" href="/api/export?format=csv" download>导出 CSV</a><a class="button" href="/api/export?format=json" download>完整记录 JSON</a></div>
-  <p class="hint">导出内容含本机审校人及备注。完整记录还包含历史操作与插画质检的原始回答。</p>`,
+  <p class="hint">导出内容含本机审校人及备注。完整记录还包含历史操作、插画质检回答和发音听审记录。</p>`,
   )
 }
 function change() {
@@ -587,9 +595,9 @@ function clearFilters() {
   change()
 }
 function switchTab(t) {
-  if (t === 'quality') {
+  if (t === 'quality' || t === 'pronunciation') {
     if (working || pending) return toast('请等待当前任务完成或暂停队列')
-    location.href = '/quality'
+    location.href = '/' + t
     return
   }
   tab = t
@@ -696,5 +704,9 @@ if (['queue', 'history'].includes(params.get('tab'))) {
   tab = params.get('tab')
   kind = ''
 }
-if (params.get('item')?.startsWith('art:')) $('#query').value = params.get('item')
+const linked = params.get('item')
+if (Object.hasOwn(kinds, linked?.split(':')[0])) {
+  kind = linked.split(':')[0]
+  $('#query').value = linked
+}
 refresh().catch((e) => ($('#summary').textContent = e.message))

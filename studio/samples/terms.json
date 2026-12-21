@@ -1,0 +1,55 @@
+[
+  {
+    "tip": "把「じ」的元音延长一拍。",
+    "terms": [
+      {
+        "key": "uncle-grandfather-1",
+        "word": "おじさん",
+        "reading": "おじさん",
+        "zh": "叔叔、舅舅等",
+        "pair": true
+      },
+      {
+        "key": "uncle-grandfather-2",
+        "word": "おじいさん",
+        "reading": "おじいさん",
+        "zh": "爷爷、外公等",
+        "pair": true
+      }
+    ]
+  },
+  {
+    "tip": "把「ば」的元音延长一拍。",
+    "terms": [
+      { "key": "aunt", "word": "おばさん", "reading": "おばさん", "zh": "阿姨、姑姑等" },
+      {
+        "key": "grandmother",
+        "word": "おばあさん",
+        "reading": "おばあさん",
+        "zh": "奶奶、外婆等",
+        "spoken": "オバーサン"
+      }
+    ]
+  },
+  {
+    "tip": "「ー」让「ビ」的元音多持续一拍。",
+    "terms": [
+      { "key": "building", "word": "ビル", "reading": "ビル", "zh": "大楼" },
+      { "key": "beer", "word": "ビール", "reading": "ビール", "zh": "啤酒" }
+    ]
+  },
+  {
+    "tip": "在「て」前停一拍，再发 t 音。",
+    "terms": [
+      { "key": "come", "word": "来て", "reading": "きて", "zh": "请来" },
+      { "key": "ticket-stamp-2", "word": "切手", "reading": "きって", "zh": "邮票", "pair": true }
+    ]
+  },
+  {
+    "tip": "在「か」前停一拍，再发 k 音。",
+    "terms": [
+      { "key": "slope", "word": "坂", "reading": "さか", "zh": "坡道" },
+      { "key": "author", "word": "作家", "reading": "さっか", "zh": "作家" }
+    ]
+  }
+]

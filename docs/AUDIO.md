@@ -2,7 +2,7 @@
 
 六个场景共 96 个词条。每个词条对应两段本地合成的 MP3，分别为 `src/audio/{id}.mp3`（词头）和 `src/audio/{id}-ex.mp3`（例句）。浏览器播放这些静态文件时无需语音服务账号或 API 密钥。
 
-另有 6 段情境听力，文件位于 `src/transfer`，对应 `src/listen.json`。六段已逐段抽听，时长约 33 秒。18 组辨析共 36 个词项，其中 10 个复用词头语音，另 26 段位于 `src/pairs`，对应 `src/contrasts.json`。全项目共 224 个 MP3，编码前约 376 秒，使用相同的合成音源和许可。合成任务的额外 API 开销为零，人工复核时长未计量。
+另有 6 段情境听力，文件位于 `src/transfer`，对应 `src/listen.json`。六段已逐段抽听，时长约 33 秒。18 组辨析共 36 个词项，其中 10 个复用词头语音，另 26 段位于 `src/pairs`，对应 `src/contrasts.json`。正式词库共 224 个 MP3，编码前约 376 秒，使用相同的合成音源和许可。合成任务的额外 API 开销为零，人工复核时长未计量。
 
 **新例句默认采用 B 版**，即合成语速 1.00、原音高。已发布的 96 条例句保留 0.92。词头和辨析词默认 0.88，情境听力默认 0.92。合成参数与播放器的播放倍速彼此独立。
 
@@ -15,6 +15,29 @@
 KotobaScape 贡献者使用 [Open JTalk](https://open-jtalk.sourceforge.net/) 和 [pyopenjtalk-plus](https://github.com/tsukumijima/pyopenjtalk-plus) 将项目词头与例句合成为语音，调整语速、停顿和峰值，转码为单声道 24 kHz、64 kbps 的 MP3。此处仅提供合成结果，未捆绑声库、词典或合成程序。原作者和机构未参与本项目的审校或背书。
 
 本项目按 [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/deed.zh-hans) 提供上述合成音频。允许分享、改编和商业使用。再发布时请保留声库及项目署名、原始来源、许可链接，标注后续改动，并遵守[完整条款](https://creativecommons.org/licenses/by/3.0/legalcode)。词条文本单独遵循仓库的内容许可。每个 MP3 的元数据含声库署名与链接，二次转码可能丢失这些信息。
+
+## 音拍和音调参考
+
+「電車」分为「で・ん・しゃ」三拍，「切手」分为「き・っ・て」三拍。小写「ゃ」「ゅ」「ょ」和前一个假名合成一拍。「ん」「っ」「ー」各占一拍。长音也可能写成元音假名，例如「おじいさん」里的「い」。参见东京外国语大学的[拍](https://www.coelang.tufs.ac.jp/mt/ja/pmod/practical/01-10-01.php)、[长音](https://www.coelang.tufs.ac.jp/mt/ja/pmod/practical/02-02-01.php)和[促音](https://www.coelang.tufs.ac.jp/mt/ja/pmod/practical/02-01-01.php)教材。
+
+学习端按[东京式音调](https://www.coelang.tufs.ac.jp/mt/ja/pmod/practical/01-08-01.php)给出简化的相对高低。0 表示没有下降核，正整数表示在第几拍后下降。平板型与尾高型单读时往往很难区分，可留意后接助词时的音高。示意格不表示实际时长或频率，不能据此判断整句语调。
+
+[参考表](../src/accent-reference.json)由 [pyopenjtalk-plus](https://github.com/tsukumijima/pyopenjtalk-plus) 0.4.1.post11 分析项目词头生成。复用词卡录音的辨析词沿用原 ID。只采纳单一、可识别且词形、读音、合成假名、拍数都匹配的分析。122 个独立词头有 117 个机器建议。「見合わせる」「お代わり」「天気予報」「調味料」被拆为多段，「開く」指定读「あく」。这 5 项用 `null` 保留不确定性，均未填入默认音调。例句和情境听力仅做分拍。
+
+安装下文的合成依赖后，第一条命令复核机器参考，第二条在词条或读音变动后重建参考表。重建后检查 Git 差异。学习端只读取仓库中的参考表，本地听审记录不会自动发布。
+
+```sh
+python -B scripts/accent_reference.py
+python -B scripts/accent_reference.py --write
+```
+
+[发音质检](STUDIO.md#发音质检)在浏览器本地解码录音。绿色波形表示相对振幅。橙线用 40 毫秒分析窗、10 毫秒步长和自相关估算原始音频中的基频，在 80～500 Hz 内寻找连续的有声片段。短暂跳变、静音和弱相关段留空。清辅音、气声、背景噪声或泛音都可能影响结果。曲线没有与拍格逐一对齐，也不参与自动评分。
+
+### 五组对照试听
+
+运行 `npm run studio` 后，打开[对照试听](http://127.0.0.1:4186/lab)。用原速或 0.75 倍依次听「おじさん／おじいさん」「おばさん／おばあさん」「ビル／ビール」「来て／切手」「坂／作家」。也可以进入随机听辨，先听声音再作答。分数只保留在当前页面。
+
+「おじさん」「おじいさん」「切手」来自正式辨析录音，另 7 段位于 [studio/samples](../studio/samples)，仅供对照。使用同一声库、0.88 倍合成语速和原音高，署名及许可同上。安装本地语音依赖后，运行 `npm run media:listening` 可在 `preview/pronunciation/` 生成包含全部声音的 `KotobaScape-listening.html` 和连播文件 `comparison.mp3`。试制与断点续作均不会覆盖正式素材。
 
 ## 检查和断点续作
 

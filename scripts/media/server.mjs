@@ -3,6 +3,8 @@ import { readFileSync, realpathSync } from 'node:fs'
 import { join, relative, isAbsolute } from 'node:path'
 import { action, render, snapshot, csv } from './workflow.mjs'
 import { ensure, exclusive, loadBlob, digest } from './storage.mjs'
+import { renderLab } from './listening-lab.mjs'
+import { pronunciationCSV } from './pronunciation.mjs'
 import { qualityCSV } from './quality.mjs'
 import { isAudio } from './materials.mjs'
 
@@ -10,6 +12,13 @@ const staticFiles = new Map([
   ['/', ['studio/index.html', 'text/html; charset=utf-8']],
   ['/studio.js', ['studio/studio.js', 'text/javascript; charset=utf-8']],
   ['/studio.css', ['studio/studio.css', 'text/css; charset=utf-8']],
+  ['/pronunciation', ['studio/pronunciation.html', 'text/html; charset=utf-8']],
+  ['/pronunciation.js', ['studio/pronunciation.js', 'text/javascript; charset=utf-8']],
+  ['/pronunciation.css', ['studio/pronunciation.css', 'text/css; charset=utf-8']],
+  ['/acoustics.mjs', ['studio/acoustics.mjs', 'text/javascript; charset=utf-8']],
+  ['/phonetics.mjs', ['src/phonetics.mjs', 'text/javascript; charset=utf-8']],
+  ['/contrasts.json', ['src/contrasts.json', 'application/json; charset=utf-8']],
+  ['/accent-reference.json', ['src/accent-reference.json', 'application/json; charset=utf-8']],
   ['/quality', ['studio/quality.html', 'text/html; charset=utf-8']],
   ['/quality.js', ['studio/quality.js', 'text/javascript; charset=utf-8']],
   ['/quality.css', ['studio/quality.css', 'text/css; charset=utf-8']],
@@ -21,6 +30,26 @@ function readInside(root, path) {
   const rel = relative(realpathSync(root), file)
   ensure(!rel.startsWith('..') && !isAbsolute(rel), '路径异常')
   return readFileSync(file)
+}
+// Browsers need byte ranges to seek without restarting a streaming MP3.
+function sendAudio(req, res, send, bytes) {
+  const size = bytes.length
+  const type = 'audio/mpeg'
+  res.setHeader('Accept-Ranges', 'bytes')
+  const range = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range ?? '')
+  if (!range || req.headers['if-range'] || (!range[1] && !range[2])) {
+    res.setHeader('Content-Length', size)
+    return send(bytes, type)
+  }
+  const start = range[1] ? Number(range[1]) : Math.max(0, size - Number(range[2]))
+  const end = range[1] && range[2] ? Math.min(size - 1, Number(range[2])) : size - 1
+  if (start > end) {
+    res.setHeader('Content-Range', 'bytes */' + size)
+    return send('', type, 416)
+  }
+  res.setHeader('Content-Range', 'bytes ' + start + '-' + end + '/' + size)
+  res.setHeader('Content-Length', end - start + 1)
+  return send(bytes.subarray(start, end + 1), type, 206)
 }
 async function body(req) {
   ensure(req.headers['content-type'] === 'application/json', '仅接受 JSON')
@@ -78,6 +107,22 @@ export function studioServer(root) {
         const [file, type] = staticFiles.get(pathname)
         return send(readInside(root, file), type)
       }
+      if (pathname === '/lab') {
+        // The standalone exercise runs without access to Studio data.
+        res.setHeader(
+          'Content-Security-Policy',
+          "default-src 'none'; sandbox allow-scripts allow-popups allow-popups-to-escape-sandbox; img-src data:; media-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+        )
+        try {
+          return send(renderLab(root), 'text/html; charset=utf-8')
+        } catch {
+          return send(
+            '试听样音校验未通过。请检查 studio/samples 和 src/pairs 文件及其审计记录，详见 docs/AUDIO.md。',
+            'text/plain; charset=utf-8',
+            500,
+          )
+        }
+      }
       if (pathname === '/api/state') return send(refresh())
       if (pathname === '/api/quality-image') {
         const version = searchParams.get('v')
@@ -101,11 +146,21 @@ export function studioServer(root) {
         const bytes = draft ? loadBlob(root, hash) : readInside(root, row.file)
         ensure(hash === searchParams.get('v') && digest(bytes) === hash, '预览版本已变化，请刷新')
         res.setHeader('Cache-Control', 'private, max-age=3600, immutable')
-        return send(bytes, isAudio(row) ? 'audio/mpeg' : 'image/png')
+        return isAudio(row) ? sendAudio(req, res, send, bytes) : send(bytes, 'image/png')
       }
       if (pathname === '/api/export') {
         const { items, ...summary } = refresh()
         const format = searchParams.get('format')
+        if (format === 'pronunciation') {
+          res.setHeader(
+            'Content-Disposition',
+            'attachment; filename="kotobascape-pronunciation.csv"',
+          )
+          return send(
+            pronunciationCSV(items, { pronunciation: summary.pronunciationHistory }),
+            'text/csv; charset=utf-8',
+          )
+        }
         if (format === 'quality') {
           res.setHeader('Content-Disposition', 'attachment; filename="kotobascape-quality.csv"')
           return send(
