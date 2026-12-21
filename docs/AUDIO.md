@@ -14,17 +14,47 @@ KotobaScape 贡献者使用 [Open JTalk](https://open-jtalk.sourceforge.net/) �
 
 本项目按 [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/deed.zh-hans) 提供上述合成音频。允许分享、改编和商业使用。再发布时请保留声库及项目署名、原始来源、许可链接，标注后续改动，并遵守[完整条款](https://creativecommons.org/licenses/by/3.0/legalcode)。词条文本单独遵循仓库的内容许可。每个 MP3 的元数据含声库署名与链接，二次转码可能丢失这些信息。
 
+## 检查和断点续作
+
+先从项目根目录核对已有成品。以下命令仅用 Python 标准库，不会写入文件或调用合成程序。
+
+```sh
+python scripts/generate.py src/words.json src/audio --audit docs/audio-audit.json --resume --dry-run
+python scripts/generate_transfer.py src/listen.json src/transfer --audit docs/transfer-audit.json --resume --dry-run
+python -B -m unittest discover -s tests -p test_audio_pipeline.py
+```
+
+现有 192 条词卡语音和 6 条听力应分别显示 `render 0`。若数字大于零，检查上方逐条列出的原因。缺失、哈希异常、文本或读音变化、时长与编码格式不符都会安排重做。旧版审计没有单独的原文和读音字段，脚本会根据合成文本与标注发音作兼容检查。
+
+| 选项 | 示例与作用 |
+| --- | --- |
+| `--only` | `--only train-01` 只选词头，`--only train-01-ex` 只选例句。可重复传入，一次指定多条。情境听力使用 `--only train`。不传时选中整份输入 |
+| `--resume` | 跳过文件和审计均通过检查的条目。缺省时对所有选中条目重新合成 |
+| `--speed` | 指定合成语速，范围 0.75～1.15。默认词头 0.88，例句和情境听力 0.92。旧记录缺少 `speed` 时按默认值处理 |
+| `--dry-run` | 只列出计划。与 `--resume` 合用可查看还需补做哪些条目 |
+| `--audit` | 指定与输出目录对应的 JSON 审计文件。不传时使用输出目录下的 `audit.json` |
+
 ## 本地生成
 
 在项目根目录使用隔离的 Python 环境，另外安装含 `libmp3lame` 的 FFmpeg。生成现有音频时使用 Python 3.10.18、NumPy 2.2.6、FFmpeg 8.0.1。首次安装 Python 依赖需要联网，合成时无需联网。
 
 ```sh
 python -m pip install pyopenjtalk-plus==0.4.1.post11 numpy==2.2.6
-python scripts/generate.py src/words.json preview/audio --audit preview/audit.json
-python scripts/generate_transfer.py src/listen.json preview/transfer --audit preview/transfer-audit.json
+python scripts/generate.py src/words.json preview/audio --audit preview/audio-audit.json --resume
+python scripts/generate_transfer.py src/listen.json preview/transfer --audit preview/transfer-audit.json --resume
 ```
 
-先检查 `preview` 下的试制结果，再替换公开音频。同名文件会被覆盖，删除过的词条需另行排查残留。审计文件包含每段的实际合成文本、发音、编码前时长和 MP3 的 SHA-256。不同版本的工具可能产生不同文件。
+如果只想重做「五分」所在例句，可单独运行下面的命令。它会覆盖这条试制音频并更新对应审计项，其他条目保持原样。
+
+```sh
+python scripts/generate.py src/words.json preview/audio --audit preview/audio-audit.json --only train-07-ex
+```
+
+给以上命令加上 `--speed 0.80 --resume` 可制作一条较慢的例句。新记录将保存实际合成语速。保持相同语速重复执行时，会跳过已完成的条目。改用其他语速或恢复默认值时，`--resume` 会重做语速有变化的条目。
+
+每次生成先将 MP3 和审计写到临时文件，校验后逐条替换。同一份审计文件一次只运行一个写入任务。遇错停止，修复原因后对原命令加 `--resume` 重跑。若进程在替换音频与替换审计之间被强制结束，下一次检查会发现缺失或哈希不符的项目。若要强制重做已有合格条目，保留 `--only` 并省略 `--resume`。
+
+先检查 `preview` 下的试制结果，试听后将通过的 MP3 和对应审计项一起更新到正式目录。不要将部分试制记录整份覆盖正式审计。审计记录包含合成文本、发音、编码前时长和 MP3 的 SHA-256，新生成的记录还保存原文与预期读音。删除过的词条需另行排查残留。不同版本的工具可能产生不同文件。
 
 ## 读音与质量复核
 

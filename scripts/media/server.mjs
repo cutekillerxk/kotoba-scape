@@ -1,0 +1,119 @@
+import { createServer } from 'node:http'
+import { readFileSync, realpathSync } from 'node:fs'
+import { join, relative, isAbsolute } from 'node:path'
+import { action, render, snapshot, csv } from './workflow.mjs'
+import { ensure, exclusive, loadBlob, digest } from './storage.mjs'
+import { isAudio } from './materials.mjs'
+
+const staticFiles = new Map([
+  ['/', ['studio/index.html', 'text/html; charset=utf-8']],
+  ['/studio.js', ['studio/studio.js', 'text/javascript; charset=utf-8']],
+  ['/studio.css', ['studio/studio.css', 'text/css; charset=utf-8']],
+  ['/mark.svg', ['public/mark.svg', 'image/svg+xml']],
+])
+function readInside(root, path) {
+  const file = realpathSync(join(root, path))
+  const rel = relative(realpathSync(root), file)
+  ensure(!rel.startsWith('..') && !isAbsolute(rel), '路径异常')
+  return readFileSync(file)
+}
+async function body(req) {
+  ensure(req.headers['content-type'] === 'application/json', '仅接受 JSON')
+  const bytes = []
+  let length = 0
+  for await (const chunk of req) {
+    length += chunk.length
+    ensure(length <= 9 * 1024 * 1024, '请求过大')
+    bytes.push(chunk)
+  }
+  return JSON.parse(Buffer.concat(bytes).toString('utf8'))
+}
+
+export function studioServer(root) {
+  exclusive(root, () => {})
+  let rows = new Map()
+  function refresh() {
+    const info = snapshot(root)
+    rows = new Map(info.items.map((i) => [i.id, i]))
+    return info
+  }
+  const server = createServer(async (req, res) => {
+    res.setHeader('Cache-Control', 'no-store')
+    res.setHeader('X-KotobaScape', 'studio')
+    res.setHeader('X-Content-Type-Options', 'nosniff')
+    res.setHeader('Cross-Origin-Resource-Policy', 'same-origin')
+    res.setHeader(
+      'Content-Security-Policy',
+      "default-src 'self'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'",
+    )
+    function send(value, type = 'application/json; charset=utf-8', status = 200) {
+      res.writeHead(status, { 'Content-Type': type })
+      res.end(Buffer.isBuffer(value) || typeof value === 'string' ? value : JSON.stringify(value))
+    }
+    try {
+      const host = '127.0.0.1:' + server.address().port
+      if (
+        req.headers.host !== host ||
+        (req.headers.origin && req.headers.origin !== 'http://' + host)
+      )
+        return send({ error: '仅允许本机工作台访问' }, undefined, 403)
+      const { pathname, searchParams } = new URL(req.url, 'http://' + host)
+      if (req.method === 'POST' && pathname === '/api/action') {
+        ensure(
+          req.headers.origin === 'http://' + host && req.headers['x-studio'] === '1',
+          '请从工作台提交',
+        )
+        const data = await body(req)
+        if (data.action === 'render') await render(root, data)
+        else action(root, data)
+        return send(refresh())
+      }
+      if (req.method !== 'GET') return send({ error: '不支持此请求' }, undefined, 405)
+      if (staticFiles.has(pathname)) {
+        const [file, type] = staticFiles.get(pathname)
+        return send(readInside(root, file), type)
+      }
+      if (pathname === '/api/state') return send(refresh())
+      if (pathname === '/api/file') {
+        const row = rows.get(searchParams.get('id'))
+        const draft = searchParams.has('draft')
+        ensure(row && (draft ? row.draft : row.available), '素材不可用，请刷新')
+        const hash = draft ? row.draft.hash : row.sha256
+        const bytes = draft ? loadBlob(root, hash) : readInside(root, row.file)
+        ensure(hash === searchParams.get('v') && digest(bytes) === hash, '预览版本已变化，请刷新')
+        res.setHeader('Cache-Control', 'private, max-age=3600, immutable')
+        return send(bytes, isAudio(row) ? 'audio/mpeg' : 'image/png')
+      }
+      if (pathname === '/api/export') {
+        const { items, ...summary } = refresh()
+        const format = searchParams.get('format')
+        const ext = format === 'csv' ? 'csv' : 'json'
+        res.setHeader(
+          'Content-Disposition',
+          'attachment; filename="kotobascape-' +
+            (format === 'prompts' ? 'prompts' : 'media') +
+            '.' +
+            ext +
+            '"',
+        )
+        if (format === 'prompts')
+          return send(
+            items
+              .filter((i) => i.kind === 'art' && i.status === 'queued')
+              .map(({ key, prompt, inputHash }) => ({
+                key,
+                prompt,
+                inputHash,
+                filename: key + '.png',
+              })),
+          )
+        if (format === 'csv') return send(csv(items), 'text/csv; charset=utf-8')
+        return send({ schema: 1, ...summary, items })
+      }
+      send({ error: '没有此资源' }, undefined, 404)
+    } catch (e) {
+      send({ error: e.message }, undefined, 400)
+    }
+  })
+  return server
+}

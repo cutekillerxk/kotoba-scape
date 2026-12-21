@@ -25,6 +25,16 @@ for (const { sheet } of catalog) {
     throw new Error('Missing embedded word illustrations: ' + sheet)
   }
 }
+// Single-word overrides are URL imports in the JS chunk, not CSS sprites.
+const singles = JSON.parse(await readFile('src/art/singles.json', 'utf8'))
+for (const id of Object.keys(singles)) {
+  if (
+    !/^[a-z]+-\d+$/.test(id) ||
+    !js.includes(await dataURI('src/art/singles/' + id + '.png', 'image/png'))
+  ) {
+    throw new Error('Missing embedded single-word illustration: ' + id)
+  }
+}
 const notes = (
   await Promise.all(
     ['LICENSE', 'CONTENT_LICENSE.md', 'docs/AUDIO.md', 'THIRD_PARTY_NOTICES.txt'].map((f) =>

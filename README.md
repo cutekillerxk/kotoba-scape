@@ -16,6 +16,14 @@
 
 N5～N2 是难度参考。当前提供小规模体验样本，暂不提供完整等级课程或考试分数预测。日语文本和合成音频仍需母语者审校。
 
+## 素材工作台
+
+维护者可在项目根目录运行 `npm run studio`，Windows 也可以直接双击 [studio.cmd](studio.cmd)。打开[本地工作台](http://127.0.0.1:4186)，可筛选词图与语音，批量排队、试听候选、逐项审校并导出记录。工作台与学习网页独立运行。
+
+[操作手册](docs/STUDIO.md) · [工作台截图](docs/studio.jpg) · [语音依赖与署名](docs/AUDIO.md)
+
+语音由本地 Open JTalk 合成。词图支持导出绘图清单和批量导入 PNG，绘制在工作台外完成。候选通过后才替换本地正式文件。队列、临时文件、费用和审校记录保存在 Git 忽略的 `preview/studio/`。
+
 ## 本地开发
 
 建议使用 Node.js 24 和 npm。以下命令从一个新的工作目录开始。
@@ -31,6 +39,10 @@ npm run dev
 
 | 命令 | 产物或作用 |
 | --- | --- |
+| `npm run studio` | 启动素材工作台，仅限本机 |
+| `npm run media:check` | 核对正式素材与词条、审计记录、许可标记及文件完整性 |
+| `npm run media:report` | 导出 JSON 和 CSV 台账至 preview/studio |
+| `npm run media:resume` | 续做已排队和失败的本地语音，保留候选供试听 |
 | `npm test` | 测试词条、插画、音频、训练、排期和备份 |
 | `npm run build` | 类型检查和静态网站构建，发布目录为 dist |
 | `npm run preview` | 在本机预览构建结果 |
@@ -51,6 +63,7 @@ npm run dev
 | src/audio、src/transfer | 词头、例句与情境听力音频 |
 | src/art、public/scenes.png | [词图索引](src/art/catalog.json)、独立词图和共用场景 |
 | docs | [插画提示词](docs/art-direction.md)、[音频制作](docs/AUDIO.md)、校验清单和规范 |
+| studio、scripts/media | 本地素材工作台、文件检查、任务队列与审校记录 |
 | scripts | 本地语音生成、许可打包和离线构建 |
 | tests | Node.js 回归测试 |
 

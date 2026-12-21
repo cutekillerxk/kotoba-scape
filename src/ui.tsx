@@ -1,14 +1,22 @@
 import { useEffect, useRef, type ReactNode } from 'react'
 import { Volume2, X, Bookmark, AudioLines } from 'lucide-react'
 import { sceneNo, scenes } from './content'
-import { panelPosition, wordArt } from './art'
+import { panelPosition, sheetArt, wordArt } from './art'
 import { parseRuby } from './answers.ts'
 import type { Word } from './quiz.ts'
 import type { Sound } from './sound'
 
+const singleImages = import.meta.glob<string>('./art/singles/*.png', {
+  query: '?url',
+  import: 'default',
+  eager: true,
+})
+
 export function Art({ scene, wordId }: { scene: string; wordId?: string }) {
   const pos = sceneNo(scene)
-  const panel = wordId ? wordArt.get(wordId) : undefined
+  const entry = wordId ? wordArt.get(wordId) : undefined
+  const image = entry?.slot === null ? singleImages[`./art/singles/${entry.id}.png`] : undefined
+  const panel = entry?.slot === null && !image ? sheetArt.get(entry.id) : entry
   // Anchor the same point on the square painting and the visible crop.
   const x = (panel?.focusX ?? 50) + '%'
   const y = (panel?.focusY ?? 50) + '%'
@@ -22,7 +30,9 @@ export function Art({ scene, wordId }: { scene: string; wordId?: string }) {
     >
       <div
         style={{
-          backgroundPosition: panelPosition(panel?.slot ?? pos),
+          backgroundImage: image ? `url("${image}")` : undefined,
+          backgroundSize: image ? '100% 100%' : undefined,
+          backgroundPosition: image ? 'center' : panelPosition(panel?.slot ?? pos),
           left: x,
           top: y,
           // A symmetric bleed hides the seams even when focus is near an edge.
