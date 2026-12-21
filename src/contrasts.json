@@ -1,0 +1,596 @@
+[
+  {
+    "id": "board-exit",
+    "category": "相关词义",
+    "scene": "train",
+    "title": "上车和下车，助词怎么选？",
+    "related": ["train-04", "train-03", "train-02"],
+    "items": [
+      {
+        "word": "乗る",
+        "reading": "のる",
+        "zh": "乘坐，上车",
+        "example": "海を見に行くために、駅で電車に乗る。",
+        "translation": "为了去看海，我在车站上了电车。",
+        "wordId": "train-04"
+      },
+      {
+        "word": "降りる",
+        "reading": "おりる",
+        "zh": "从车上下来",
+        "example": "灯台に一番近い駅で電車を降りる。",
+        "translation": "我在离灯塔最近的车站下车。",
+        "wordId": null
+      }
+    ],
+    "tip": "上车常说「電車に乗る」，下车常说「電車を降りる」。「駅で」说明上下车的地点。",
+    "challenge": {
+      "sentence": "屋上の展望台へ行くために、一階からエレベーターに＿。",
+      "choices": ["乗る", "降りる"],
+      "correct": 0,
+      "translation": "为了去屋顶的观景台，我从一楼乘电梯上去。",
+      "explanation": "从一楼进入电梯，用「エレベーターに乗る」。离开电梯时用「エレベーターを降りる」。"
+    }
+  },
+  {
+    "id": "sweet-bitter",
+    "category": "相关词义",
+    "scene": "cafe",
+    "title": "蛋糕和咖啡的味道",
+    "related": ["cafe-04", "cafe-01", "cafe-07"],
+    "items": [
+      {
+        "word": "甘い",
+        "reading": "あまい",
+        "zh": "甜的",
+        "example": "この店のケーキは、クリームがとても甘い。",
+        "translation": "这家店蛋糕上的奶油特别甜。",
+        "wordId": "cafe-04"
+      },
+      {
+        "word": "苦い",
+        "reading": "にがい",
+        "zh": "味苦的",
+        "example": "砂糖を入れないと、このコーヒーは私には苦い。",
+        "translation": "不放糖的话，这杯咖啡对我来说太苦了。",
+        "wordId": null
+      }
+    ],
+    "tip": "「甘い」让人想到砂糖的甜味，「苦い」让人想到黑咖啡的苦味。说味道好可以用「おいしい」，甜的和苦的都可能好吃。",
+    "challenge": {
+      "sentence": "果樹園で食べた桃は、はちみつのように＿香りがした。",
+      "choices": ["甘い", "苦い"],
+      "correct": 0,
+      "translation": "在果园吃的桃子散发着蜂蜜般的甜香。",
+      "explanation": "「はちみつ」是蜂蜜，像蜂蜜一样甜要用「甘い」。咖啡或药物的苦味可以用「苦い」形容。"
+    }
+  },
+  {
+    "id": "red-adjective",
+    "category": "相关词义",
+    "scene": "rain",
+    "title": "「红色」怎么修饰雨伞？",
+    "related": ["rain-03", "rain-04", "rain-01"],
+    "items": [
+      {
+        "word": "赤い",
+        "reading": "あかい",
+        "zh": "红色的（い形容词）",
+        "example": "道の向こうで、赤い傘をさした人が手を振った。",
+        "translation": "路对面有个撑红伞的人挥了挥手。",
+        "wordId": "rain-03"
+      },
+      {
+        "word": "赤",
+        "reading": "あか",
+        "zh": "红色（名词）",
+        "example": "店先に並んだ傘は、青と赤の二色だけだった。",
+        "translation": "店门口摆的伞只有蓝、红两种颜色。",
+        "wordId": null
+      }
+    ],
+    "tip": "「赤い」可以直接修饰名词，如「赤い傘」。把红色当作一种颜色来说，用名词「赤」，如「赤が好き」。",
+    "challenge": {
+      "sentence": "歩行者用の信号が青から＿に変わった。",
+      "choices": ["赤い", "赤"],
+      "correct": 1,
+      "translation": "行人信号灯从绿灯变成了红灯。",
+      "explanation": "「青から赤に変わる」用两个颜色名词说变化。用形容词「赤い」表达变红时，常说「赤くなる」。"
+    }
+  },
+  {
+    "id": "borrow-lend",
+    "category": "相关词义",
+    "scene": "books",
+    "title": "同一本书，从谁手里借来？",
+    "related": ["books-04", "books-03", "books-15"],
+    "items": [
+      {
+        "word": "借りる",
+        "reading": "かりる",
+        "zh": "借入，借来",
+        "example": "私は図書館で日本語の辞書を借りる。",
+        "translation": "我从图书馆借来一本日语词典。",
+        "wordId": "books-04"
+      },
+      {
+        "word": "貸す",
+        "reading": "かす",
+        "zh": "借出，借给别人",
+        "example": "図書館は町の人に日本語の辞書を貸す。",
+        "translation": "图书馆把日语词典借给镇上的居民。",
+        "wordId": null
+      }
+    ],
+    "tip": "中文的“借”有两个方向。拿到书的人说「借りる」，把书借出去的人说「貸す」。还书另用「返す」。",
+    "challenge": {
+      "sentence": "弟の自転車が壊れたので、私の自転車を弟に＿ことにした。",
+      "choices": ["借りる", "貸す"],
+      "correct": 1,
+      "translation": "弟弟的自行车坏了，所以我决定把自己的自行车借给他。",
+      "explanation": "「私の自転車」从我手里交给弟弟，我是借出方，用「貸す」。从弟弟的角度说，他向我借车，用「借りる」。"
+    }
+  },
+  {
+    "id": "eat-drink",
+    "category": "相关词义",
+    "scene": "food",
+    "title": "吃饺子和喝汤",
+    "related": ["food-03", "food-04", "food-06"],
+    "items": [
+      {
+        "word": "食べる",
+        "reading": "たべる",
+        "zh": "吃",
+        "example": "この店では、おいしい焼き餃子をよく食べる。",
+        "translation": "我常在这家店吃美味的煎饺。",
+        "wordId": "food-03"
+      },
+      {
+        "word": "飲む",
+        "reading": "のむ",
+        "zh": "喝，服用",
+        "example": "麺を食べ終えてから、スープを飲む。",
+        "translation": "吃完面后，我再喝汤。",
+        "wordId": null
+      }
+    ],
+    "tip": "面和饺子搭配「食べる」，汤搭配「飲む」。日语说服药也常用「薬を飲む」，药片同样适用。",
+    "challenge": {
+      "sentence": "この錠剤は、かまずにコップ一杯の水で＿。",
+      "choices": ["食べる", "飲む"],
+      "correct": 1,
+      "translation": "这种药片不要嚼，用一杯水送服。",
+      "explanation": "「錠剤」是药片，「水で」说明用水送服，用「飲む」。中文说“吃药”，日语一般不用「食べる」搭配药片。"
+    }
+  },
+  {
+    "id": "sound-voice",
+    "category": "相关词义",
+    "scene": "night",
+    "title": "鼓声和人声",
+    "related": ["night-04", "night-03", "night-06"],
+    "items": [
+      {
+        "word": "音",
+        "reading": "おと",
+        "zh": "声音，声响",
+        "example": "夏の夜、川の向こうから太鼓の音が聞こえた。",
+        "translation": "夏夜，我听到了从河对岸传来的鼓声。",
+        "wordId": "night-04"
+      },
+      {
+        "word": "声",
+        "reading": "こえ",
+        "zh": "说话声，嗓音",
+        "example": "祭りの会場で、私の名前を呼ぶ友達の声が聞こえた。",
+        "translation": "在祭典会场，我听到了朋友叫我名字的声音。",
+        "wordId": null
+      }
+    ],
+    "tip": "鼓声、脚步声等一般用「音」。人的说话声、喊声等用「声」，如「母の声」。",
+    "challenge": {
+      "sentence": "静かな部屋で、時計の針が進むたびに、カチッと小さな＿がした。",
+      "choices": ["音", "声"],
+      "correct": 0,
+      "translation": "安静的房间里，钟表的指针每走一下，就响起轻轻的咔嗒声。",
+      "explanation": "「カチッ」模仿钟表的机械声，用「音」。若听到有人说话或叫喊，才会在这里用「声」。"
+    }
+  },
+  {
+    "id": "ticket-stamp",
+    "category": "近音词",
+    "scene": "train",
+    "title": "车票和邮票的末拍",
+    "related": ["train-08", "train-02"],
+    "items": [
+      {
+        "word": "切符",
+        "reading": "きっぷ",
+        "zh": "票，车票",
+        "example": "駅の券売機で片道の切符を買った。",
+        "translation": "我在车站售票机上买了单程票。",
+        "wordId": null
+      },
+      {
+        "word": "切手",
+        "reading": "きって",
+        "zh": "邮票",
+        "example": "駅の売店で記念切手を見つけた。",
+        "translation": "我在车站小卖部看到了纪念邮票。",
+        "wordId": null
+      }
+    ],
+    "tip": "两个词中间的促音「っ」都占一拍。最后一拍读「ぷ」是车票，读「て」是邮票。",
+    "challenge": {
+      "sentence": "このはがきに＿を貼ってから、ポストに入れてね。",
+      "choices": ["切符", "切手"],
+      "correct": 1,
+      "translation": "请先给这张明信片贴上邮票，再投进邮筒。",
+      "explanation": "给明信片贴上邮票，用「切手を貼る」。「切符」是乘车、入场等用的票。"
+    }
+  },
+  {
+    "id": "study-strain",
+    "category": "中日异义",
+    "scene": "cafe",
+    "title": "备考时说的「勉強」",
+    "related": ["cafe-05", "cafe-02", "cafe-01"],
+    "items": [
+      {
+        "word": "勉強",
+        "reading": "べんきょう",
+        "zh": "学习，念书",
+        "example": "喫茶店の窓際で日本語の勉強をした。",
+        "translation": "我在咖啡馆靠窗的位置学了日语。",
+        "wordId": null
+      },
+      {
+        "word": "無理",
+        "reading": "むり",
+        "zh": "勉强，超出能力",
+        "example": "コーヒーが苦手なら、無理に飲まなくていいよ。",
+        "translation": "不爱喝咖啡的话，不用勉强自己喝。",
+        "wordId": null
+      }
+    ],
+    "tip": "「勉強する」通常指学习。劝人别勉强自己时，常说「無理しないで」。",
+    "challenge": {
+      "sentence": "来月の試験に向けて、毎晩文法の＿をしている。",
+      "choices": ["勉強", "無理"],
+      "correct": 0,
+      "translation": "为了准备下个月的考试，我每晚都在学语法。",
+      "explanation": "「試験」和「文法」说明正在备考，「文法の勉強をする」指学习语法。「無理をする」指勉强自己。"
+    }
+  },
+  {
+    "id": "weather-electricity",
+    "category": "近音词",
+    "scene": "rain",
+    "title": "雨天里的「て」和「で」",
+    "related": ["rain-06", "rain-01", "rain-02"],
+    "items": [
+      {
+        "word": "天気",
+        "reading": "てんき",
+        "zh": "天气",
+        "example": "天気が悪いから、傘を持っていこう。",
+        "translation": "天气不好，带把伞去吧。",
+        "wordId": null
+      },
+      {
+        "word": "電気",
+        "reading": "でんき",
+        "zh": "电，电灯",
+        "example": "雨で部屋が暗くなったので、電気をつけた。",
+        "translation": "下雨后屋里变暗了，我就打开了灯。",
+        "wordId": null
+      }
+    ],
+    "tip": "两词都以「んき」收尾。清音「て」开头的「天気」说天气，浊音「で」开头的「電気」说电。",
+    "challenge": {
+      "sentence": "この洗濯機を動かすには、水と＿が必要です。",
+      "choices": ["天気", "電気"],
+      "correct": 1,
+      "translation": "这台洗衣机需要水和电才能运转。",
+      "explanation": "洗衣机运转需要「電気」，即电。「天気」指天气，首拍是清音「て」。"
+    }
+  },
+  {
+    "id": "letter-paper",
+    "category": "中日异义",
+    "scene": "books",
+    "title": "图书馆里的「手紙」",
+    "related": ["books-01", "books-02", "books-03"],
+    "items": [
+      {
+        "word": "手紙",
+        "reading": "てがみ",
+        "zh": "信，书信",
+        "example": "図書館で、作家が友人に送った手紙を読んだ。",
+        "translation": "我在图书馆读了那位作家写给朋友的信。",
+        "wordId": null
+      },
+      {
+        "word": "トイレットペーパー",
+        "reading": "トイレットペーパー",
+        "zh": "卫生纸，厕纸",
+        "example": "図書館のトイレでトイレットペーパーが切れていた。",
+        "translation": "图书馆洗手间里的卫生纸用完了。",
+        "wordId": null
+      }
+    ],
+    "tip": "看到「手紙」先想信封和邮票。中文里说的“手纸”，日语通常叫「トイレットペーパー」。",
+    "challenge": {
+      "sentence": "旅先で家族に宛てて＿を書き、郵便局から送った。",
+      "choices": ["手紙", "トイレットペーパー"],
+      "correct": 0,
+      "translation": "旅行途中，我给家人写了封信，从邮局寄了出去。",
+      "explanation": "「家族に宛てて」点明了收信人，「手紙を書く」就是写信。「トイレットペーパー」指卫生纸。"
+    }
+  },
+  {
+    "id": "hot-water-soup",
+    "category": "中日异义",
+    "scene": "food",
+    "title": "煮面的水和碗里的汤",
+    "related": ["food-06", "food-01"],
+    "items": [
+      {
+        "word": "お湯",
+        "reading": "おゆ",
+        "zh": "热水",
+        "example": "大きな鍋で麺をゆでるためのお湯を沸かす。",
+        "translation": "用大锅烧开煮面用的水。",
+        "wordId": null
+      },
+      {
+        "word": "スープ",
+        "reading": "スープ",
+        "zh": "汤，汤底",
+        "example": "ラーメンのスープを一口飲んでみた。",
+        "translation": "我尝了一口拉面的汤。",
+        "wordId": "food-06"
+      }
+    ],
+    "tip": "日语的「湯」通常指热水。中文说的拉面汤底用「スープ」，味噌汤则叫「みそ汁」。",
+    "challenge": {
+      "sentence": "山小屋の朝食は、パンと温かいコーン＿だった。",
+      "choices": ["お湯", "スープ"],
+      "correct": 1,
+      "translation": "山间小屋的早餐是面包和热腾腾的玉米汤。",
+      "explanation": "「コーンスープ」是用玉米做的汤。「お湯」在这里指热水，不能和「コーン」搭配成菜名。"
+    }
+  },
+  {
+    "id": "fireworks-blossoms",
+    "category": "近音词",
+    "scene": "night",
+    "title": "河边的「はなび」和「はなみ」",
+    "related": ["night-01", "night-06", "night-03"],
+    "items": [
+      {
+        "word": "花火",
+        "reading": "はなび",
+        "zh": "烟花",
+        "example": "夏祭りの夜、川の上に大きな花火が上がった。",
+        "translation": "夏日祭当晚，一朵巨大的烟花在河面上空绽放。",
+        "wordId": "night-01"
+      },
+      {
+        "word": "花見",
+        "reading": "はなみ",
+        "zh": "赏花，多指赏樱",
+        "example": "春になると、同じ川のほとりで花見を楽しむ。",
+        "translation": "春天一到，大家就在同一条河边赏樱。",
+        "wordId": null
+      }
+    ],
+    "tip": "末拍「び」来自「火」的浊化，想到点火放烟花。末拍「み」来自「見る」，想到看花。",
+    "challenge": {
+      "sentence": "夏休みに遊ぶために、おもちゃ屋で手持ち＿を十本買った。",
+      "choices": ["花火", "花見"],
+      "correct": 0,
+      "translation": "为了暑假里玩，我在玩具店买了十根手持烟花。",
+      "explanation": "「手持ち花火」指拿在手里的烟花，可以按「本」来数。「花見」是赏花活动，不能一根根买。"
+    }
+  },
+  {
+    "id": "steam-train-car",
+    "category": "中日异义",
+    "scene": "train",
+    "title": "沿着铁轨走的「汽車」",
+    "related": ["train-01", "train-02"],
+    "items": [
+      {
+        "word": "汽車",
+        "reading": "きしゃ",
+        "zh": "火车，尤指蒸汽火车",
+        "example": "駅の古い写真には、煙を吐く汽車が写っている。",
+        "translation": "车站的老照片上有一列冒着烟的蒸汽火车。",
+        "wordId": null
+      },
+      {
+        "word": "自動車",
+        "reading": "じどうしゃ",
+        "zh": "汽车",
+        "example": "駅前の駐車場には自動車が何台も並んでいる。",
+        "translation": "车站前的停车场里停着好几辆汽车。",
+        "wordId": null
+      }
+    ],
+    "tip": "日语「汽車」让人联想到沿铁轨行驶的老式火车。中文的“汽车”用「自動車」，日常也常说「車」。",
+    "challenge": {
+      "sentence": "高速道路の料金所の前に、何十台もの＿が並んでいた。",
+      "choices": ["汽車", "自動車"],
+      "correct": 1,
+      "translation": "高速公路收费站前，几十辆汽车排起了长队。",
+      "explanation": "在高速公路收费站排队的是「自動車」。「汽車」指铁路上的火车，不会开到公路收费站。"
+    }
+  },
+  {
+    "id": "open-door",
+    "category": "自他动词",
+    "scene": "cafe",
+    "title": "窗户开了，谁开的窗？",
+    "related": ["cafe-02", "cafe-03"],
+    "items": [
+      {
+        "word": "開く",
+        "reading": "あく",
+        "zh": "开，打开（自动词）",
+        "example": "この店の窓はどこまで開くの？",
+        "translation": "这家店的窗户能开到多大？",
+        "wordId": null
+      },
+      {
+        "word": "開ける",
+        "reading": "あける",
+        "zh": "把……打开（他动词）",
+        "example": "店員が換気のために窓を開ける。",
+        "translation": "店员为了通风把窗户打开。",
+        "wordId": null
+      }
+    ],
+    "tip": "这里的「開く」读「あく」。说门窗打开的状态变化用「窓が開く」，说有人开窗用「窓を開ける」。",
+    "challenge": {
+      "sentence": "駅に着くと、電車のドアが自動で＿。",
+      "choices": ["開く", "開ける"],
+      "correct": 0,
+      "translation": "一到站，电车的门就自动打开。",
+      "explanation": "「ドアが」是发生变化的主语，选「開く（あく）」。用「開ける」则要说谁把门打开，如「車掌がドアを開ける」。"
+    }
+  },
+  {
+    "id": "wet-towel",
+    "category": "自他动词",
+    "scene": "rain",
+    "title": "被淋湿和把东西弄湿",
+    "related": ["rain-05", "rain-01", "rain-02"],
+    "items": [
+      {
+        "word": "濡れる",
+        "reading": "ぬれる",
+        "zh": "变湿，淋湿（自动词）",
+        "example": "傘をさしても、風が強いと靴が濡れる。",
+        "translation": "即使撑着伞，风大时鞋子也会湿。",
+        "wordId": "rain-05"
+      },
+      {
+        "word": "濡らす",
+        "reading": "ぬらす",
+        "zh": "把……弄湿（他动词）",
+        "example": "雨で大切な本を濡らすと困るので、袋に入れた。",
+        "translation": "我怕雨水弄湿心爱的书，就把书装进了袋子。",
+        "wordId": null
+      }
+    ],
+    "tip": "「靴が濡れる」说鞋变湿了。「本を濡らす」说把书弄湿，即使并非故意也能用他动词。",
+    "challenge": {
+      "sentence": "テーブルを拭く前に、まず布巾を水で＿。",
+      "choices": ["濡れる", "濡らす"],
+      "correct": 1,
+      "translation": "擦桌子之前，先用水把抹布弄湿。",
+      "explanation": "「布巾を」标出被弄湿的对象，选「濡らす」。说抹布本身变湿用「布巾が濡れる」。"
+    }
+  },
+  {
+    "id": "return-shelf",
+    "category": "自他动词",
+    "scene": "books",
+    "title": "书回到原处，谁把书放回去？",
+    "related": ["books-05", "books-15", "books-03"],
+    "items": [
+      {
+        "word": "戻る",
+        "reading": "もどる",
+        "zh": "回到原处（自动词）",
+        "example": "貸し出し中の本が明日図書館に戻る。",
+        "translation": "借出去的书明天会回到图书馆。",
+        "wordId": null
+      },
+      {
+        "word": "戻す",
+        "reading": "もどす",
+        "zh": "把东西放回原处（他动词）",
+        "example": "読み終えた本を元の棚に戻す。",
+        "translation": "把读完的书放回原来的书架。",
+        "wordId": null
+      }
+    ],
+    "tip": "说东西回到哪里用「本が戻る」。说有人把书放回去用「本を戻す」，句中可以省略做动作的人。",
+    "challenge": {
+      "sentence": "工作が終わったら、はさみを元の引き出しに＿。",
+      "choices": ["戻る", "戻す"],
+      "correct": 1,
+      "translation": "手工做完后，把剪刀放回原来的抽屉。",
+      "explanation": "「はさみを」标出被放回的物品，应用他动词「戻す」。若用「戻る」，剪刀要作主语，写成「はさみが戻る」。"
+    }
+  },
+  {
+    "id": "uncle-grandfather",
+    "category": "近音词",
+    "scene": "food",
+    "title": "多一拍的称呼",
+    "related": ["food-03", "food-01"],
+    "items": [
+      {
+        "word": "おじさん",
+        "reading": "おじさん",
+        "zh": "叔叔、伯伯、舅舅等",
+        "example": "父の弟の健二おじさんが、ラーメンをごちそうしてくれた。",
+        "translation": "爸爸的弟弟健二叔叔请我吃了拉面。",
+        "wordId": null
+      },
+      {
+        "word": "おじいさん",
+        "reading": "おじいさん",
+        "zh": "爷爷，外公，老爷爷",
+        "example": "隣のおじいさんは、いつも同じ店でラーメンを食べている。",
+        "translation": "邻居老爷爷总在同一家店吃拉面。",
+        "wordId": null
+      }
+    ],
+    "tip": "「お・じ・さ・ん」共四拍。「お・じ・い・さ・ん」共五拍，把「じ」的元音多拖一拍。",
+    "challenge": {
+      "sentence": "母の弟は、私から見ると＿にあたる。",
+      "choices": ["おじさん", "おじいさん"],
+      "correct": 0,
+      "translation": "妈妈的弟弟是我的舅舅。",
+      "explanation": "妈妈的弟弟和妈妈同辈，亲属称呼用短音「おじさん」。长音「おじいさん」作亲属称呼时指祖父或外祖父。"
+    }
+  },
+  {
+    "id": "gather-crowd",
+    "category": "自他动词",
+    "scene": "night",
+    "title": "人群聚拢和召集人手",
+    "related": ["night-08", "night-06", "night-01"],
+    "items": [
+      {
+        "word": "集まる",
+        "reading": "あつまる",
+        "zh": "聚集（自动词）",
+        "example": "花火が始まる前に、川辺に人が集まる。",
+        "translation": "烟花表演开始前，人们聚到河边。",
+        "wordId": "night-08"
+      },
+      {
+        "word": "集める",
+        "reading": "あつめる",
+        "zh": "召集，收集（他动词）",
+        "example": "祭りの実行委員が案内係を集める。",
+        "translation": "祭典的筹办人员召集负责引导的人手。",
+        "wordId": null
+      }
+    ],
+    "tip": "人们自己聚在一起，用「人が集まる」。有人出面召集人手，用「人を集める」。",
+    "challenge": {
+      "sentence": "大雨が降ると、このくぼみに雨水が＿。",
+      "choices": ["集まる", "集める"],
+      "correct": 0,
+      "translation": "一下大雨，雨水就会汇集在这块洼地里。",
+      "explanation": "「雨水が」表示汇集到一处的雨水，用「集まる」。若有人收集雨水，就说「雨水を集める」。"
+    }
+  }
+]

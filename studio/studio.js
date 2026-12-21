@@ -3,6 +3,7 @@ const kinds = {
   art: '词图',
   word: '词头语音',
   example: '例句语音',
+  pair: '辨析词头',
   transfer: '情境听力',
   scene: '场景图',
 }
@@ -251,7 +252,7 @@ function details() {
   }
   const alt = d ? i.draft.meta.alt : i.alt
   const reading = i.kind === 'example' || i.kind === 'transfer' ? '' : i.reading
-  const line = audio(i) && i.kind !== 'word' ? i.text : i.example
+  const line = audio(i) && i.kind !== 'word' && i.kind !== 'pair' ? i.text : i.example
   el.innerHTML = `<div class="stamp"><span>${kinds[i.kind]} · ${html(i.key)}</span>${label(i)}</div>
     ${d ? '<small>候选版本</small>' : ''}${media(i, d)}
     ${d && i.available ? `<details><summary>对照当前正式版</summary>${media(i, false)}</details>` : ''}
@@ -268,6 +269,12 @@ function details() {
       ['说明', i.source],
       ['正式文件', i.file],
       ['合成语速', i.draft?.meta.speed ?? i.requestedSpeed ?? i.speed],
+      [
+        '音高调整',
+        audio(i)
+          ? (i.draft?.meta.semitones ?? i.requestedSemitones ?? i.semitones ?? 0) + ' 半音'
+          : null,
+      ],
       ['已用提示词', i.draft?.meta.prompt ?? i.savedPrompt],
       ['画面', alt],
       ['候选摘要', i.draft?.hash],
@@ -315,7 +322,7 @@ function jobList(entries) {
   )
   const speech = entries.some(audio)
   const settings = speech
-    ? '<label>本地合成语速 <select name="speed"><option value="">原始语速（词头 0.88，句子 0.92）</option><option value="0.8">慢速 0.8</option><option value="1">自然语速 1.0</option><option value="1.1">快速 1.1</option></select></label><p class="hint">备注供审校参考。语速设置会实际改变合成，纠正读音需修改合成文本。</p>'
+    ? '<label>本地合成语速 <select name="speed"><option value="">沿用当前语速（新例句 1.00）</option><option value="0.8">慢速 0.8</option><option value="1">自然语速 1.0</option><option value="1.1">快速 1.1</option></select></label><label>音高 <select name="semitones"><option value="">沿用当前音高</option><option value="0">原音高</option><option value="-3">降低 3 个半音</option><option value="2">升高 2 个半音</option></select></label><p class="hint">新例句默认 1.00 倍、原音高。语速和音高会实际改变合成。备注供审校参考，纠正读音需修改合成文本。</p>'
     : ''
   dialog(
     `加入 ${entries.length} 项制作任务`,
@@ -328,6 +335,7 @@ function jobList(entries) {
     '确认加入',
     async (fields) => {
       fields.speed = fields.speed ? Number(fields.speed) : null
+      fields.semitones = fields.semitones ? Number(fields.semitones) : null
       await post('queue', entries, fields)
       switchTab('queue')
       toast('已保存到本机队列')

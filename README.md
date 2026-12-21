@@ -9,10 +9,11 @@
 ## 现在能做什么
 
 - **场景词卡**　海边车站、街角咖啡馆、雨中小巷、午后图书馆、暖帘拉面店、夏夜花火。16 组共 96 词，每词有假名、中文义项、例句、搭配和用法提示。支持搜索、等级筛选、收藏和开关振假名。
-- **一词一画**　[初遇小镇](src/art/group-01.png)和[沿街漫步](src/art/group-02.png)两组共 12 个词有独立的日系动画风插画。从「本」切到「読む」，桌上打开的图鉴变成睡前读书的人。其余 84 个词仍按场景共用背景。
+- **一词一画**　前四组和「手間」共 25 个词有独立的[日系动画风插画](docs/art-direction.md)。例如[第 4 组](src/art/group-04.png)用迈入电车的动作表现「乗る」，用图书馆交接图书的场景引出「借りる」。其余 71 个词按场景共用背景。
+- **易混词辨析**　从「练习」或相关词卡的「搭配与用法」进入 [18 组辨析](docs/contrast.jpg)。先读新句子，再对照「借りる／貸す」等词的读音、释义与例句。支持分类、错题重练和首次成绩统计。
 - **分项复习**　分别测试看词认义、假名拼写、听音辨义。每个词的各项能力独立安排复习。可选本组、全部、收藏或到期词，跳过不计错，错题回顾不重复计分。
 - **换场景理解**　在「练习」页下方选择情境阅读或无字幕听力。共 12 道新题，作答后显示译文和判断依据，首次成绩与重练分开记录。
-- **本地运行**　198 段合成音频随项目提供。无须注册或 API 密钥。浏览、收藏及作答进度只存于浏览器，支持导出和校验恢复。
+- **本地运行**　224 段合成音频随项目提供。无须注册或 API 密钥。浏览、收藏及作答进度只存于浏览器，支持导出和校验恢复。
 
 N5～N2 是难度参考。当前提供小规模体验样本，暂不提供完整等级课程或考试分数预测。日语文本和合成音频仍需母语者审校。
 
@@ -43,6 +44,7 @@ npm run dev
 | `npm run media:check` | 核对正式素材与词条、审计记录、许可标记及文件完整性 |
 | `npm run media:report` | 导出 JSON 和 CSV 台账至 preview/studio |
 | `npm run media:resume` | 续做已排队和失败的本地语音，保留候选供试听 |
+| `npm run media:audition` | 用两句日语比较三种合成参数，生成[离线试听页](docs/AUDIO.md#同句试听) |
 | `npm test` | 测试词条、插画、音频、训练、排期和备份 |
 | `npm run build` | 类型检查和静态网站构建，发布目录为 dist |
 | `npm run preview` | 在本机预览构建结果 |
@@ -58,13 +60,13 @@ npm run dev
 
 | 路径 | 内容 |
 | --- | --- |
-| src/words.json、src/read.json、src/listen.json | 词库与新语境题目 |
+| src/words.json、src/contrasts.json、src/read.json、src/listen.json | 词库、易混词辨析与情境题目 |
 | src/memory.ts、src/quiz.ts、src/answers.ts | 独立排期、出题与日语输入处理 |
-| src/audio、src/transfer | 词头、例句与情境听力音频 |
+| src/audio、src/pairs、src/transfer | 词头、例句、辨析与情境听力音频 |
 | src/art、public/scenes.png | [词图索引](src/art/catalog.json)、独立词图和共用场景 |
 | docs | [插画提示词](docs/art-direction.md)、[音频制作](docs/AUDIO.md)、校验清单和规范 |
 | studio、scripts/media | 本地素材工作台、文件检查、任务队列与审校记录 |
 | scripts | 本地语音生成、许可打包和离线构建 |
-| tests | Node.js 回归测试 |
+| tests | Node.js 和 Python 回归测试 |
 
 插画语境和间隔复习的产品灵感来自[词光 Word Atlas](https://github.com/designfuchen/word-atlas)。本项目独立实现了界面、日语数据结构和训练流程，使用 [ts-fsrs](https://github.com/open-spaced-repetition/ts-fsrs) 进行排期。代码采用 MIT，项目文字与插画采用 CC BY 4.0，日语合成语音的来源和独立许可见[内容说明](CONTENT_LICENSE.md)。

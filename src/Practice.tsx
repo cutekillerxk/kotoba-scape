@@ -9,9 +9,11 @@ import {
   PencilLine,
   Shuffle,
   ChevronLeft,
+  ArrowLeftRight,
 } from 'lucide-react'
+import contrasts from './contrasts.json' with { type: 'json' }
 import { normalizeAnswer } from './answers.ts'
-import { getDue, type Skill, type Progress } from './memory.ts'
+import { getDue, contrastStats, type Skill, type Progress } from './memory.ts'
 import { makeQuiz, type Question, type Word } from './quiz.ts'
 import { skills, words, rate } from './content'
 import type { Sound } from './sound'
@@ -33,6 +35,7 @@ type Props = {
   grade: (w: Word, s: Skill, ok: boolean) => void
   visit: (w: Word) => void
   back: () => void
+  compare: () => void
 }
 type Round = {
   items: Question[]
@@ -51,6 +54,7 @@ export function Practice({
   grade,
   visit,
   back,
+  compare,
   save,
   speed,
 }: Props & { save: (key: string, ok: boolean) => void; speed: number }) {
@@ -66,6 +70,7 @@ export function Practice({
   const busy = useRef(false)
   const current = useRef(0)
   const due = getDue(p)
+  const stats = contrastStats(p)
   const pools = {
     group,
     all: words,
@@ -183,6 +188,18 @@ export function Practice({
           {!sound.available && <p>当前无日语音源，已关闭听辨题。</p>}
           <button className="primary" disabled={!pools[source].length} onClick={() => start()}>
             开始练习
+            <ArrowRight />
+          </button>
+        </div>
+        <div className="panel setup compare-launch">
+          <div>
+            <h3>
+              <ArrowLeftRight /> 易混词辨析
+            </h3>
+            <p>用新句子辨别「借りる」和「貸す」等 {contrasts.length} 组词。答完对照读音与例句。</p>
+          </div>
+          <button className="secondary" onClick={compare}>
+            进入辨析{stats.missed > 0 ? ' · ' + stats.missed + ' 组待复习' : ''}
             <ArrowRight />
           </button>
         </div>

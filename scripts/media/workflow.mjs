@@ -57,6 +57,7 @@ function describe(root, item, record) {
     attempts: decision ? decision.attempts : item.attempts,
     savedPrompt: item.prompt || undefined,
     requestedSpeed: record?.speed ?? null,
+    requestedSemitones: record?.semitones ?? null,
     prompt: item.kind === 'art' ? artPrompt(item, note) : undefined,
     draft: status === 'candidate' ? draft : undefined,
     failure: status === 'failed' ? last.message : undefined,
@@ -116,7 +117,7 @@ function select(root, req) {
   return { data, selection }
 }
 
-function queue({ item, record, current }, reason, speed) {
+function queue({ item, record, current }, reason, speed, semitones) {
   ensure(item.kind !== 'scene', '场景图可逐格复核，返工时请维护原图集')
   ensure(!['candidate', 'queued'].includes(current.status), '请先处理已有候选或队列')
   const note = reason || record.note || ''
@@ -124,6 +125,8 @@ function queue({ item, record, current }, reason, speed) {
     ensure(note, '重新制作已有素材需要说明原因')
   if (speed != null)
     ensure(Number.isFinite(speed) && speed >= 0.75 && speed <= 1.15, '语速超出可选范围')
+  if (semitones != null)
+    ensure(Number.isFinite(semitones) && Math.abs(semitones) <= 4, '音高超出可选范围')
   if (current.status !== 'failed')
     record.beforeQueue = {
       status: current.status,
@@ -131,14 +134,20 @@ function queue({ item, record, current }, reason, speed) {
       fingerprint: record.fingerprint ?? item.fingerprint,
     }
   Object.assign(record, {
-    speed: isAudio(item) ? (speed ?? null) : null,
+    speed: isAudio(item) ? (speed ?? item.speed ?? (item.kind === 'example' ? 1 : null)) : null,
+    semitones: isAudio(item) ? (semitones ?? item.semitones ?? 0) : null,
     fingerprint: item.fingerprint,
     status: 'queued',
     note,
     runId: randomUUID(),
   })
   delete record.draft
-  addEvent(record, 'queued', { reason: note, speed: record.speed, fingerprint: item.fingerprint })
+  addEvent(record, 'queued', {
+    reason: note,
+    speed: record.speed,
+    semitones: record.semitones,
+    fingerprint: item.fingerprint,
+  })
 }
 
 function stage(root, item, record, bytes, meta) {
@@ -157,7 +166,7 @@ export function action(root, req) {
     const note = text(req.note)
     ensure(req.action === 'queue' || selection.length === 1, '请逐项复核')
     if (req.action === 'queue') {
-      for (const row of selection) queue(row, note, req.speed)
+      for (const row of selection) queue(row, note, req.speed, req.semitones)
     } else if (req.action === 'cancel') {
       ensure(['queued', 'failed'].includes(current.status), '此任务不在队列中')
       Object.assign(
@@ -166,6 +175,7 @@ export function action(root, req) {
       )
       delete record.beforeQueue
       delete record.speed
+      delete record.semitones
       addEvent(record, 'cancel', { fingerprint: item.fingerprint })
     } else if (req.action === 'import') {
       ensure(item.kind === 'art' && current.status === 'queued', '请先将词图加入制作队列')
@@ -225,6 +235,7 @@ export function action(root, req) {
       function accept(actual, backups) {
         delete record.beforeQueue
         delete record.speed
+        delete record.semitones
         ensure(actual?.available && !actual.issues.length, '应用后检查未通过，已撤销此次写入')
         if (apply) ensure(actual.sha256 === record.draft.hash, '候选与写入结果不一致')
         addEvent(record, apply ? 'apply' : 'approve', {
@@ -265,7 +276,7 @@ export async function render(root, req, generate = synthesize) {
     ensure(isAudio(item) && ['queued', 'failed'].includes(current.status), '请先将语音加入队列')
     let result, error
     try {
-      result = await generate(root, item, record.runId, record.speed)
+      result = await generate(root, item, record.runId, record.speed, record.semitones)
     } catch (e) {
       error = e
     }
@@ -306,6 +317,7 @@ export function csv(items) {
     'fingerprint',
     'seconds',
     'speed',
+    'semitones',
     'tool',
     'license',
     'source',

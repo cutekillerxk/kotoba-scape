@@ -27,7 +27,7 @@ export type Question = {
 const skills: Skill[] = ['meaning', 'reading', 'listening']
 type Review = { id: string; skill: Skill }
 
-function shuffled<T>(items: T[]): T[] {
+export function shuffled<T>(items: T[]): T[] {
   const result = items.slice()
   for (let i = result.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1))

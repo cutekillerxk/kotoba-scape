@@ -1,0 +1,262 @@
+{
+  "board-exit-2": {
+    "text": "降りる",
+    "kana": "オリル",
+    "seconds": 0.482,
+    "sha256": "e603ee7494fe51a19de7351bcd7939967cafddd4e2d16cecbf6a2605a42d8bd9",
+    "source": "降りる",
+    "reading": "おりる",
+    "speed": 0.88,
+    "semitones": 0.0
+  },
+  "sweet-bitter-2": {
+    "text": "苦い",
+    "kana": "ニガイ",
+    "seconds": 0.519,
+    "sha256": "7c4fe6551ed2afd786843431fbafac176e1251e58bb17ca09d5bf13425ace58b",
+    "source": "苦い",
+    "reading": "にがい",
+    "speed": 0.88,
+    "semitones": 0.0
+  },
+  "red-adjective-2": {
+    "text": "赤",
+    "kana": "アカ",
+    "seconds": 0.623,
+    "sha256": "39ad0d48976cb9ce09b47a06ff312562bcee01dfb54b6256983dd104b6fc0140",
+    "source": "赤",
+    "reading": "あか",
+    "speed": 0.88,
+    "semitones": 0.0
+  },
+  "borrow-lend-2": {
+    "text": "貸す",
+    "kana": "カス",
+    "seconds": 1.175,
+    "sha256": "74f57d3f8d4b6e3b02851e45bd4f2f1b5f190bc88928ca307c74c4b35da57f04",
+    "source": "貸す",
+    "reading": "かす",
+    "speed": 0.88,
+    "semitones": 0.0
+  },
+  "eat-drink-2": {
+    "text": "飲む",
+    "kana": "ノム",
+    "seconds": 0.424,
+    "sha256": "2c44851de145c2da9c3ef528143c341991ac8fc3ed34e9bea365017301c3e037",
+    "source": "飲む",
+    "reading": "のむ",
+    "speed": 0.88,
+    "semitones": 0.0
+  },
+  "sound-voice-2": {
+    "text": "声",
+    "kana": "コエ",
+    "seconds": 1.086,
+    "sha256": "a9603294dd632977f2659cedeaf9e5e08fc2a1bb032c9ffafc2d780ab5a981aa",
+    "source": "声",
+    "reading": "こえ",
+    "speed": 0.88,
+    "semitones": 0.0
+  },
+  "ticket-stamp-1": {
+    "text": "切符",
+    "kana": "キップ",
+    "seconds": 1.19,
+    "sha256": "95e3a2a612451710cc3ea8f18f44323f066930bbbf09026f06ca3997228243f1",
+    "source": "切符",
+    "reading": "きっぷ",
+    "speed": 0.88,
+    "semitones": 0.0
+  },
+  "ticket-stamp-2": {
+    "text": "切手",
+    "kana": "キッテ",
+    "seconds": 1.23,
+    "sha256": "cd7302206ccff048c34272b035f4d91a1780ca09cc8b7f3027ea16df1625ba37",
+    "source": "切手",
+    "reading": "きって",
+    "speed": 0.88,
+    "semitones": 0.0
+  },
+  "study-strain-1": {
+    "text": "勉強",
+    "kana": "ベンキョー",
+    "seconds": 0.84,
+    "sha256": "0106257ef14cbff531dc3a964c4a259bca349c25b4b3e9be65728ba2dc0f6e94",
+    "source": "勉強",
+    "reading": "べんきょう",
+    "speed": 0.88,
+    "semitones": 0.0
+  },
+  "study-strain-2": {
+    "text": "無理",
+    "kana": "ムリ",
+    "seconds": 1.03,
+    "sha256": "e44eeafbc2841abc7fc2d3582e3db7ad54d54f4c34ff334a3f498853a39afc91",
+    "source": "無理",
+    "reading": "むり",
+    "speed": 0.88,
+    "semitones": 0.0
+  },
+  "weather-electricity-1": {
+    "text": "天気",
+    "kana": "テンキ",
+    "seconds": 1.21,
+    "sha256": "39d7e1f5dd02f148dc74454ea35c8097b495279172e1f545f25fc52db1006ea8",
+    "source": "天気",
+    "reading": "てんき",
+    "speed": 0.88,
+    "semitones": 0.0
+  },
+  "weather-electricity-2": {
+    "text": "電気",
+    "kana": "デンキ",
+    "seconds": 0.895,
+    "sha256": "a6c1c4ae2de4777159f5fbcffbe1999fff634e89f129ca7d677d8d0b7330fe2c",
+    "source": "電気",
+    "reading": "でんき",
+    "speed": 0.88,
+    "semitones": 0.0
+  },
+  "letter-paper-1": {
+    "text": "手紙",
+    "kana": "テガミ",
+    "seconds": 0.831,
+    "sha256": "6bcef868faf99b365f38003f235cde1cf7633f0503a7596d85d45952d738dd7c",
+    "source": "手紙",
+    "reading": "てがみ",
+    "speed": 0.88,
+    "semitones": 0.0
+  },
+  "letter-paper-2": {
+    "text": "トイレットペーパー",
+    "kana": "トイレットペーパー",
+    "seconds": 1.67,
+    "sha256": "977a3ad8bc8d22f9cb32835f98bf7f0b3265e0196897ea1d9e7d275c2ccf27d3",
+    "source": "トイレットペーパー",
+    "reading": "トイレットペーパー",
+    "speed": 0.88,
+    "semitones": 0.0
+  },
+  "hot-water-soup-1": {
+    "text": "お湯",
+    "kana": "オユ",
+    "seconds": 0.392,
+    "sha256": "43caa1e5fbdf8c26cf831b49ac8167cbbc907378d090fc44d47496b3c027f144",
+    "source": "お湯",
+    "reading": "おゆ",
+    "speed": 0.88,
+    "semitones": 0.0
+  },
+  "fireworks-blossoms-2": {
+    "text": "花見",
+    "kana": "ハナミ",
+    "seconds": 0.572,
+    "sha256": "148bea2f04c84d72f5aea0106b28f328247f78bd181f188c177f2f741542ef9e",
+    "source": "花見",
+    "reading": "はなみ",
+    "speed": 0.88,
+    "semitones": 0.0
+  },
+  "steam-train-car-1": {
+    "text": "汽車",
+    "kana": "キシャ",
+    "seconds": 1.17,
+    "sha256": "984b53ea1fa1fc4cd4cc058aa5e504f0954f7f46e03a7a878241205b961ec74a",
+    "source": "汽車",
+    "reading": "きしゃ",
+    "speed": 0.88,
+    "semitones": 0.0
+  },
+  "steam-train-car-2": {
+    "text": "自動車",
+    "kana": "ジドーシャ",
+    "seconds": 1.445,
+    "sha256": "95c385a6edef4f2ae8712d38f4db9c8daf0d1c9dc8143cacb484c104fb414900",
+    "source": "自動車",
+    "reading": "じどうしゃ",
+    "speed": 0.88,
+    "semitones": 0.0
+  },
+  "open-door-1": {
+    "text": "あく",
+    "kana": "アク",
+    "seconds": 0.472,
+    "sha256": "ff482e60e8d290145ef2148b447368c2b5558fc17038ebafc16718ff3e49f944",
+    "source": "開く",
+    "reading": "あく",
+    "speed": 0.88,
+    "semitones": 0.0
+  },
+  "open-door-2": {
+    "text": "開ける",
+    "kana": "アケル",
+    "seconds": 0.582,
+    "sha256": "798e1a4f97695fad16dafc63685f50c6dd61a7e40ff819ce1ac337cd878cdddd",
+    "source": "開ける",
+    "reading": "あける",
+    "speed": 0.88,
+    "semitones": 0.0
+  },
+  "wet-towel-2": {
+    "text": "濡らす",
+    "kana": "ヌラス",
+    "seconds": 0.697,
+    "sha256": "1e1ebbec880505b6b52e070a29c3976179301419c8a3c205bb6f40ad6c0795ea",
+    "source": "濡らす",
+    "reading": "ぬらす",
+    "speed": 0.88,
+    "semitones": 0.0
+  },
+  "return-shelf-1": {
+    "text": "戻る",
+    "kana": "モドル",
+    "seconds": 0.6,
+    "sha256": "e7ef20b31eb603b304424be7f3dc30eddbaed6dc9318ca4bf53bd1e3b900a832",
+    "source": "戻る",
+    "reading": "もどる",
+    "speed": 0.88,
+    "semitones": 0.0
+  },
+  "return-shelf-2": {
+    "text": "戻す",
+    "kana": "モドス",
+    "seconds": 0.997,
+    "sha256": "0356f0dbdd380bf7a76cae975feb7972a40e70dcad334a70fead8c579cc19d54",
+    "source": "戻す",
+    "reading": "もどす",
+    "speed": 0.88,
+    "semitones": 0.0
+  },
+  "uncle-grandfather-1": {
+    "text": "おじさん",
+    "kana": "オジサン",
+    "seconds": 0.656,
+    "sha256": "7d098fc4e7e1e1749d8845396fab9c24f26feabb60dac5482308fb344d801006",
+    "source": "おじさん",
+    "reading": "おじさん",
+    "speed": 0.88,
+    "semitones": 0.0
+  },
+  "uncle-grandfather-2": {
+    "text": "おじいさん",
+    "kana": "オジーサン",
+    "seconds": 0.722,
+    "sha256": "e67e91c0a55a6fda326d832ba05fbb569948034b5ac2811e26c680d2bb856285",
+    "source": "おじいさん",
+    "reading": "おじいさん",
+    "speed": 0.88,
+    "semitones": 0.0
+  },
+  "gather-crowd-2": {
+    "text": "集める",
+    "kana": "アツメル",
+    "seconds": 0.681,
+    "sha256": "2e6616e200193a54137efcc3119ff964c3b72dfa617cc2560011a7bc000a5a1f",
+    "source": "集める",
+    "reading": "あつめる",
+    "speed": 0.88,
+    "semitones": 0.0
+  }
+}

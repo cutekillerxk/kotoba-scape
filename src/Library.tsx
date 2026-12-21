@@ -13,7 +13,15 @@ import {
 import { rate, scenes, sceneWords, words, skills, byId } from './content'
 import { normalizeAnswer } from './answers.ts'
 import type { Word } from './quiz.ts'
-import { getDue, history, seen, starred, type Progress, type Skill } from './memory.ts'
+import {
+  getDue,
+  history,
+  seen,
+  starred,
+  contrastStats,
+  type Progress,
+  type Skill,
+} from './memory.ts'
 import { Art } from './ui'
 import type { Scope } from './Practice'
 
@@ -128,7 +136,8 @@ export function Atlas({ p, visit, practice, favorites }: { favorites: boolean } 
   )
 }
 
-export function Records({ p, practice, visit }: Props) {
+export function Records({ p, practice, visit, compare }: Props & { compare: () => void }) {
+  const contrast = contrastStats(p)
   const days = history(p),
     cards = Object.values(p.cards),
     due = getDue(p)
@@ -161,6 +170,21 @@ export function Records({ p, practice, visit }: Props) {
           </div>
         ))}
       </div>
+      {p.contrasts && (
+        <div className="panel setup compare-launch">
+          <div>
+            <h3>易混词辨析</h3>
+            <p>
+              首次答对 {contrast.scored ? contrast.correct + ' / ' + contrast.scored : '—'}　待重练{' '}
+              {contrast.missed} 组。单独统计，不进入词卡排期。
+            </p>
+          </div>
+          <button className="secondary" onClick={compare}>
+            查看辨析
+            <ChevronRight />
+          </button>
+        </div>
+      )}
       <div className="report">
         <div className="panel">
           <h2>分项表现</h2>

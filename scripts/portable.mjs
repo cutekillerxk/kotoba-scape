@@ -35,6 +35,19 @@ for (const id of Object.keys(singles)) {
     throw new Error('Missing embedded single-word illustration: ' + id)
   }
 }
+// Check every embedded headword, including reused clips and separate contrast readings.
+const contrasts = JSON.parse(await readFile('src/contrasts.json', 'utf8'))
+for (const pair of contrasts) {
+  for (const [i, item] of pair.items.entries()) {
+    const clip = item.wordId ? 'audio/' + item.wordId : 'pairs/' + pair.id + '-' + (i + 1)
+    if (
+      !/^(audio|pairs)\/[a-z0-9-]+$/.test(clip) ||
+      !js.includes(await dataURI('src/' + clip + '.mp3', 'audio/mpeg'))
+    ) {
+      throw new Error('Missing embedded contrast audio: ' + clip)
+    }
+  }
+}
 const notes = (
   await Promise.all(
     ['LICENSE', 'CONTENT_LICENSE.md', 'docs/AUDIO.md', 'THIRD_PARTY_NOTICES.txt'].map((f) =>

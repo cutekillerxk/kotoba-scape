@@ -6,7 +6,7 @@ pyopenjtalk-plus==0.4.1.post11, NumPy and FFmpeg with libmp3lame.
 """
 
 import argparse
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 import hashlib
 import json
 import math
@@ -18,10 +18,18 @@ import subprocess
 import unicodedata
 from uuid import uuid4
 
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+OFFICIAL_AUDITS = {
+    'audio': 'audio-audit.json',
+    'transfer': 'transfer-audit.json',
+    'pairs': 'pair-audit.json',
+}
 LICENSE = 'https://creativecommons.org/licenses/by/3.0/'
 SOURCE = 'https://raw.githubusercontent.com/tsukumijima/pyopenjtalk-plus/master/pyopenjtalk/htsvoice/LICENSE_mei_normal.htsvoice'
 ATTR = 'HTS Voice "Mei", MMDAgent Project Team, Copyright (c) 2009-2013 Nagoya Institute of Technology'
-DEFAULT_SPEED = {'word': .88, 'example': .92, 'transfer': .92}
+DEFAULT_SPEED = {'word': .88, 'example': 1.0, 'transfer': .92}
+# Audits predating explicit speed fields used the original sentence setting.
+LEGACY_SPEED = {'word': .88, 'example': .92, 'transfer': .92}
 # Resolve only the ambiguous span, keeping kanji elsewhere for natural phrasing.
 READINGS = {
     'train-07-ex': ('五分', 'ごふん'),
@@ -37,6 +45,7 @@ class Clip:
     reading: str
     kind: str  # word, example or transfer
     speed: float
+    semitones: float = 0.0
 
     @property
     def spoken(self):
@@ -50,12 +59,19 @@ def katakana(text):
                    for c in unicodedata.normalize('NFKC', text) if c not in '、。?!’')
 
 
-def load_clips(source, transfer=False, speed=None):
+def read_rows(source, speed, semitones):
     if speed is not None and not .75 <= speed <= 1.15:
         raise ValueError('--speed must be between 0.75 and 1.15')
+    if type(semitones) not in (int, float) or not -4 <= semitones <= 4:
+        raise ValueError('--semitones must be between -4 and 4')
     rows = json.loads(source.read_text(encoding='utf-8-sig'))
     if not isinstance(rows, list) or not rows:
         raise ValueError('Expected a nonempty JSON array')
+    return rows
+
+
+def load_clips(source, transfer=False, speed=None, semitones=0.0):
+    rows = read_rows(source, speed, semitones)
     clips = {}
     pattern = r'[a-z]+' if transfer else r'[a-z]+-[0-9]+'
     for row in rows:
@@ -63,14 +79,15 @@ def load_clips(source, transfer=False, speed=None):
         if not re.fullmatch(pattern, key) or key in clips or key in ('nul', 'con', 'aux', 'prn'):
             raise ValueError(f'Invalid or duplicate ID: {key}')
         if not transfer:
-            clips[key] = Clip(key, row['word'], row['reading'], 'word', speed or DEFAULT_SPEED['word'])
+            clips[key] = Clip(key, row['word'], row['reading'], 'word',
+                              speed or DEFAULT_SPEED['word'], semitones)
             key += '-ex'
         text = row['text' if transfer else 'example']
         if RUBY.sub(r'\1', row['ruby']) != text:
             raise ValueError(f'Ruby text mismatch: {key}')
         reading = RUBY.sub(r'\2', row['ruby'])
         kind = 'transfer' if transfer else 'example'
-        clips[key] = Clip(key, text, reading, kind, speed or DEFAULT_SPEED[kind])
+        clips[key] = Clip(key, text, reading, kind, speed or DEFAULT_SPEED[kind], semitones)
     for clip in clips.values():
         if (not isinstance(clip.text, str) or not clip.text.strip()
                 or not re.fullmatch(r'[ァ-ヺー]+', katakana(clip.reading))):
@@ -83,6 +100,9 @@ def matches_kana(clip, kana):
     if not isinstance(kana, str):
         return False
     actual, expected = katakana(kana), katakana(clip.reading)
+    # Spelled じい, realized as じー. Keep the long vowel distinct from おじさん.
+    if clip.key == 'uncle-grandfather-2' and expected == 'オジイサン' and actual == 'オジーサン':
+        return True
     if len(actual) != len(expected):
         return False
     for i, (a, e) in enumerate(zip(actual, expected)):
@@ -117,6 +137,20 @@ def valid_duration(data, seconds):
     return abs(len(payload) / 8000 - seconds) <= .12
 
 
+def recorded_speed(clip, entry):
+    if not isinstance(entry, dict):
+        return None
+    value = entry.get('speed', LEGACY_SPEED[clip.kind])
+    return value if type(value) in (float, int) and .75 <= value <= 1.15 else None
+
+
+def recorded_pitch(entry):
+    if not isinstance(entry, dict):
+        return None
+    value = entry.get('semitones', 0)
+    return value if type(value) in (float, int) and -4 <= value <= 4 else None
+
+
 def stale_reason(clip, path, entry):
     if not path.is_file() or not path.stat().st_size:
         return 'missing audio'
@@ -126,9 +160,10 @@ def stale_reason(clip, path, entry):
         return 'text changed'
     if entry.get('reading', clip.reading) != clip.reading or not matches_kana(clip, entry.get('kana')):
         return 'reading changed'
-    previous_speed = entry.get('speed', DEFAULT_SPEED[clip.kind])
-    if type(previous_speed) not in (float, int) or previous_speed != clip.speed:
+    if recorded_speed(clip, entry) != clip.speed:
         return 'speed changed'
+    if recorded_pitch(entry) != clip.semitones:
+        return 'semitones changed'
     data = path.read_bytes()
     if hashlib.sha256(data).hexdigest() != entry.get('sha256'):
         return 'hash mismatch'
@@ -158,7 +193,7 @@ def synthesize(clip):
         sentences = [s + '。' for s in text.split('。') if s.strip()]
     parts = []
     for sentence in sentences:
-        raw, rate = jtalk.tts(sentence, speed=clip.speed)
+        raw, rate = jtalk.tts(sentence, speed=clip.speed, half_tone=clip.semitones)
         peak = np.max(np.abs(raw))
         if not np.isfinite(peak) or peak < 1:
             raise ValueError('No usable audio')
@@ -204,7 +239,8 @@ def checkpoint(clip, output, report, audit):
         kana, seconds = render(clip, mp3)
         entry = {'text': clip.spoken, 'kana': kana, 'seconds': seconds,
                  'sha256': hashlib.sha256(mp3.read_bytes()).hexdigest(),
-                 'source': clip.text, 'reading': clip.reading, 'speed': clip.speed}
+                 'source': clip.text, 'reading': clip.reading, 'speed': clip.speed,
+                 'semitones': clip.semitones}
         error = stale_reason(clip, mp3, entry)
         if error:
             raise ValueError(error)
@@ -236,26 +272,64 @@ def checkpoint(clip, output, report, audit):
         journal.unlink(missing_ok=True)
 
 
-def run(args, transfer=False):
+def audit_target(output, requested, channel):
+    """Bind each published folder to its generator and audit, in both directions."""
+    destination = output.resolve()
+    report = requested or output / 'audit.json'
+    resolved_report = report.resolve()
+    for folder, filename in OFFICIAL_AUDITS.items():
+        official = (PROJECT_ROOT / 'docs' / filename).resolve()
+        if destination == (PROJECT_ROOT / 'src' / folder).resolve():
+            if channel != folder:
+                raise ValueError(f'Wrong generator for src/{folder}')
+            if requested is not None and resolved_report != official:
+                raise ValueError(f'src/{folder} requires --audit docs/{filename}')
+            if not official.is_file():
+                raise ValueError(f'Missing official audit: docs/{filename}')
+            return official, True
+        if resolved_report == official:
+            raise ValueError(f'docs/{filename} is reserved for src/{folder}')
+    return report, False
+
+
+def run(args, transfer=False, *, loader=None, audit_pattern=None):
     source, output = args.source, args.output
-    report = args.audit or output / 'audit.json'
+    channel = 'pairs' if loader is not None else 'transfer' if transfer else 'audio'
+    report, official = audit_target(output, args.audit, channel)
     if report.resolve() == source.resolve() or report.suffix.lower() != '.json':
         raise ValueError('Supply a separate JSON audit path')
-    clips = load_clips(source, transfer, args.speed)
+    pitch = 0.0 if args.semitones is None else args.semitones
+    if loader is None:
+        clips = load_clips(source, transfer, args.speed, pitch)
+    else:
+        clips = loader(source, args.speed, pitch)
     selected = set(args.only or clips)
     unknown = selected.difference(clips)
     if unknown:
         raise ValueError('Unknown --only key(s): ' + ', '.join(sorted(unknown)))
-    audit = json.loads(report.read_text(encoding='utf-8-sig')) if report.exists() else {}
-    key_pattern = r'[a-z]+' if transfer else r'[a-z]+-[0-9]+(?:-ex)?'
+    audit = json.loads(report.read_text(encoding='utf-8-sig')) if official or report.exists() else {}
+    key_pattern = audit_pattern or (r'[a-z]+' if transfer else r'[a-z]+-[0-9]+(?:-ex)?')
     if not isinstance(audit, dict) or any(not re.fullmatch(key_pattern, key) for key in audit):
         raise ValueError('Expected an audio audit for this kind of clip')
     plan = []
     for key, clip in clips.items():
         if key not in selected:
             continue
+        entry = audit.get(key)
         path = output / (key + '.mp3')
-        reason = stale_reason(clip, path, audit.get(key))
+        if official and path.is_file() and not isinstance(entry, dict):
+            raise ValueError(f'Missing official audit entry for {key}. Restore it before rebuilding.')
+        # Keep approved settings on repairs. In preview folders only examples
+        # inherit their speed, so rerunning a trial still resets the other knobs.
+        if args.speed is None and (official or clip.kind == 'example'):
+            previous = recorded_speed(clip, entry)
+            if previous is not None:
+                clip = replace(clip, speed=previous)
+        if official and args.semitones is None:
+            previous_pitch = recorded_pitch(entry)
+            if previous_pitch is not None:
+                clip = replace(clip, semitones=previous_pitch)
+        reason = stale_reason(clip, path, entry)
         if args.resume and not reason:
             continue
         plan.append(clip)
@@ -276,23 +350,28 @@ def run(args, transfer=False):
         print(f'Saved {clip.key}', flush=True)
 
 
-def main(argv=None, *, transfer=False):
-    job = 'listening exercises' if transfer else 'words and examples'
+def main(argv=None, *, transfer=False, loader=None, audit_pattern=None, job=None):
+    job = job or ('listening exercises' if transfer else 'words and examples')
     parser = argparse.ArgumentParser(description=f'Render {job} with Open JTalk and HTS Voice Mei.')
     parser.add_argument('source', type=Path)
     parser.add_argument('output', type=Path)
-    parser.add_argument('--audit', type=Path, help='Checkpoint JSON, default OUTPUT/audit.json')
+    parser.add_argument('--audit', type=Path, help='Checkpoint JSON (published audio uses its '
+                        'matching docs audit, other outputs default to OUTPUT/audit.json)')
     parser.add_argument('--speed', type=float,
-                        help='Synthesis speed 0.75 to 1.15 (defaults: words 0.88, sentences 0.92)')
+                        help='Speed 0.75 to 1.15. Published clips and preview examples keep '
+                             'their speed. Defaults: terms 0.88, examples 1.00, listening 0.92')
+    parser.add_argument('--semitones', type=float,
+                        help='Pitch shift from -4 to 4 semitones. Published clips keep their '
+                             'pitch unless overridden. New and preview clips default to 0')
     parser.add_argument('--only', action='append', metavar='KEY',
-                        help='Exact key, e.g. train-01, train-01-ex or train. Repeatable.')
+                        help='Exact clip key as shown by --dry-run. Repeatable.')
     parser.add_argument('--resume', action='store_true',
-                        help='Skip selected files whose text, reading and SHA-256 are current')
+                        help='Skip clips with current text, reading, speed, pitch and audio')
     parser.add_argument('--dry-run', action='store_true',
                         help='List work without synthesizing or writing anything')
     args = parser.parse_args(argv)
     try:
-        run(args, transfer)
+        run(args, transfer, loader=loader, audit_pattern=audit_pattern)
     except (OSError, ValueError, KeyError, TypeError, RuntimeError) as exc:
         parser.exit(1, f'Error: {exc}\n')
 

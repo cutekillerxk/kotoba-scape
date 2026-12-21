@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test } from 'node:test'
 import { crc32, deflateSync } from 'node:zlib'
-import { audioConfig } from '../scripts/media/materials.mjs'
+import { audioConfig, isAudio } from '../scripts/media/materials.mjs'
 import { blob, digest, json, state, work } from '../scripts/media/storage.mjs'
 import { action, render, snapshot } from '../scripts/media/workflow.mjs'
 
@@ -199,6 +199,60 @@ test('Corrupt staged audio cannot replace the live file or audit', async (t) => 
   assert.equal(state(root).revision, staged.revision)
   assert.deepEqual(bytes(cfg.file), oldAudio)
   assert.deepEqual(bytes(cfg.report), oldAudit)
+})
+
+test('Contrast clip rework stages and applies only its own MP3 and audit with the requested pitch', async (t) => {
+  const copy = fixture(t)
+  const { root, path, bytes } = copy
+  const initial = snapshot(root)
+  const id = 'pair:board-exit-2'
+  const item = row(initial, id)
+  assert.ok(isAudio(item))
+  const cfg = audioConfig(item)
+  assert.deepEqual(cfg, {
+    key: 'board-exit-2',
+    file: 'src/pairs/board-exit-2.mp3',
+    report: 'docs/pair-audit.json',
+    script: 'scripts/generate_pairs.py',
+    source: 'src/contrasts.json',
+  })
+  const wordAudit = bytes('docs/audio-audit.json')
+  const pairAudit = json(path(cfg.report))
+  const original = clip(copy, item)
+  const entry = { ...original.entry, speed: 0.95, semitones: -1.5 }
+  rmSync(path(cfg.file))
+  const before = snapshot(root)
+  assert.equal(row(before, id).status, 'blocked')
+  const opts = { note: '辨析词头音高对照', speed: entry.speed, semitones: entry.semitones }
+  assert.throws(
+    () => action(root, request(before, id, 'queue', { ...opts, semitones: -5 })),
+    /音高/,
+  )
+  action(root, request(before, id, 'queue', opts))
+  await render(
+    root,
+    request(snapshot(root), id, 'render'),
+    async (_, source, runId, speed, pitch) => {
+      assert.ok(runId)
+      assert.equal(source.id, id)
+      assert.equal(speed, opts.speed)
+      assert.equal(pitch, opts.semitones)
+      return { bytes: original.bytes, entry }
+    },
+  )
+  const staged = snapshot(root)
+  assert.equal(row(staged, id).status, 'candidate')
+  assert.ok(!existsSync(path(cfg.file)))
+  assert.deepEqual(json(path(cfg.report)), pairAudit)
+  action(root, request(staged, id, 'apply', { hash: row(staged, id).draft.hash }))
+  const after = snapshot(root)
+  assert.equal(row(after, id).status, 'approved')
+  assert.equal(row(after, id).semitones, opts.semitones)
+  assert.notEqual(row(after, id).fingerprint, item.fingerprint)
+  assert.equal(row(after, 'word:train-04').fingerprint, row(initial, 'word:train-04').fingerprint)
+  assert.deepEqual(bytes(cfg.file), original.bytes)
+  assert.deepEqual(json(path(cfg.report)), { ...pairAudit, [cfg.key]: entry })
+  assert.deepEqual(bytes('docs/audio-audit.json'), wordAudit)
 })
 
 // Minimal 480 x 480 grayscale PNG. The tests never contact an image service.

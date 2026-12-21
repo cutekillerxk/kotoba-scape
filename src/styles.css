@@ -1,4 +1,5 @@
 @import './layout.css';
+@import './contrast.css';
 .transfer {
   margin-top: 18px;
 }
@@ -345,6 +346,12 @@ h1 {
 }
 .art[data-sheet='group-02'] > div {
   background-image: url('./art/group-02.png');
+}
+.art[data-sheet='group-03'] > div {
+  background-image: url('./art/group-03.png');
+}
+.art[data-sheet='group-04'] > div {
+  background-image: url('./art/group-04.png');
 }
 .illustration:hover .art > div,
 .place:hover .art > div {
@@ -953,6 +960,11 @@ body:has(dialog[open]) {
     min-height: 0;
     width: 100%;
     height: clamp(192px, 58vw, 366px);
+  }
+  /* These full-body actions need both the face and the point of contact.
+     Keep the same height while stepping through all six cards. */
+  .illustration:has(.art[data-sheet='group-04']) {
+    height: 77vw;
   }
   .location,
   .expand {

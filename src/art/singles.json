@@ -1,1 +1,11 @@
-{}
+{
+  "food-16": {
+    "sha256": "067a32d25a02e1346e04804f90a626689e26bda2632e60d74ebef158aa1e7aee",
+    "inputHash": "0cfd166ecc0a682326ebcb77bd1c8b4b81fdc56b9545859d0bfba3b4f6269083",
+    "alt": "厨师守着一大锅热汤撇去浮沫，案前摆满切好的食材，窗外已是傍晚。",
+    "prompt": "为《言景町》制作一幅日语词卡插画。只输出一张 1:1 正方形、无边框的 PNG，建议 1024 × 1024。\n目标词「手間」　てま　工夫，时间和精力\n例句「このスープは作るのに手間がかかる。」　做这道汤很费工夫。\n请根据例句表现这个义项。动作需要清晰的主语、方向和对象。主体位于画面中部，适应手机横向裁切。\n参考 src/art/group-01.png 左上角「電車」的日系手绘动画风。保持海边小镇的自然光影、清晰细线、通透色彩和冷暖层次。装饰让开主体，左下角和右下角预留界面空间。\n不要出现任何文字、数字、标志、水印或拼图分隔线。\nThis is ONE painting only, unlike the multi-panel reference. Capture the sustained EFFORT needed to make broth in a Japanese ramen kitchen. A middle-aged Japanese chef in a navy work shirt, a towel tied around his head, with a focused, slightly weary expression and a few visible beads of sweat, carefully skims foam off a steaming large metal stockpot of broth with a long-handled fine mesh skimmer. One hand on the skimmer, one on the side of the pot with a towel. Let his eyes, the skimmer and the boiling surface of the soup be close together in the middle of the square. Several separate trays of meticulously prepared ingredients in foreground: sliced scallions, peeled carrots, mushrooms and neatly trimmed vegetables. A round analog wall clock with hands and simple marks only, NO numerals, and the last dusk light through a side window hint at how much time has passed. The emotional center is his concentrated work, not a finished dish. Contemporary hand-painted Japanese anime, fine cel outlines, lively warm amber interior light with cool indigo window light. No additional people or text.",
+    "focusX": 48,
+    "focusY": 56,
+    "attempts": 1
+  }
+}

@@ -23,6 +23,7 @@ const voiceSource = {
 const revision = (input) => digest(JSON.stringify(input))
 const record = (v) => !!v && typeof v === 'object' && !Array.isArray(v)
 const string = (v) => (typeof v === 'string' ? v : '')
+const headword = (kind) => kind === 'word' || kind === 'pair'
 const ruby = /\[([^\[\]|\r\n]+)\|([^\[\]|\r\n]+)\]/gu
 
 export function artInput(word) {
@@ -30,7 +31,9 @@ export function artInput(word) {
   return revision({ id, scene, title, reading, pos, zh, example, ruby, translation })
 }
 
-function spoken({ kind, key, text }) {
+function spoken({ kind, key, text, reading }) {
+  if (kind === 'pair' && key === 'open-door-1' && text === '開く' && reading === 'あく')
+    return reading
   if (kind === 'example') {
     if (key === 'train-07') return text.replace('五分', 'ごふん')
     if (key === 'cafe-03') return text.replace('開きます', 'あきます')
@@ -50,6 +53,13 @@ function matchesKana(item, actual) {
   const expected = kana(item.reading),
     sounds = kana(actual)
   if (!/^[ぁ-ゖー]+$/.test(expected) || expected.length !== sounds.length) return false
+  if (
+    item.kind === 'pair' &&
+    item.key === 'uncle-grandfather-2' &&
+    expected === 'おじいさん' &&
+    sounds === 'おじーさん'
+  )
+    return true
   // Preserve plain は outside ruby. A は in a word such as [花|はな] is not a particle.
   const plain = kana(
     string(item.ruby).replace(ruby, (_, text, reading) => '・'.repeat(kana(reading).length)),
@@ -62,7 +72,7 @@ function matchesKana(item, actual) {
   for (let i = 0; i < expected.length; i++) {
     const pair = expected[i] + sounds[i]
     if (expected[i] === sounds[i] || pair === 'ぢじ' || pair === 'づず') continue
-    if (pair === 'はわ' && item.kind !== 'word' && plain[i] === 'は') continue
+    if (pair === 'はわ' && !headword(item.kind) && plain[i] === 'は') continue
     if (sounds[i] === 'ー' && i > 0 && extensions[expected[i]]?.includes(expected[i - 1])) continue
     return false
   }
@@ -103,7 +113,7 @@ function mp3Issues(bytes, key, seconds) {
 export function audioIssues(item, bytes, auditEntry) {
   const key = item.key + (item.kind === 'example' ? '-ex' : '')
   const issues = mp3Issues(bytes, key, auditEntry?.seconds)
-  if (!item.text || (item.kind !== 'word' && string(item.ruby).replace(ruby, '$1') !== item.text)) {
+  if (!item.text || (!headword(item.kind) && string(item.ruby).replace(ruby, '$1') !== item.text)) {
     issues.push('原文与振假名不符')
   }
   if (!record(auditEntry)) return [...issues, '缺少语音审计记录']
@@ -120,6 +130,11 @@ export function audioIssues(item, bytes, auditEntry) {
     (!Number.isFinite(auditEntry.speed) || auditEntry.speed < 0.75 || auditEntry.speed > 1.15)
   )
     issues.push('合成语速超出范围')
+  if (
+    auditEntry.semitones !== undefined &&
+    (!Number.isFinite(auditEntry.semitones) || Math.abs(auditEntry.semitones) > 4)
+  )
+    issues.push('合成音高超出范围')
   return issues
 }
 
@@ -229,7 +244,7 @@ export function scan(root = process.cwd()) {
         errors.push('图集词条无效或重复 ' + panel?.id)
         return
       }
-      const attempts = ['group-01', 'group-02'].includes(sheet) ? 1 : null
+      const attempts = Number.isSafeInteger(row.attempts) && row.attempts > 0 ? row.attempts : null
       panels.set(panel.id, { asset, panel, slot, attempts })
     })
   }
@@ -238,11 +253,12 @@ export function scan(root = process.cwd()) {
     if (!words.has(key) || !record(single)) errors.push('单图索引无效 ' + key)
   }
   const audio = json('docs/audio-audit.json'),
-    transfer = json('docs/transfer-audit.json')
+    transfer = json('docs/transfer-audit.json'),
+    pairs = json('docs/pair-audit.json')
 
   function sound(base, kind, entry, context) {
     const { key } = base
-    const dir = kind === 'transfer' ? 'transfer' : 'audio'
+    const dir = kind === 'transfer' ? 'transfer' : kind === 'pair' ? 'pairs' : 'audio'
     const audioKey = key + (kind === 'example' ? '-ex' : '')
     const { bytes, ...asset } = resource('src/' + dir + '/' + audioKey + '.mp3')
     const item = {
@@ -254,7 +270,11 @@ export function scan(root = process.cwd()) {
       slot: null,
       attempts: null,
       kana: string(entry?.kana),
-      speed: entry?.speed ?? (kind === 'word' ? 0.88 : 0.92),
+      // Previously published examples omitted speed and used 0.92. Only new
+      // example jobs without an audit should start at natural speed.
+      speed: entry?.speed ?? (headword(kind) ? 0.88 : kind === 'example' && !entry ? 1 : 0.92),
+      // Keep pre-pitch fingerprints stable when older audit records lack this field.
+      ...(entry?.semitones != null ? { semitones: entry.semitones } : {}),
       seconds: Number.isFinite(entry?.seconds) && entry.seconds > 0 ? entry.seconds : null,
     }
     item.spoken = spoken(item)
@@ -321,6 +341,52 @@ export function scan(root = process.cwd()) {
     )
   }
 
+  // A linked contrast term uses its existing word audio and review record.
+  // The side number of an unlinked term never shifts when its neighbour is linked.
+  const contrasts = new Set()
+  for (const pair of json('src/contrasts.json', Array.isArray, [])) {
+    if (
+      !/^[a-z]+(?:-[a-z]+)*$/.test(string(pair?.id)) ||
+      contrasts.has(pair.id) ||
+      !scenes.has(pair.scene) ||
+      !Array.isArray(pair.items) ||
+      pair.items.length !== 2
+    ) {
+      errors.push('辨析组无效或重复 ' + pair?.id)
+      continue
+    }
+    contrasts.add(pair.id)
+    pair.items.forEach((item, i) => {
+      const key = pair.id + '-' + (i + 1)
+      if (!string(item?.word).trim() || !string(item.reading).trim()) {
+        errors.push('辨析词头或读音缺失 ' + key)
+        return
+      }
+      if (item.wordId != null) {
+        const existing = words.get(item.wordId)
+        if (existing?.word !== item.word || existing.reading !== item.reading)
+          errors.push('辨析词头引用不符 ' + key)
+        return
+      }
+      sound(
+        {
+          key,
+          scene: pair.scene,
+          group: null,
+          title: item.word,
+          text: item.word,
+          reading: item.reading,
+          meaning: string(item.zh),
+          example: string(item.example),
+          translation: string(item.translation),
+        },
+        'pair',
+        pairs[key],
+        pair.title,
+      )
+    })
+  }
+
   const listening = new Map()
   for (const question of json('src/listen.json', Array.isArray, [])) {
     if (!scenes.has(question?.id) || listening.has(question.id)) {
@@ -379,13 +445,14 @@ export function scan(root = process.cwd()) {
   for (const [dir, audit] of [
     ['audio', audio],
     ['transfer', transfer],
+    ['pairs', pairs],
   ]) {
     for (const key of Object.keys(audit)) {
       if (!linked.has('src/' + dir + '/' + key + '.mp3'))
         errors.push('未关联的语音审计记录 ' + dir + '/' + key)
     }
   }
-  for (const dir of ['src/audio', 'src/transfer', 'src/art', 'src/art/singles']) {
+  for (const dir of ['src/audio', 'src/transfer', 'src/pairs', 'src/art', 'src/art/singles']) {
     const folder = join(root, dir)
     if (!existsSync(folder)) continue
     let files

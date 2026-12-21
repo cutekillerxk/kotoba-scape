@@ -57,7 +57,12 @@ test('Inventory accounts for all cards, listening prompts and shared scenes', ()
     [],
   )
   const words = read('src/words.json')
-  assert.equal(items.length, words.length * 3 + 12)
+  const extraClips = read('src/contrasts.json').flatMap((pair) =>
+    pair.items.filter((term) => term.wordId == null),
+  )
+  const sceneCount = new Set(words.map((word) => word.scene)).size
+  const transferCount = read('src/listen.json').length
+  assert.equal(items.length, words.length * 3 + sceneCount + transferCount + extraClips.length)
   assert.equal(new Set(items.map((item) => item.id)).size, items.length)
   const catalog = read('src/art/catalog.json')
   const registered = new Set(
@@ -77,9 +82,76 @@ test('Inventory accounts for all cards, listening prompts and shared scenes', ()
   }
   assert.deepEqual(
     items.filter((item) => item.kind === 'scene').map((item) => item.slot),
-    [0, 1, 2, 3, 4, 5],
+    Array.from({ length: sceneCount }, (_, index) => index),
   )
-  assert.equal(items.filter((item) => item.kind === 'transfer' && item.available).length, 6)
+  assert.equal(
+    items.filter((item) => item.kind === 'transfer' && item.available).length,
+    transferCount,
+  )
+})
+
+test('Each unlinked contrast term uses its original side number and linked audio is reused', () => {
+  const audit = read('docs/pair-audit.json')
+  const expected = []
+  for (const pair of read('src/contrasts.json')) {
+    pair.items.forEach((term, index) => {
+      const key = pair.id + '-' + (index + 1)
+      const clip = byId(source, 'pair:' + key)
+      if (term.wordId != null) {
+        assert.equal(clip, undefined)
+        assert.equal(byId(source, 'word:' + term.wordId).reading, term.reading)
+        return
+      }
+      expected.push(key)
+      assert.equal(clip.file, 'src/pairs/' + key + '.mp3')
+      assert.equal(clip.title, term.word)
+      assert.equal(clip.reading, term.reading)
+      assert.equal(clip.meaning, term.zh)
+      assert.equal(clip.scene, pair.scene)
+      assert.equal(clip.speed, audit[key].speed ?? 0.88)
+      assert.equal(clip.semitones ?? 0, audit[key].semitones ?? 0)
+      assert.deepEqual(audioIssues(clip, readFileSync(clip.file), audit[key]), [])
+    })
+  }
+  assert.deepEqual(expected.sort(), Object.keys(audit).sort())
+  assert.equal(byId(source, 'pair:open-door-1').spoken, 'あく')
+  const long = byId(source, 'pair:uncle-grandfather-2')
+  const bytes = readFileSync(long.file)
+  const issues = (kana) => audioIssues(long, bytes, { ...audit[long.key], kana })
+  assert.deepEqual(issues('オジーサン'), [])
+  assert.deepEqual(issues('オジイサン'), [])
+  assert.match(issues('オジサン').join(), /读音/)
+})
+
+test('Speed and pitch defaults respect existing audits and new example jobs', (t) => {
+  const { root, change } = fixture(t)
+  change('docs/audio-audit.json', (audit) => {
+    delete audit['train-01-ex']
+    delete audit['train-02-ex'].speed
+    delete audit['train-02-ex'].semitones
+    audit['train-03-ex'].speed = 0.85
+    audit['train-03-ex'].semitones = -2
+  })
+  change('docs/pair-audit.json', (audit) => {
+    delete audit['board-exit-2'].speed
+    delete audit['board-exit-2'].semitones
+  })
+  const result = scan(root)
+  assert.equal(byId(result, 'example:train-01').speed, 1)
+  assert.equal(byId(result, 'example:train-02').speed, 0.92)
+  assert.equal(byId(result, 'example:train-02').semitones, undefined)
+  assert.equal(byId(result, 'example:train-03').speed, 0.85)
+  assert.equal(byId(result, 'example:train-03').semitones, -2)
+  assert.equal(byId(result, 'pair:board-exit-2').speed, 0.88)
+  const clip = byId(source, 'pair:board-exit-2')
+  const bytes = readFileSync(clip.file)
+  const entry = read('docs/pair-audit.json')[clip.key]
+  for (const semitones of [undefined, 0, -4, 4, 1.5]) {
+    assert.deepEqual(audioIssues(clip, bytes, { ...entry, semitones }), [])
+  }
+  for (const semitones of [null, false, '2', NaN, Infinity, -4.1, 4.1]) {
+    assert.match(audioIssues(clip, bytes, { ...entry, semitones }).join(), /音高/)
+  }
 })
 
 test('Audio candidates must match the exact clip, spelling, duration and MP3 profile', () => {
@@ -96,6 +168,9 @@ test('Audio candidates must match the exact clip, spelling, duration and MP3 pro
     { reading: 'う' },
     { seconds: 0 },
     { seconds: 123 },
+    { speed: 0.7 },
+    { speed: 1.2 },
+    { speed: '1.0' },
     { sha256: 'changed' },
   ]) {
     assert.ok(audioIssues(item, bytes, { ...entry, ...patch }).length)
@@ -160,13 +235,25 @@ test('Orphans, broken links, stale audits and changed image bytes are reported s
   change('src/art/catalog.json', (data) => {
     data.push(data[0])
   })
+  change('docs/pair-audit.json', (data) => {
+    data['stray-pair-2'] = data['board-exit-2']
+  })
+  change('src/contrasts.json', (data) => {
+    data.find((pair) => pair.id === 'board-exit').items[0].wordId = 'train-01'
+    data.push({ ...data[0], id: '../invalid' })
+  })
   writeFileSync(join(root, 'src/audio/unlinked.mp3'), 'not a clip')
+  writeFileSync(join(root, 'src/pairs/unlinked-pair-1.mp3'), 'not a clip')
   writeFileSync(join(root, 'public/scenes.png'), 'bad')
   writeFileSync(join(root, 'src/art/group-01.png'), square(480))
   rmSync(join(root, 'src/transfer/books.mp3'))
   const next = scan(root)
   assert.match(next.errors.join(), /unlinked/)
   assert.match(next.errors.join(), /orphan/)
+  assert.match(next.errors.join(), /unlinked-pair-1/)
+  assert.match(next.errors.join(), /stray-pair-2/)
+  assert.match(next.errors.join(), /辨析词头引用不符/)
+  assert.match(next.errors.join(), /辨析组无效/)
   assert.match(next.errors.join(), /重复/)
   assert.match(byId(next, 'scene:train').issues.join(), /PNG/)
   assert.match(next.errors.join(), /SHA-256/)

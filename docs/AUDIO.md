@@ -2,7 +2,9 @@
 
 六个场景共 96 个词条。每个词条对应两段本地合成的 MP3，分别为 `src/audio/{id}.mp3`（词头）和 `src/audio/{id}-ex.mp3`（例句）。浏览器播放这些静态文件时无需语音服务账号或 API 密钥。
 
-另有 6 段情境听力，文件位于 `src/transfer`，对应 `src/listen.json`。六段使用相同的合成音源和许可，已逐段抽听，时长约 33 秒。连同词卡共 198 段，约 354 秒。合成任务的额外 API 开销为零，人工复核时长未计量。
+另有 6 段情境听力，文件位于 `src/transfer`，对应 `src/listen.json`。六段已逐段抽听，时长约 33 秒。18 组辨析共 36 个词项，其中 10 个复用词头语音，另 26 段位于 `src/pairs`，对应 `src/contrasts.json`。全项目共 224 个 MP3，编码前约 376 秒，使用相同的合成音源和许可。合成任务的额外 API 开销为零，人工复核时长未计量。
+
+**新例句默认采用 B 版**，即合成语速 1.00、原音高。已发布的 96 条例句保留 0.92。词头和辨析词默认 0.88，情境听力默认 0.92。合成参数与播放器的播放倍速彼此独立。
 
 ## 署名与再使用
 
@@ -21,18 +23,22 @@ KotobaScape 贡献者使用 [Open JTalk](https://open-jtalk.sourceforge.net/) �
 ```sh
 python scripts/generate.py src/words.json src/audio --audit docs/audio-audit.json --resume --dry-run
 python scripts/generate_transfer.py src/listen.json src/transfer --audit docs/transfer-audit.json --resume --dry-run
-python -B -m unittest discover -s tests -p test_audio_pipeline.py
+python scripts/generate_pairs.py src/contrasts.json src/pairs --audit docs/pair-audit.json --resume --dry-run
+python -B -m unittest discover -s tests -p 'test_*.py'
 ```
 
-现有 192 条词卡语音和 6 条听力应分别显示 `render 0`。若数字大于零，检查上方逐条列出的原因。缺失、哈希异常、文本或读音变化、时长与编码格式不符都会安排重做。旧版审计没有单独的原文和读音字段，脚本会根据合成文本与标注发音作兼容检查。
+当前 192 条词卡语音、6 条听力和 26 条独立辨析语音应分别显示 `render 0`。若数字大于零，检查上方逐条列出的原因。文件缺失、哈希异常、文本或读音变化、时长与编码格式不符都会安排重做。旧版审计缺少原文和读音字段时，脚本会根据合成文本与标注发音作兼容检查。
 
 | 选项 | 示例与作用 |
 | --- | --- |
 | `--only` | `--only train-01` 只选词头，`--only train-01-ex` 只选例句。可重复传入，一次指定多条。情境听力使用 `--only train`。不传时选中整份输入 |
 | `--resume` | 跳过文件和审计均通过检查的条目。缺省时对所有选中条目重新合成 |
-| `--speed` | 指定合成语速，范围 0.75～1.15。默认词头 0.88，例句和情境听力 0.92。旧记录缺少 `speed` 时按默认值处理 |
+| `--speed` | 指定合成语速，范围 0.75～1.15。显式设置优先。省略时，例句沿用该条审计记录的语速，无记录使用 1.00，旧记录无 `speed` 字段按 0.92。正式目录内其他录音也沿用已审语速。试制目录内词头、辨析词和情境听力使用各自默认值 |
+| `--semitones` | 给整段合成语音升降音高，范围 −4～4 个半音，可用小数。负值降低、正值升高。省略时正式目录沿用该条的已审设置，新录音和试制目录默认 0。显式传 `0` 可恢复原音高 |
 | `--dry-run` | 只列出计划。与 `--resume` 合用可查看还需补做哪些条目 |
-| `--audit` | 指定与输出目录对应的 JSON 审计文件。不传时使用输出目录下的 `audit.json` |
+| `--audit` | 指定与输出目录对应的 JSON 审计文件。试制时默认写入输出目录下的 `audit.json`，正式目录自动对应 `docs` 中的审计文件 |
+
+正式目录 `src/audio`、`src/transfer`、`src/pairs` 分别绑定 `docs/audio-audit.json`、`docs/transfer-audit.json`、`docs/pair-audit.json`。生成器与正式目录不匹配、混用试制和正式审计、正式审计文件缺失、已有正式 MP3 缺少对应记录时，命令会在写入前停止。先恢复匹配的审计记录，再运行预检。
 
 ## 本地生成
 
@@ -42,6 +48,7 @@ python -B -m unittest discover -s tests -p test_audio_pipeline.py
 python -m pip install pyopenjtalk-plus==0.4.1.post11 numpy==2.2.6
 python scripts/generate.py src/words.json preview/audio --audit preview/audio-audit.json --resume
 python scripts/generate_transfer.py src/listen.json preview/transfer --audit preview/transfer-audit.json --resume
+python scripts/generate_pairs.py src/contrasts.json preview/pairs --audit preview/pair-audit.json --resume
 ```
 
 如果只想重做「五分」所在例句，可单独运行下面的命令。它会覆盖这条试制音频并更新对应审计项，其他条目保持原样。
@@ -50,7 +57,26 @@ python scripts/generate_transfer.py src/listen.json preview/transfer --audit pre
 python scripts/generate.py src/words.json preview/audio --audit preview/audio-audit.json --only train-07-ex
 ```
 
-给以上命令加上 `--speed 0.80 --resume` 可制作一条较慢的例句。新记录将保存实际合成语速。保持相同语速重复执行时，会跳过已完成的条目。改用其他语速或恢复默认值时，`--resume` 会重做语速有变化的条目。
+给以上命令加上 `--speed 0.80 --resume` 可制作一条较慢的例句。新记录会保存实际合成语速和音高调整量。此后省略 `--speed` 时，该例句仍沿用 0.80。若要改用 B 版，显式传入 `--speed 1 --semitones 0`。语速历史只取自当次使用的审计文件，空白试制目录从新例句默认值开始。`--resume` 只重做选中且参数、文件或内容发生变化的条目。
+
+### 同句试听
+
+安装上述依赖后，运行 `npm run media:audition`，打开 `preview/voicepilot/KotobaScape-voices.html`。单文件包含两句各三个版本，可逐条点播或按 A、B、C 的顺序连续播放。A 读取已发布录音，B 和 C 生成在独立预览目录。若需手工试制，下面是等效参数。
+
+「この店は朝八時に開きます。」和「電車はあと五分で出発します。」可用于对照语速与音高。保留已发布的原版 A，在不同试制目录分别合成 B、C。
+
+```sh
+python scripts/generate.py src/words.json preview/voice-b --only cafe-03-ex --only train-07-ex --speed 1 --semitones 0 --resume
+python scripts/generate.py src/words.json preview/voice-c --only cafe-03-ex --only train-07-ex --speed 1 --semitones -3 --resume
+```
+
+| 版本 | 语速 | 整体音高 | 对照目的 |
+| --- | ---: | ---: | --- |
+| A | 0.92 | 原音高 | 现有例句基准 |
+| B | 1.00 | 原音高 | 新例句默认值，与 A 比较语速 |
+| C | 1.00 | 降 3 个半音 | 与 B 比较音高 |
+
+三版均使用 HTS Voice Mei（Normal）。试听时播放器保持 1 倍速。整体升降音高不会改变声库，也无法单独纠正日语词汇的高低音型。确认文本、读音和自然度后再考虑使用。
 
 每次生成先将 MP3 和审计写到临时文件，校验后逐条替换。同一份审计文件一次只运行一个写入任务。遇错停止，修复原因后对原命令加 `--resume` 重跑。若进程在替换音频与替换审计之间被强制结束，下一次检查会发现缺失或哈希不符的项目。若要强制重做已有合格条目，保留 `--only` 并省略 `--resume`。
 

@@ -33,7 +33,8 @@
         "alt": "金色和粉色的烟花在河岸上空绽放。",
         "focusY": 39
       }
-    ]
+    ],
+    "attempts": 1
   },
   {
     "sheet": "group-02",
@@ -72,6 +73,109 @@
         "alt": "夏日傍晚的蓝天里，一朵烟花在晚霞上方绽开。",
         "focusX": 74,
         "focusY": 19
+      }
+    ],
+    "attempts": 1
+  },
+  {
+    "sheet": "group-03",
+    "sha256": "823da723af2b198da6a8758644ed1d132e034e2a58685bd1e6619ac52b3d35e8",
+    "attempts": 1,
+    "panels": [
+      {
+        "id": "train-03",
+        "inputHash": "41caffbfa2489d8ef787a25cfb73c6adec7d864ff25f33a4d95b3ced6cf97ec6",
+        "alt": "从窗户望向波光粼粼的蓝色大海，远处有一艘白帆船。",
+        "focusX": 48,
+        "focusY": 54,
+        "location": "临海窗边"
+      },
+      {
+        "id": "cafe-03",
+        "inputHash": "d977945e4c46902c02dcd64c15b94b9caf178d3fecf2ff2abf80633b0d9075d6",
+        "alt": "晨光里，街角的店铺敞开门，门口摆着水果。",
+        "focusX": 43,
+        "focusY": 54,
+        "location": "街角小店"
+      },
+      {
+        "id": "rain-03",
+        "inputHash": "8aa4771b55faa3b0e6a26bf9aaf6412b69ba31aec9b55faedbb796d3cfa38f6f",
+        "alt": "三位行人撑着伞，中间的伞是鲜艳的红色。",
+        "focusX": 50,
+        "focusY": 44
+      },
+      {
+        "id": "books-03",
+        "inputHash": "919e33028f1d832c7099a0b93b10809e024689d41469d41cacb3941acd2b2ea3",
+        "alt": "两位朋友在图书馆的高大书架之间一起学习。",
+        "focusX": 50,
+        "focusY": 52
+      },
+      {
+        "id": "food-03",
+        "inputHash": "fb6e07e82e248e36224989e7d8c89c0e54f2ef107f041d32c468c9f2e2af3b05",
+        "alt": "父亲用汤匙把半颗鸡蛋送到嘴边。",
+        "focusX": 51,
+        "focusY": 44
+      },
+      {
+        "id": "night-03",
+        "inputHash": "2b2f368fa7a9ff74fa566a80a0e6b91ea7d8c242025c712c4e6c1c64d282a9c6",
+        "alt": "夏夜里，朋友们在河边玩手持烟花。",
+        "focusX": 50,
+        "focusY": 49,
+        "location": "夏夜河畔"
+      }
+    ]
+  },
+  {
+    "sheet": "group-04",
+    "sha256": "7d2f6350dbf395ccff40b4f5945f13b026d00037fd431beb0e319e7005f531af",
+    "attempts": 1,
+    "panels": [
+      {
+        "id": "train-04",
+        "inputHash": "4d7455bc2319ab73df57f3149d91cdda3311c8186d7c3584be5ad88e3a657714",
+        "alt": "背包乘客面朝车内，一脚从站台迈进电车。",
+        "focusX": 61,
+        "focusY": 70
+      },
+      {
+        "id": "cafe-04",
+        "inputHash": "de26cce256bba0da3bff20aac07026878bd5158aa9cff66048abdc68e44befc5",
+        "alt": "糖粉撒在草莓奶油蛋糕上，旁边放着几块方糖。",
+        "focusX": 50,
+        "focusY": 50
+      },
+      {
+        "id": "rain-04",
+        "inputHash": "f429cd20b3d8cdb92e77765a2648993bc07099c6664588a83b2827c431c4629e",
+        "alt": "雨后的街道笔直通向远处的海岸。",
+        "focusX": 50,
+        "focusY": 55
+      },
+      {
+        "id": "books-04",
+        "inputHash": "9223ca7d133dc60e8504d43341c8a26676538395217c6c2c5f9b2a2ec2aceb6e",
+        "alt": "图书管理员把两本书递给前来借书的读者。",
+        "focusX": 53,
+        "focusY": 49
+      },
+      {
+        "id": "food-04",
+        "inputHash": "04f436f31496005cbdc4d7f602033376e0a4f1b70386c156e78c065502623a65",
+        "alt": "一名食客吃着拉面，露出满足的笑容。",
+        "focusX": 50,
+        "focusY": 40
+      },
+      {
+        "id": "night-04",
+        "inputHash": "44ac85a31977a7838514099451301dde9c66bbf497e7ac1bc1f4e4bed3e80d80",
+        "alt": "远处的鼓手敲着太鼓，一位听众侧耳望向他。",
+        "focusX": 56,
+        "focusY": 46,
+        "location": "夏夜祭典"
       }
     ]
   }

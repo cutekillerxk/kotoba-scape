@@ -1,4 +1,7 @@
 import { createEmptyCard, fsrs, Rating, type Card } from 'ts-fsrs'
+import contrasts from './contrasts.json' with { type: 'json' }
+
+const contrastIds = new Set(contrasts.map((q) => q.id))
 
 const skills = ['meaning', 'reading', 'listening'] as const
 export type Skill = (typeof skills)[number]
@@ -19,6 +22,29 @@ export type Progress = {
   cards: Record<string, Entry>
   days: Record<string, Score>
   transfer?: Record<string, boolean>
+  contrasts?: Record<string, { first: boolean | null; last: boolean | null }>
+}
+
+// Opening a solution before attempting it permanently exempts this item
+// from the first-attempt score. A retry only updates the review queue.
+export function recordContrast(p: Progress, id: string, answer: boolean | null): Progress {
+  if (!contrastIds.has(id)) throw new RangeError('无法识别的辨析题')
+  const prev = p.contrasts?.[id]
+  if (prev && answer === null) return p
+  return {
+    ...p,
+    contrasts: { ...p.contrasts, [id]: { first: prev ? prev.first : answer, last: answer } },
+  }
+}
+
+export function contrastStats(p: Progress) {
+  const results = Object.values(p.contrasts ?? {})
+  return {
+    scored: results.filter((r) => r.first !== null).length,
+    correct: results.filter((r) => r.first).length,
+    missed: results.filter((r) => r.last === false).length,
+    unseen: contrasts.length - results.length,
+  }
 }
 
 const scheduler = fsrs({ enable_fuzz: false })
@@ -170,10 +196,19 @@ export function deserialize(text: string, allowedIds: string[]): Progress {
   object(p)
   object(
     p,
-    p.transfer === undefined
-      ? 'format seen stars cards days'
-      : 'format seen stars cards days transfer',
+    'format seen stars cards days' +
+      (p.transfer === undefined ? '' : ' transfer') +
+      (p.contrasts === undefined ? '' : ' contrasts'),
   )
+  if (p.contrasts !== undefined) {
+    object(p.contrasts)
+    for (const [id, result] of Object.entries(p.contrasts)) {
+      check(contrastIds.has(id))
+      object(result, 'first last')
+      check(result.first === null || typeof result.first === 'boolean')
+      check(typeof result.last === 'boolean' || (result.last === null && result.first === null))
+    }
+  }
   if (p.transfer !== undefined) {
     object(p.transfer)
     for (const [key, value] of Object.entries(p.transfer)) {

@@ -7,7 +7,7 @@ import { ensure, json, work, encoded, loadBlob } from './storage.mjs'
 import { audioIssues } from './inventory.mjs'
 
 const run = promisify(execFile)
-export const isAudio = (item) => ['word', 'example', 'transfer'].includes(item.kind)
+export const isAudio = (item) => ['word', 'example', 'transfer', 'pair'].includes(item.kind)
 
 export function artPrompt(item, note = '') {
   return [
@@ -76,21 +76,22 @@ export function validatePNG(bytes) {
 }
 
 export function audioConfig(item) {
-  const transfer = item.kind === 'transfer'
+  const transfer = item.kind === 'transfer',
+    pair = item.kind === 'pair'
   const key = item.key + (item.kind === 'example' ? '-ex' : '')
-  const folder = transfer ? 'transfer' : 'audio'
+  const folder = transfer ? 'transfer' : pair ? 'pairs' : 'audio'
   return {
     key,
     file: 'src/' + folder + '/' + key + '.mp3',
-    report: 'docs/' + folder + '-audit.json',
-    script: transfer ? 'scripts/generate_transfer.py' : 'scripts/generate.py',
-    source: transfer ? 'src/listen.json' : 'src/words.json',
+    report: 'docs/' + (pair ? 'pair' : folder) + '-audit.json',
+    script: 'scripts/generate' + (transfer || pair ? '_' + folder : '') + '.py',
+    source: transfer ? 'src/listen.json' : pair ? 'src/contrasts.json' : 'src/words.json',
   }
 }
 
 // Only generate into staging. A job-specific checkpoint survives an interrupted
 // browser request or server process. A new rework request gets a fresh run ID.
-export async function synthesize(root, item, runId, speed) {
+export async function synthesize(root, item, runId, speed, semitones) {
   const cfg = audioConfig(item)
   ensure(/^[a-f0-9-]{36}$/.test(runId) && isAudio(item), '无效的合成任务')
   const folder = join(work(root), 'renders', runId)
@@ -106,6 +107,10 @@ export async function synthesize(root, item, runId, speed) {
     '--resume',
   ]
   if (speed != null) args.push('--speed', String(speed))
+  if (semitones != null && semitones !== 0) {
+    ensure(Number.isFinite(semitones) && Math.abs(semitones) <= 4, '合成音高超出范围')
+    args.push('--semitones', String(semitones))
+  }
   const vendor = join(root, 'preview', 'vendor')
   const env = { ...process.env, PYTHONUTF8: '1', PYTHONDONTWRITEBYTECODE: '1' }
   if (existsSync(vendor)) env.PYTHONPATH = [vendor, env.PYTHONPATH].filter(Boolean).join(delimiter)

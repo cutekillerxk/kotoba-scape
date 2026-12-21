@@ -31,6 +31,7 @@ import {
   toggleStar,
   starred,
   record,
+  recordContrast,
   skillState,
   type Skill,
 } from './memory.ts'
@@ -38,6 +39,8 @@ import type { Word } from './quiz.ts'
 import { Art, Speak, Sentence, Save, Dialog } from './ui'
 import { wordArt } from './art'
 import { Practice, type Scope } from './Practice'
+import { Contrast } from './Contrast'
+import contrasts from './contrasts.json' with { type: 'json' }
 import { Atlas, Records } from './Library'
 import './styles.css'
 
@@ -49,7 +52,7 @@ const tabs = [
   ['practice', '练习', PencilLine],
   ['records', '学习足迹', Footprints],
 ] as const
-type Page = (typeof tabs)[number][0] | 'favorites'
+type Page = (typeof tabs)[number][0] | 'favorites' | 'contrast'
 type Popup = 'groups' | 'expand' | 'notes' | 'settings' | 'restore' | null
 function loadProgress() {
   try {
@@ -83,6 +86,7 @@ function App() {
   const [speed, setSpeed] = useState(initial.speed)
   const [ruby, showRuby] = useState(initial.ruby)
   const [page, setPage] = useState<Page>('study')
+  const [focusPair, focusOn] = useState<string>()
   const [scope, setScope] = useState<Scope>('group')
   const [popup, open] = useState<Popup>(null)
   const [message, notice] = useState('')
@@ -101,6 +105,7 @@ function App() {
     due = getDue(p, clock).length
   const [scene, place, ja] = scenes[index]
   const artwork = wordArt.get(w.id)
+  const related = contrasts.filter((pair) => pair.related.includes(w.id))
   const close = () => {
     open(null)
     notice('')
@@ -114,6 +119,10 @@ function App() {
   function practice(range: Scope) {
     setScope(range)
     to('practice')
+  }
+  function compare(id?: string) {
+    focusOn(id)
+    to('contrast')
   }
   function visit(word: Word) {
     select(Number(word.id.slice(-2)) - 1)
@@ -206,7 +215,9 @@ function App() {
             {tabs.map(([key, label, Icon]) => (
               <button
                 key={key}
-                className={page === key ? 'active' : ''}
+                className={
+                  page === key || (key === 'practice' && page === 'contrast') ? 'active' : ''
+                }
                 onClick={() =>
                   key === 'practice' && page !== 'practice' ? practice('group') : to(key)
                 }
@@ -377,6 +388,7 @@ function App() {
         )}
         {page === 'practice' && (
           <Practice
+            compare={() => compare()}
             p={p}
             scope={scope}
             group={deck}
@@ -393,7 +405,19 @@ function App() {
             back={() => to('study')}
           />
         )}
-        {page === 'records' && <Records p={p} visit={visit} practice={practice} />}
+        {page === 'contrast' && (
+          <Contrast
+            p={p}
+            sound={sound}
+            initial={focusPair}
+            close={() => to('practice')}
+            visit={visit}
+            save={(id, v) => update((prev) => recordContrast(prev, id, v))}
+          />
+        )}
+        {page === 'records' && (
+          <Records p={p} visit={visit} practice={practice} compare={() => compare()} />
+        )}
       </main>
       {popup === 'groups' && (
         <Dialog title="切换词组" close={close} wide>
@@ -432,6 +456,17 @@ function App() {
           <p>{w.phraseZh}</p>
           <h3>用法提示</h3>
           <p>{w.note}</p>
+          {related.length > 0 && (
+            <>
+              <h3>易混词辨析</h3>
+              {related.map((pair) => (
+                <button className="linked-pair row" key={pair.id} onClick={() => compare(pair.id)}>
+                  <span lang="ja">{pair.items.map((entry) => entry.word).join(' ／ ')}</span>
+                  <ArrowRight />
+                </button>
+              ))}
+            </>
+          )}
           <h3>答题表现</h3>
           <div className="row skills">
             {(Object.keys(skills) as Skill[]).map((skill) => {
