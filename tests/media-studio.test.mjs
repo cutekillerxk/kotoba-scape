@@ -1,3 +1,4 @@
+import { randomUUID } from 'node:crypto'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { mkdtempSync, rmSync, readFileSync, existsSync, cpSync } from 'node:fs'
@@ -94,6 +95,77 @@ test('Local studio accepts same-origin commands, exports a resumable prompt list
     assert.equal(restored.minutes, 2)
     assert.equal(restored.costCny, 0)
     assert.ok(csv([{ title: '=evil' }]).includes('"\'=evil"'))
+  } finally {
+    server.close()
+  }
+})
+
+test('Local blind review keeps neutral image URLs, explicit rework and a separate audit trail', async (t) => {
+  const root = dir(t)
+  for (const folder of ['src', 'docs', 'public', 'studio'])
+    cpSync(folder, join(root, folder), { recursive: true })
+  const server = studioServer(root)
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve))
+  try {
+    const base = 'http://127.0.0.1:' + server.address().port
+    const get = (path) => fetch(base + path)
+    const send = (item, revision, fields, origin = base) =>
+      fetch(base + '/api/action', {
+        method: 'POST',
+        headers: { origin, 'content-type': 'application/json', 'x-studio': '1' },
+        body: JSON.stringify({
+          revision,
+          items: [{ id: item.id, fingerprint: item.fingerprint }],
+          ...fields,
+        }),
+      })
+    const page = await get('/quality')
+    assert.equal(page.status, 200)
+    assert.match(await page.text(), /src="\/quality\.js"/)
+    for (const resource of ['/quality.css', '/quality.js', '/art-guide.json'])
+      assert.equal((await get(resource)).status, 200)
+    const before = await (await get('/api/state')).json()
+    const original = before.items.find((i) => i.id === 'art:train-04')
+    const expected = readFileSync(join(root, original.file))
+    const version = original.quality.version
+    const imageUrl = '/api/quality-image?v=' + version
+    const img = await get(imageUrl)
+    assert.equal(img.headers.get('content-type'), 'image/png')
+    assert.deepEqual(Buffer.from(await img.arrayBuffer()), expected)
+    assert.equal((await get('/api/quality-image')).status, 400)
+    assert.equal((await get('/api/quality-image?v=not-a-version')).status, 400)
+    const observation = {
+      action: 'quality',
+      token: randomUUID(),
+      version,
+      mode: 'blind',
+      guess: '离开站台',
+      result: 'miss',
+      flags: ['direction'],
+      note: '本机质检备注',
+    }
+    assert.equal((await send(original, 0, observation, 'https://example.org')).status, 403)
+    assert.equal((await send(original, 0, { ...observation, version: 'stale' })).status, 400)
+    const saved = await (await send(original, 0, observation)).json()
+    assert.equal(saved.summary.quality.fix, 1)
+    assert.equal(saved.summary.approved, 0)
+    assert.deepEqual(saved.items.find((i) => i.id === original.id).events, [])
+    assert.equal((await send(original, 1, observation)).status, 400)
+    const file = await get('/api/export?format=quality')
+    assert.match(file.headers.get('content-disposition'), /kotobascape-quality\.csv/)
+    assert.match(await file.text(), /离开站台/)
+    const details = await (await get('/api/export?format=json')).json()
+    assert.equal(details.qualityHistory[original.id][0].note, observation.note)
+    const rework = { action: 'rework', qualityVersion: version, note: '保留跨过车门的动作' }
+    assert.equal((await send(original, 1, { ...rework, qualityVersion: 'stale' })).status, 400)
+    const again = await (await send(original, 1, rework)).json()
+    const row = again.items.find((i) => i.id === original.id)
+    assert.equal(row.status, 'rework')
+    assert.equal(row.events.at(-1).qualityVersion, version)
+    assert.match(row.prompt, /保留跨过车门的动作/)
+    assert.doesNotMatch(row.prompt, /离开站台|本机质检备注/)
+    assert.equal(again.summary.quality.reviews, 1)
+    assert.deepEqual(readFileSync(join(root, original.file)), expected)
   } finally {
     server.close()
   }

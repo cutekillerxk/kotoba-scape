@@ -21,7 +21,9 @@ N5～N2 是难度参考。当前提供小规模体验样本，暂不提供完整
 
 维护者可在项目根目录运行 `npm run studio`，Windows 也可以直接双击 [studio.cmd](studio.cmd)。打开[本地工作台](http://127.0.0.1:4186)，可筛选词图与语音，批量排队、试听候选、逐项审校并导出记录。工作台与学习网页独立运行。
 
-[操作手册](docs/STUDIO.md) · [工作台截图](docs/studio.jpg) · [语音依赖与署名](docs/AUDIO.md)
+打开[插画质检](http://127.0.0.1:4186/quality)可以先隐藏词义，记录看图时的第一印象。揭晓后对照例句，检查动作方向、道具和手机裁切。支持调整焦点、退回返工和导出各版本的判断记录。
+
+[图意盲测示例](docs/quality.jpg) · [操作手册](docs/STUDIO.md) · [工作台截图](docs/studio.jpg) · [语音依赖与署名](docs/AUDIO.md)
 
 语音由本地 Open JTalk 合成。词图支持导出绘图清单和批量导入 PNG，绘制在工作台外完成。候选通过后才替换本地正式文件。队列、临时文件、费用和审校记录保存在 Git 忽略的 `preview/studio/`。
 
@@ -42,7 +44,7 @@ npm run dev
 | --- | --- |
 | `npm run studio` | 启动素材工作台，仅限本机 |
 | `npm run media:check` | 核对正式素材与词条、审计记录、许可标记及文件完整性 |
-| `npm run media:report` | 导出 JSON 和 CSV 台账至 preview/studio |
+| `npm run media:report` | 导出 JSON、CSV 台账及独立质检记录至 preview/studio |
 | `npm run media:resume` | 续做已排队和失败的本地语音，保留候选供试听 |
 | `npm run media:audition` | 用两句日语比较三种合成参数，生成[离线试听页](docs/AUDIO.md#同句试听) |
 | `npm test` | 测试词条、插画、音频、训练、排期和备份 |

@@ -78,7 +78,7 @@ export function loadBlob(root, hash) {
 // Restrict both forward writes and crash recovery to known material paths.
 function target(root, name) {
   ensure(
-    /^(?:src\/(?:audio\/[a-z]+-\d\d(?:-ex)?\.mp3|transfer\/[a-z]+\.mp3|pairs\/[a-z]+(?:-[a-z]+)*-[12]\.mp3|art\/singles(?:\.json|\/[a-z]+-\d\d\.png))|docs\/(?:audio|transfer|pair)-audit\.json|preview\/studio\/state\.json)$/.test(
+    /^(?:src\/(?:audio\/[a-z]+-\d\d(?:-ex)?\.mp3|transfer\/[a-z]+\.mp3|pairs\/[a-z]+(?:-[a-z]+)*-[12]\.mp3|art\/catalog\.json|art\/singles(?:\.json|\/[a-z]+-\d\d\.png))|docs\/(?:audio|transfer|pair)-audit\.json|preview\/studio\/state\.json)$/.test(
       name,
     ),
     '不允许写入此位置',

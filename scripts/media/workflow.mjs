@@ -1,4 +1,6 @@
 import { randomUUID } from 'node:crypto'
+import { updateFocus } from './focus.mjs'
+import { qualityInfo, qualitySummary, recordQuality } from './quality.mjs'
 import { scan } from './inventory.mjs'
 import { artPrompt, candidateFiles, isAudio, synthesize, validatePNG } from './materials.mjs'
 import {
@@ -93,28 +95,40 @@ function summary(items) {
 export function snapshot(root) {
   const { items: raw, errors } = scan(root)
   const data = state(root)
-  const items = raw.map((item) => describe(root, item, data.records[item.id]))
+  const items = raw.map((item) => {
+    const row = describe(root, item, data.records[item.id])
+    if (row.kind === 'art') row.quality = qualityInfo(row, data)
+    return row
+  })
   const known = new Set(items.map((i) => i.id))
   for (const id of Object.keys(data.records))
     if (!known.has(id)) errors.push('找不到历史记录对应的素材 ' + id)
-  return { revision: data.revision, summary: summary(items), items, errors }
+  return {
+    revision: data.revision,
+    summary: { ...summary(items), quality: qualitySummary(items, data) },
+    qualityHistory: data.quality ?? {},
+    items,
+    errors,
+  }
 }
 
 function select(root, req) {
   const data = state(root)
   ensure(req.revision === data.revision, '任务已更新，请刷新后重试')
-  const all = scan(root).items
+  const inventory = scan(root)
+  const all = inventory.items
   const entries = req.items
   ensure(Array.isArray(entries) && entries.length && entries.length <= all.length, '请选择素材')
   ensure(new Set(entries.map((x) => x.id)).size === entries.length, '重复的任务')
   const selection = entries.map(({ id, fingerprint }) => {
     const item = all.find((x) => x.id === id)
     ensure(item && item.fingerprint === fingerprint, '素材已变化，请刷新后重新核对')
-    const record = (data.records[id] ??= { events: [] })
+    const record = data.records[id] ?? { events: [] }
+    if (req.action !== 'quality') data.records[id] = record
     const current = describe(root, item, record.fingerprint ? record : null)
     return { item, record, current }
   })
-  return { data, selection }
+  return { data, selection, inventory }
 }
 
 function queue({ item, record, current }, reason, speed, semitones) {
@@ -161,11 +175,14 @@ function stage(root, item, record, bytes, meta) {
 // under the write lock, bind the decision to that exact material revision.
 export function action(root, req) {
   return exclusive(root, () => {
-    const { data, selection } = select(root, req)
+    const { data, selection, inventory } = select(root, req)
     const { item, record, current } = selection[0]
     const note = text(req.note)
     ensure(req.action === 'queue' || selection.length === 1, '请逐项复核')
-    if (req.action === 'queue') {
+    if (req.action === 'focus') return updateFocus(root, req, data, selection[0], inventory)
+    if (req.action === 'quality') {
+      recordQuality(current, data, req)
+    } else if (req.action === 'queue') {
       for (const row of selection) queue(row, note, req.speed, req.semitones)
     } else if (req.action === 'cancel') {
       ensure(['queued', 'failed'].includes(current.status), '此任务不在队列中')
@@ -194,6 +211,16 @@ export function action(root, req) {
       })
     } else if (req.action === 'rework') {
       ensure(note, '请说明返工原因')
+      if (req.qualityVersion !== undefined) {
+        const q = qualityInfo(current, data)
+        ensure(
+          q &&
+            q.version === req.qualityVersion &&
+            q.reviews.length &&
+            !['queued', 'failed', 'rework'].includes(current.status),
+          '质检记录或任务状态已变化，请重新核对',
+        )
+      }
       ensure(
         item.available || current.status === 'candidate' || current.status === 'blocked',
         '还没有可复核的素材',
@@ -201,6 +228,7 @@ export function action(root, req) {
       Object.assign(record, { fingerprint: item.fingerprint, status: 'rework', note })
       addEvent(record, 'rework', {
         reason: note,
+        ...(req.qualityVersion ? { qualityVersion: req.qualityVersion } : {}),
         reviewer: text(req.reviewer, 60) || '本地审校',
         fingerprint: item.fingerprint,
         hash: record.draft?.hash ?? item.sha256,

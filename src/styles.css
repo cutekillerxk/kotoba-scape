@@ -963,7 +963,7 @@ body:has(dialog[open]) {
   }
   /* These full-body actions need both the face and the point of contact.
      Keep the same height while stepping through all six cards. */
-  .illustration:has(.art[data-sheet='group-04']) {
+  .illustration:has(.art[data-art-id$='-04']) {
     height: 77vw;
   }
   .location,

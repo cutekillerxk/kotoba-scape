@@ -859,3 +859,38 @@ dialog select {
     bottom: 0;
   }
 }
+.art-check {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 12px 0;
+  margin-top: 14px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--muted);
+}
+.art-check a {
+  color: var(--green);
+  font-weight: 600;
+  text-decoration: none;
+}
+@media (max-width: 850px) {
+  nav {
+    gap: 6px;
+    margin-left: 0;
+  }
+  nav button {
+    white-space: nowrap;
+    font-size: 13px;
+  }
+}
+@media (max-width: 360px) {
+  nav {
+    gap: 0;
+  }
+  nav button {
+    padding: 0 2px;
+    font-size: 12px;
+  }
+}

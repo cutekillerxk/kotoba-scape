@@ -2,6 +2,7 @@ import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { spawn } from 'node:child_process'
 import { studioServer } from './server.mjs'
+import { qualityCSV } from './quality.mjs'
 import { scan } from './inventory.mjs'
 import { snapshot, csv, render } from './workflow.mjs'
 import { isAudio } from './materials.mjs'
@@ -72,5 +73,6 @@ if (cmd === 'check') {
   const data = snapshot(root)
   atomic(join(work(root), 'media.json'), encoded({ schema: 1, ...data }))
   atomic(join(work(root), 'media.csv'), csv(data.items))
+  atomic(join(work(root), 'quality.csv'), qualityCSV(data.items, { quality: data.qualityHistory }))
   console.log(data.summary, '预览与历史保存于 preview/studio')
 } else throw new Error('Expected studio, check, report or resume')

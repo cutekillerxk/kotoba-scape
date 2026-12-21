@@ -3,12 +3,17 @@ import { readFileSync, realpathSync } from 'node:fs'
 import { join, relative, isAbsolute } from 'node:path'
 import { action, render, snapshot, csv } from './workflow.mjs'
 import { ensure, exclusive, loadBlob, digest } from './storage.mjs'
+import { qualityCSV } from './quality.mjs'
 import { isAudio } from './materials.mjs'
 
 const staticFiles = new Map([
   ['/', ['studio/index.html', 'text/html; charset=utf-8']],
   ['/studio.js', ['studio/studio.js', 'text/javascript; charset=utf-8']],
   ['/studio.css', ['studio/studio.css', 'text/css; charset=utf-8']],
+  ['/quality', ['studio/quality.html', 'text/html; charset=utf-8']],
+  ['/quality.js', ['studio/quality.js', 'text/javascript; charset=utf-8']],
+  ['/quality.css', ['studio/quality.css', 'text/css; charset=utf-8']],
+  ['/art-guide.json', ['studio/art-guide.json', 'application/json; charset=utf-8']],
   ['/mark.svg', ['public/mark.svg', 'image/svg+xml']],
 ])
 function readInside(root, path) {
@@ -74,6 +79,20 @@ export function studioServer(root) {
         return send(readInside(root, file), type)
       }
       if (pathname === '/api/state') return send(refresh())
+      if (pathname === '/api/quality-image') {
+        const version = searchParams.get('v')
+        const row = [...rows.values()].find((i) => i.quality && i.quality.version === version)
+        ensure(row, '词图版本已变化，请刷新')
+        const bytes = row.quality.draft
+          ? loadBlob(root, row.draft.hash)
+          : readInside(root, row.file)
+        ensure(
+          digest(bytes) === (row.quality.draft ? row.draft.hash : row.sha256),
+          '图片已变化，请刷新',
+        )
+        res.setHeader('Cache-Control', 'private, max-age=3600, immutable')
+        return send(bytes, 'image/png')
+      }
       if (pathname === '/api/file') {
         const row = rows.get(searchParams.get('id'))
         const draft = searchParams.has('draft')
@@ -87,6 +106,13 @@ export function studioServer(root) {
       if (pathname === '/api/export') {
         const { items, ...summary } = refresh()
         const format = searchParams.get('format')
+        if (format === 'quality') {
+          res.setHeader('Content-Disposition', 'attachment; filename="kotobascape-quality.csv"')
+          return send(
+            qualityCSV(items, { quality: summary.qualityHistory }),
+            'text/csv; charset=utf-8',
+          )
+        }
         const ext = format === 'csv' ? 'csv' : 'json'
         res.setHeader(
           'Content-Disposition',
